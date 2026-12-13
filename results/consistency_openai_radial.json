@@ -1,0 +1,18 @@
+{
+ "runs": 3,
+ "backend": "openai",
+ "topology": "radial",
+ "decision_flip_rate": 0.375,
+ "cv_total_fleet_mean": 0.031,
+ "cv_cumulative_profit": 0.0568,
+ "schema_compliance_first_try": 0.472,
+ "fallback_rate": 0.0,
+ "kill_switch_runs": 0,
+ "tokens_total": 569575,
+ "seconds_per_decision": 92.4,
+ "cumulative_profit_per_run": [
+  311194.1,
+  285386.0,
+  271513.9
+ ]
+}

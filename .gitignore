@@ -3,5 +3,5 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-results/
 .DS_Store
+# results/ IS committed: the run trajectories are the evidence for the validation section

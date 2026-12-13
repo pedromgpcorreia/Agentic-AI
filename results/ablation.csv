@@ -1,0 +1,7 @@
+variant,seed,profit_VeloGrid,profit_MetroMove,riders_VeloGrid,stockouts_VeloGrid,consumer_surplus,equity_market,switches,assortativity_end,fallbacks,kill_switch
+full,0,322462.6,231079.4,681,240,553588.9,0.463,508,0.01,0,
+no_memory,0,284048.9,230872.2,682,229,554042.3,0.465,487,-0.029,0,
+no_word_of_mouth,0,275544.2,229189.4,353,98,559882.7,0.472,0,0.002,0,
+no_guardrail,0,277880.3,237817.4,677,253,550257.6,0.472,496,0.038,0,
+prompt_v1,0,257629.3,213094.3,738,151,579797.8,0.469,495,0.009,0,
+cournot_benchmark,0,254642.9,220850.4,703,202,567972.9,0.464,468,-0.011,0,

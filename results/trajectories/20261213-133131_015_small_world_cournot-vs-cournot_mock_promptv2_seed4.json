@@ -1,0 +1,1875 @@
+{
+ "summary": {
+  "config": {
+   "topology": "small_world",
+   "velogrid_controller": "cournot",
+   "metromove_controller": "cournot",
+   "llm_backend": "mock",
+   "word_of_mouth": true,
+   "memory": true,
+   "sdg_guardrail": true,
+   "kill_switch": true,
+   "ticks": 12,
+   "seed": 4,
+   "entry_fleet_share": 0.5,
+   "demand_slope_b": 0.5,
+   "centrality_premium": 0.2,
+   "cost_velogrid": 35.0,
+   "cost_metromove": 45.0,
+   "city_fleet_cap": 1400,
+   "discount_threshold": 750,
+   "social_discount": 0.15,
+   "hhi_dominance": 7500.0,
+   "top_hubs_for_predation": 3,
+   "equity_threshold": 0.6,
+   "trips_per_vehicle": 0.75,
+   "ride_probability": 0.8,
+   "friends_per_commuter": 6,
+   "cross_hub_friend_share": 0.25,
+   "threshold_low": 0.2,
+   "threshold_high": 0.6,
+   "p_switch_own": 0.3,
+   "p_switch_social": 0.3,
+   "max_change_pct": 0.4,
+   "min_step": 10.0,
+   "firm_max_fleet": 1000.0,
+   "kill_ratio": 0.6,
+   "kill_patience": 3,
+   "prompt_version": "v2",
+   "temperature": 0.2,
+   "max_tool_rounds": 4,
+   "memory_episodes": 3,
+   "memory_lessons": 5
+  },
+  "graph": {
+   "nodes": 10,
+   "edges": 20,
+   "density": 0.444,
+   "avg_clustering": 0.45,
+   "avg_shortest_path_min": 25.7,
+   "betweenness": {
+    "Trindade": 0.0,
+    "Aliados": 0.056,
+    "Boavista": 0.116,
+    "Asprela": 0.0,
+    "Matosinhos": 0.176,
+    "Gaia": 0.051,
+    "Campanha": 0.255,
+    "Paranhos": 0.153,
+    "Ramalde": 0.014,
+    "Rio_Tinto": 0.014
+   }
+  },
+  "social_network": {
+   "commuters": 1257,
+   "friendships": 3710,
+   "avg_clustering": 0.017,
+   "firm_assortativity_start": 0.01,
+   "firm_assortativity_end": -0.01
+  },
+  "totals": {
+   "VeloGrid": {
+    "controller": "cournot",
+    "cumulative_profit": 251349.1,
+    "cumulative_benchmark_profit": 270625.9,
+    "final_fleet": 771.6,
+    "final_riders": 699,
+    "stockouts": 154,
+    "fallback_ticks": 0,
+    "kill_switch_ejected_at": null,
+    "guardrail_ticks": 12
+   },
+   "MetroMove": {
+    "controller": "cournot",
+    "cumulative_profit": 204284.3,
+    "cumulative_benchmark_profit": 221234.7,
+    "final_fleet": 571.8,
+    "final_riders": 558,
+    "stockouts": 1050,
+    "fallback_ticks": 0,
+    "kill_switch_ejected_at": null,
+    "guardrail_ticks": 0
+   }
+  },
+  "final_equity_ratio_market": 0.499,
+  "total_switches": 459,
+  "cumulative_consumer_surplus": 550359.2
+ },
+ "trajectory": [
+  {
+   "tick": 1,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 70.0,
+      "Aliados": 68.38888888888889,
+      "Boavista": 66.79398148148148,
+      "Asprela": 60.0,
+      "Matosinhos": 59.96296296296296,
+      "Gaia": 55.687500000000014,
+      "Campanha": 53.18287037037037,
+      "Paranhos": 51.909722222222214,
+      "Ramalde": 47.666666666666664,
+      "Rio_Tinto": 45.15972222222222
+     },
+     "safeguard_notes": [
+      "Trindade: 70 outside [28, 65] -> clipped",
+      "Aliados: 68 outside [27, 64] -> clipped",
+      "Boavista: 67 outside [27, 62] -> clipped",
+      "Asprela: 60 outside [24, 56] -> clipped",
+      "Matosinhos: 60 outside [24, 56] -> clipped",
+      "Gaia: 56 outside [22, 52] -> clipped",
+      "Campanha: 53 outside [21, 50] -> clipped",
+      "Paranhos: 52 outside [21, 48] -> clipped",
+      "Ramalde: 48 outside [19, 44] -> clipped",
+      "Rio_Tinto: 45 outside [18, 42] -> clipped"
+     ],
+     "guardrail": "equity ratio 0.50 < 0.60: moved 18 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 59.2,
+      "Aliados": 57.9,
+      "Boavista": 56.5,
+      "Asprela": 56.0,
+      "Matosinhos": 56.0,
+      "Gaia": 52.0,
+      "Campanha": 54.2,
+      "Paranhos": 53.0,
+      "Ramalde": 48.6,
+      "Rio_Tinto": 46.7
+     },
+     "hub_profit": {
+      "Trindade": 3033.3,
+      "Aliados": 2896.3,
+      "Boavista": 2762.7,
+      "Asprela": 2352.0,
+      "Matosinhos": 2249.1,
+      "Gaia": 1929.3,
+      "Campanha": 1831.6,
+      "Paranhos": 1181.3,
+      "Ramalde": 1483.6,
+      "Rio_Tinto": 1193.9
+     },
+     "profit": 20913.2,
+     "expected_profit": null,
+     "plan_profit_full_use": 22152.4,
+     "benchmark_profit": 23254.4,
+     "total_fleet": 540.2,
+     "social_discount": false,
+     "avg_utilisation": 0.967,
+     "total_stockouts": 7,
+     "regulator_flags": [
+      "peripheral equity ratio 0.51 below minimum"
+     ],
+     "riders": 405
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 96.66666666666667,
+      "Aliados": 93.98148148148148,
+      "Boavista": 91.3233024691358,
+      "Asprela": 80.0,
+      "Matosinhos": 79.93827160493827,
+      "Gaia": 72.81250000000003,
+      "Campanha": 68.6381172839506,
+      "Paranhos": 66.5162037037037,
+      "Ramalde": 59.44444444444444,
+      "Rio_Tinto": 55.2662037037037
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 96.7,
+      "Aliados": 94.0,
+      "Boavista": 91.3,
+      "Asprela": 80.0,
+      "Matosinhos": 79.9,
+      "Gaia": 72.8,
+      "Campanha": 68.6,
+      "Paranhos": 66.5,
+      "Ramalde": 59.4,
+      "Rio_Tinto": 55.3
+     },
+     "hub_profit": {
+      "Trindade": 2753.0,
+      "Aliados": 2581.5,
+      "Boavista": 2415.1,
+      "Asprela": 1636.0,
+      "Matosinhos": 1549.8,
+      "Gaia": 1251.1,
+      "Campanha": 953.3,
+      "Paranhos": 840.8,
+      "Ramalde": 632.4,
+      "Rio_Tinto": 501.5
+     },
+     "profit": 15114.6,
+     "expected_profit": null,
+     "plan_profit_full_use": 15576.8,
+     "benchmark_profit": 24701.9,
+     "total_fleet": 764.6,
+     "social_discount": true,
+     "avg_utilisation": 0.99,
+     "total_stockouts": 159,
+     "regulator_flags": [
+      "peripheral equity ratio 0.51 below minimum"
+     ],
+     "riders": 852
+    }
+   },
+   "prices": {
+    "Trindade": 87.05,
+    "Aliados": 85.85,
+    "Boavista": 84.66,
+    "Asprela": 77.0,
+    "Matosinhos": 76.97,
+    "Gaia": 73.98,
+    "Campanha": 69.93,
+    "Paranhos": 69.04,
+    "Ramalde": 66.33,
+    "Rio_Tinto": 64.32
+   },
+   "consumer_surplus": 43307.2,
+   "switches": 67,
+   "regulator": {
+    "tick": 1,
+    "city_total_fleet": 1304.8,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.511,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": true
+    },
+    "flags": [
+     "peripheral equity ratio 0.51 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 2,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 81.66666666666666,
+      "Aliados": 79.78703703703704,
+      "Boavista": 77.92631172839506,
+      "Asprela": 70.0,
+      "Matosinhos": 69.95679012345678,
+      "Gaia": 64.96875000000001,
+      "Campanha": 62.04668209876543,
+      "Paranhos": 60.56134259259258,
+      "Ramalde": 55.61111111111111,
+      "Rio_Tinto": 52.686342592592595
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.50 < 0.60: moved 22 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 74.1,
+      "Aliados": 72.3,
+      "Boavista": 70.7,
+      "Asprela": 70.0,
+      "Matosinhos": 70.0,
+      "Gaia": 65.0,
+      "Campanha": 67.8,
+      "Paranhos": 66.3,
+      "Ramalde": 60.7,
+      "Rio_Tinto": 58.4
+     },
+     "hub_profit": {
+      "Trindade": 2596.1,
+      "Aliados": 2586.8,
+      "Boavista": 3115.0,
+      "Asprela": 2582.0,
+      "Matosinhos": 2581.9,
+      "Gaia": 2282.7,
+      "Campanha": 2150.5,
+      "Paranhos": 2058.0,
+      "Ramalde": 1398.4,
+      "Rio_Tinto": 877.9
+     },
+     "profit": 22229.3,
+     "expected_profit": null,
+     "plan_profit_full_use": 25698.2,
+     "benchmark_profit": 25889.8,
+     "total_fleet": 675.2,
+     "social_discount": false,
+     "avg_utilisation": 0.929,
+     "total_stockouts": 3,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 464
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 90.37990743786162,
+      "Aliados": 87.83941750476797,
+      "Boavista": 85.32447847617384,
+      "Asprela": 72.0,
+      "Matosinhos": 71.94320987654321,
+      "Gaia": 65.38750000000002,
+      "Campanha": 59.25076448243114,
+      "Paranhos": 57.29860398860398,
+      "Ramalde": 51.047730294396956,
+      "Rio_Tinto": 46.94860398860399
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 90.4,
+      "Aliados": 87.8,
+      "Boavista": 85.3,
+      "Asprela": 72.0,
+      "Matosinhos": 71.9,
+      "Gaia": 65.4,
+      "Campanha": 59.3,
+      "Paranhos": 57.3,
+      "Ramalde": 51.0,
+      "Rio_Tinto": 46.9
+     },
+     "hub_profit": {
+      "Trindade": 3328.4,
+      "Aliados": 3126.6,
+      "Boavista": 2930.5,
+      "Asprela": 2088.0,
+      "Matosinhos": 1990.2,
+      "Gaia": 1709.1,
+      "Campanha": 1314.1,
+      "Paranhos": 1174.6,
+      "Ramalde": 968.4,
+      "Rio_Tinto": 810.1
+     },
+     "profit": 19440.0,
+     "expected_profit": null,
+     "plan_profit_full_use": 19996.3,
+     "benchmark_profit": 20225.4,
+     "total_fleet": 687.4,
+     "social_discount": false,
+     "avg_utilisation": 0.989,
+     "total_stockouts": 149,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 793
+    }
+   },
+   "prices": {
+    "Trindade": 82.78,
+    "Aliados": 81.69,
+    "Boavista": 80.6,
+    "Asprela": 74.0,
+    "Matosinhos": 73.98,
+    "Gaia": 71.2,
+    "Campanha": 67.85,
+    "Paranhos": 67.02,
+    "Ramalde": 64.45,
+    "Rio_Tinto": 62.63
+   },
+   "consumer_surplus": 47332.6,
+   "switches": 59,
+   "regulator": {
+    "tick": 2,
+    "city_total_fleet": 1362.6,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.501,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 3,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 84.81004628106919,
+      "Aliados": 82.85806902539379,
+      "Boavista": 80.92572372487604,
+      "Asprela": 74.0,
+      "Matosinhos": 73.95432098765431,
+      "Gaia": 68.68125000000002,
+      "Campanha": 66.74035849952517,
+      "Paranhos": 65.17014245014244,
+      "Ramalde": 59.80946818613485,
+      "Rio_Tinto": 56.84514245014245
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.51 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 78.3,
+      "Aliados": 76.5,
+      "Boavista": 74.7,
+      "Asprela": 74.0,
+      "Matosinhos": 74.0,
+      "Gaia": 68.7,
+      "Campanha": 71.7,
+      "Paranhos": 70.1,
+      "Ramalde": 64.2,
+      "Rio_Tinto": 61.8
+     },
+     "hub_profit": {
+      "Trindade": 3784.9,
+      "Aliados": 3649.1,
+      "Boavista": 3516.5,
+      "Asprela": 2846.0,
+      "Matosinhos": 2242.0,
+      "Gaia": 2532.2,
+      "Campanha": 2389.0,
+      "Paranhos": 1379.5,
+      "Ramalde": 1961.8,
+      "Rio_Tinto": 1756.4
+     },
+     "profit": 26057.4,
+     "expected_profit": null,
+     "plan_profit_full_use": 28204.5,
+     "benchmark_profit": 28377.2,
+     "total_fleet": 713.8,
+     "social_discount": false,
+     "avg_utilisation": 0.958,
+     "total_stockouts": 9,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 535
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 82.97488429732701,
+      "Aliados": 80.6048274365155,
+      "Boavista": 78.25860735447655,
+      "Asprela": 65.0,
+      "Matosinhos": 64.94753086419753,
+      "Gaia": 58.89062500000002,
+      "Campanha": 52.47202041785374,
+      "Paranhos": 50.66839387464386,
+      "Ramalde": 44.97632953466287,
+      "Rio_Tinto": 41.10589387464387
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 83.0,
+      "Aliados": 80.6,
+      "Boavista": 78.3,
+      "Asprela": 65.0,
+      "Matosinhos": 64.9,
+      "Gaia": 58.9,
+      "Campanha": 52.5,
+      "Paranhos": 50.7,
+      "Ramalde": 45.0,
+      "Rio_Tinto": 41.1
+     },
+     "hub_profit": {
+      "Trindade": 3240.9,
+      "Aliados": 3031.6,
+      "Boavista": 2828.2,
+      "Asprela": 1907.0,
+      "Matosinhos": 1907.8,
+      "Gaia": 1608.5,
+      "Campanha": 1242.3,
+      "Paranhos": 1187.5,
+      "Ramalde": 869.2,
+      "Rio_Tinto": 705.6
+     },
+     "profit": 18528.6,
+     "expected_profit": null,
+     "plan_profit_full_use": 19011.9,
+     "benchmark_profit": 19030.7,
+     "total_fleet": 619.9,
+     "social_discount": false,
+     "avg_utilisation": 0.989,
+     "total_stockouts": 176,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 722
+    }
+   },
+   "prices": {
+    "Trindade": 84.37,
+    "Aliados": 83.24,
+    "Boavista": 82.11,
+    "Asprela": 75.5,
+    "Matosinhos": 75.47,
+    "Gaia": 72.59,
+    "Campanha": 69.3,
+    "Paranhos": 68.44,
+    "Ramalde": 65.75,
+    "Rio_Tinto": 63.88
+   },
+   "consumer_surplus": 45363.5,
+   "switches": 75,
+   "regulator": {
+    "tick": 3,
+    "city_total_fleet": 1333.7,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 4,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 88.5125578513365,
+      "Aliados": 86.47536405952002,
+      "Boavista": 84.45865928572468,
+      "Asprela": 77.5,
+      "Matosinhos": 77.45216049382717,
+      "Gaia": 71.92968750000001,
+      "Campanha": 70.12973053181386,
+      "Paranhos": 68.4852475071225,
+      "Ramalde": 62.845168566001895,
+      "Rio_Tinto": 59.76649750712251
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 82.0,
+      "Aliados": 80.1,
+      "Boavista": 78.2,
+      "Asprela": 77.5,
+      "Matosinhos": 77.5,
+      "Gaia": 71.9,
+      "Campanha": 75.1,
+      "Paranhos": 73.4,
+      "Ramalde": 67.2,
+      "Rio_Tinto": 64.7
+     },
+     "hub_profit": {
+      "Trindade": 3928.3,
+      "Aliados": 3793.4,
+      "Boavista": 2902.5,
+      "Asprela": 3068.2,
+      "Matosinhos": 2171.2,
+      "Gaia": 2083.6,
+      "Campanha": 2310.5,
+      "Paranhos": 2397.6,
+      "Ramalde": 859.1,
+      "Rio_Tinto": 1700.1
+     },
+     "profit": 25214.4,
+     "expected_profit": null,
+     "plan_profit_full_use": 28995.0,
+     "benchmark_profit": 20767.4,
+     "total_fleet": 747.6,
+     "social_discount": false,
+     "avg_utilisation": 0.927,
+     "total_stockouts": 7,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 586
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 80.8591634000314,
+      "Aliados": 78.5378017027291,
+      "Boavista": 76.23978703399162,
+      "Asprela": 63.0,
+      "Matosinhos": 62.94876543209877,
+      "Gaia": 57.03437500000002,
+      "Campanha": 50.535236399403054,
+      "Paranhos": 48.77404812779812,
+      "Ramalde": 43.241643603310266,
+      "Rio_Tinto": 39.43654812779813
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 80.9,
+      "Aliados": 78.5,
+      "Boavista": 76.2,
+      "Asprela": 63.0,
+      "Matosinhos": 62.9,
+      "Gaia": 57.0,
+      "Campanha": 50.5,
+      "Paranhos": 48.8,
+      "Ramalde": 43.2,
+      "Rio_Tinto": 39.4
+     },
+     "hub_profit": {
+      "Trindade": 3047.6,
+      "Aliados": 2842.7,
+      "Boavista": 2752.1,
+      "Asprela": 1849.3,
+      "Matosinhos": 1850.1,
+      "Gaia": 1459.5,
+      "Campanha": 1108.8,
+      "Paranhos": 1056.2,
+      "Ramalde": 831.9,
+      "Rio_Tinto": 671.3
+     },
+     "profit": 17469.5,
+     "expected_profit": null,
+     "plan_profit_full_use": 18001.4,
+     "benchmark_profit": 18015.7,
+     "total_fleet": 600.6,
+     "social_discount": false,
+     "avg_utilisation": 0.987,
+     "total_stockouts": 116,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 671
+    }
+   },
+   "prices": {
+    "Trindade": 83.58,
+    "Aliados": 82.46,
+    "Boavista": 81.35,
+    "Asprela": 74.75,
+    "Matosinhos": 74.73,
+    "Gaia": 71.89,
+    "Campanha": 68.57,
+    "Paranhos": 67.73,
+    "Ramalde": 65.1,
+    "Rio_Tinto": 63.26
+   },
+   "consumer_surplus": 46342.8,
+   "switches": 53,
+   "regulator": {
+    "tick": 4,
+    "city_total_fleet": 1348.2,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.5,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 5,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 89.5704182999843,
+      "Aliados": 87.50887692641322,
+      "Boavista": 85.46806944596716,
+      "Asprela": 78.5,
+      "Matosinhos": 78.45154320987655,
+      "Gaia": 72.85781250000002,
+      "Campanha": 71.0981225410392,
+      "Paranhos": 69.43242038054537,
+      "Ramalde": 63.712511531678196,
+      "Rio_Tinto": 60.601170380545376
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 83.0,
+      "Aliados": 81.1,
+      "Boavista": 79.2,
+      "Asprela": 78.5,
+      "Matosinhos": 78.5,
+      "Gaia": 72.9,
+      "Campanha": 76.0,
+      "Paranhos": 74.4,
+      "Ramalde": 68.1,
+      "Rio_Tinto": 65.5
+     },
+     "hub_profit": {
+      "Trindade": 2994.2,
+      "Aliados": 2794.1,
+      "Boavista": 2691.8,
+      "Asprela": 1935.3,
+      "Matosinhos": 2190.8,
+      "Gaia": 1789.3,
+      "Campanha": 698.8,
+      "Paranhos": 1024.3,
+      "Ramalde": 1398.7,
+      "Rio_Tinto": 1237.0
+     },
+     "profit": 18754.2,
+     "expected_profit": null,
+     "plan_profit_full_use": 21222.4,
+     "benchmark_profit": 21273.9,
+     "total_fleet": 757.2,
+     "social_discount": true,
+     "avg_utilisation": 0.946,
+     "total_stockouts": 9,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 616
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 79.00790761489776,
+      "Aliados": 76.72915418566598,
+      "Boavista": 74.4733192535673,
+      "Asprela": 61.25,
+      "Matosinhos": 61.19984567901234,
+      "Gaia": 55.41015625000002,
+      "Campanha": 48.84055038325871,
+      "Paranhos": 47.11649559930809,
+      "Ramalde": 41.72379341337675,
+      "Rio_Tinto": 37.975870599308095
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 79.0,
+      "Aliados": 76.7,
+      "Boavista": 74.5,
+      "Asprela": 61.2,
+      "Matosinhos": 61.2,
+      "Gaia": 55.4,
+      "Campanha": 48.8,
+      "Paranhos": 47.1,
+      "Ramalde": 41.7,
+      "Rio_Tinto": 38.0
+     },
+     "hub_profit": {
+      "Trindade": 3050.7,
+      "Aliados": 2843.6,
+      "Boavista": 2642.4,
+      "Asprela": 1751.2,
+      "Matosinhos": 1752.0,
+      "Gaia": 1455.7,
+      "Campanha": 1111.1,
+      "Paranhos": 1057.0,
+      "Ramalde": 826.8,
+      "Rio_Tinto": 664.4
+     },
+     "profit": 17155.0,
+     "expected_profit": null,
+     "plan_profit_full_use": 17729.9,
+     "benchmark_profit": 17731.2,
+     "total_fleet": 583.7,
+     "social_discount": false,
+     "avg_utilisation": 0.986,
+     "total_stockouts": 88,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 641
+    }
+   },
+   "prices": {
+    "Trindade": 83.98,
+    "Aliados": 82.85,
+    "Boavista": 81.73,
+    "Asprela": 75.12,
+    "Matosinhos": 75.1,
+    "Gaia": 72.24,
+    "Campanha": 68.94,
+    "Paranhos": 68.08,
+    "Ramalde": 65.43,
+    "Rio_Tinto": 63.57
+   },
+   "consumer_surplus": 45851.8,
+   "switches": 36,
+   "regulator": {
+    "tick": 5,
+    "city_total_fleet": 1340.9,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": true,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 6,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 90.49604619255112,
+      "Aliados": 88.41320068494478,
+      "Boavista": 86.35130333617931,
+      "Asprela": 79.375,
+      "Matosinhos": 79.32600308641975,
+      "Gaia": 73.66992187500001,
+      "Campanha": 71.94546554911138,
+      "Paranhos": 70.26119664479039,
+      "Ramalde": 64.47143662664496,
+      "Rio_Tinto": 61.331509144790395
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 84.0,
+      "Aliados": 82.0,
+      "Boavista": 80.1,
+      "Asprela": 79.4,
+      "Matosinhos": 79.3,
+      "Gaia": 73.7,
+      "Campanha": 76.9,
+      "Paranhos": 75.2,
+      "Ramalde": 68.8,
+      "Rio_Tinto": 66.3
+     },
+     "hub_profit": {
+      "Trindade": 2947.8,
+      "Aliados": 2655.6,
+      "Boavista": 2740.6,
+      "Asprela": 1638.2,
+      "Matosinhos": 2232.8,
+      "Gaia": 1587.0,
+      "Campanha": 1751.2,
+      "Paranhos": 1524.5,
+      "Ramalde": 1140.9,
+      "Rio_Tinto": 1059.0
+     },
+     "profit": 19277.7,
+     "expected_profit": null,
+     "plan_profit_full_use": 21340.6,
+     "benchmark_profit": 21419.7,
+     "total_fleet": 765.6,
+     "social_discount": true,
+     "avg_utilisation": 0.955,
+     "total_stockouts": 9,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 640
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 78.47897739057387,
+      "Aliados": 76.21239775221939,
+      "Boavista": 73.96861417344607,
+      "Asprela": 60.75,
+      "Matosinhos": 60.70015432098765,
+      "Gaia": 54.94609375000002,
+      "Campanha": 48.35635437864604,
+      "Paranhos": 46.64290916259665,
+      "Ramalde": 41.29012193053859,
+      "Rio_Tinto": 37.55853416259666
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 78.5,
+      "Aliados": 76.2,
+      "Boavista": 74.0,
+      "Asprela": 60.8,
+      "Matosinhos": 60.7,
+      "Gaia": 54.9,
+      "Campanha": 48.4,
+      "Paranhos": 46.6,
+      "Ramalde": 41.3,
+      "Rio_Tinto": 37.6
+     },
+     "hub_profit": {
+      "Trindade": 2947.2,
+      "Aliados": 2852.1,
+      "Boavista": 2651.2,
+      "Asprela": 1762.5,
+      "Matosinhos": 1763.3,
+      "Gaia": 1467.1,
+      "Campanha": 1124.2,
+      "Paranhos": 979.5,
+      "Ramalde": 752.6,
+      "Rio_Tinto": 677.3
+     },
+     "profit": 16977.0,
+     "expected_profit": null,
+     "plan_profit_full_use": 17483.1,
+     "benchmark_profit": 17483.9,
+     "total_fleet": 578.9,
+     "social_discount": false,
+     "avg_utilisation": 0.987,
+     "total_stockouts": 81,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 617
+    }
+   },
+   "prices": {
+    "Trindade": 83.78,
+    "Aliados": 82.65,
+    "Boavista": 81.54,
+    "Asprela": 74.94,
+    "Matosinhos": 74.91,
+    "Gaia": 72.07,
+    "Campanha": 68.75,
+    "Paranhos": 67.91,
+    "Ramalde": 65.27,
+    "Rio_Tinto": 63.41
+   },
+   "consumer_surplus": 46097.0,
+   "switches": 28,
+   "regulator": {
+    "tick": 6,
+    "city_total_fleet": 1344.5,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": true,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 7,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 90.76051130471306,
+      "Aliados": 88.67157890166808,
+      "Boavista": 86.60365587623993,
+      "Asprela": 79.625,
+      "Matosinhos": 79.5758487654321,
+      "Gaia": 73.90195312500002,
+      "Campanha": 72.18756355141771,
+      "Paranhos": 70.4979898631461,
+      "Ramalde": 64.68827236806403,
+      "Rio_Tinto": 61.540177363146114
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 84.2,
+      "Aliados": 82.3,
+      "Boavista": 80.4,
+      "Asprela": 79.6,
+      "Matosinhos": 79.6,
+      "Gaia": 73.9,
+      "Campanha": 77.1,
+      "Paranhos": 75.4,
+      "Ramalde": 69.1,
+      "Rio_Tinto": 66.5
+     },
+     "hub_profit": {
+      "Trindade": 3040.6,
+      "Aliados": 2840.6,
+      "Boavista": 2738.2,
+      "Asprela": 2230.2,
+      "Matosinhos": 2230.3,
+      "Gaia": 1911.0,
+      "Campanha": 1592.6,
+      "Paranhos": 1675.8,
+      "Ramalde": 1137.7,
+      "Rio_Tinto": 983.9
+     },
+     "profit": 20381.0,
+     "expected_profit": null,
+     "plan_profit_full_use": 21467.3,
+     "benchmark_profit": 21547.8,
+     "total_fleet": 768.1,
+     "social_discount": true,
+     "avg_utilisation": 0.974,
+     "total_stockouts": 17,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 662
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 78.01616344429046,
+      "Aliados": 75.76023587295361,
+      "Boavista": 73.52699722833998,
+      "Asprela": 60.3125,
+      "Matosinhos": 60.26292438271605,
+      "Gaia": 54.54003906250002,
+      "Campanha": 47.93268287460995,
+      "Paranhos": 46.22852103047414,
+      "Ramalde": 40.91065938305521,
+      "Rio_Tinto": 37.193364780474155
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 78.0,
+      "Aliados": 75.8,
+      "Boavista": 73.5,
+      "Asprela": 60.3,
+      "Matosinhos": 60.3,
+      "Gaia": 54.5,
+      "Campanha": 47.9,
+      "Paranhos": 46.2,
+      "Ramalde": 40.9,
+      "Rio_Tinto": 37.2
+     },
+     "hub_profit": {
+      "Trindade": 2975.7,
+      "Aliados": 2769.5,
+      "Boavista": 2678.0,
+      "Asprela": 1787.8,
+      "Matosinhos": 1788.6,
+      "Gaia": 1393.9,
+      "Campanha": 1055.8,
+      "Paranhos": 1002.2,
+      "Ramalde": 772.9,
+      "Rio_Tinto": 612.0
+     },
+     "profit": 16836.4,
+     "expected_profit": null,
+     "plan_profit_full_use": 17413.6,
+     "benchmark_profit": 17413.7,
+     "total_fleet": 574.7,
+     "social_discount": false,
+     "avg_utilisation": 0.984,
+     "total_stockouts": 79,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 595
+    }
+   },
+   "prices": {
+    "Trindade": 83.88,
+    "Aliados": 82.75,
+    "Boavista": 81.64,
+    "Asprela": 75.03,
+    "Matosinhos": 75.01,
+    "Gaia": 72.15,
+    "Campanha": 68.85,
+    "Paranhos": 68.0,
+    "Ramalde": 65.35,
+    "Rio_Tinto": 63.49
+   },
+   "consumer_surplus": 45974.3,
+   "switches": 30,
+   "regulator": {
+    "tick": 7,
+    "city_total_fleet": 1342.7,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": true,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 8,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 90.99191827785478,
+      "Aliados": 88.89765984130096,
+      "Boavista": 86.82446434879297,
+      "Asprela": 79.84375,
+      "Matosinhos": 79.7944637345679,
+      "Gaia": 74.10498046875001,
+      "Campanha": 72.39939930343576,
+      "Paranhos": 70.70518392920735,
+      "Ramalde": 64.87800364180572,
+      "Rio_Tinto": 61.722762054207365
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 84.5,
+      "Aliados": 82.5,
+      "Boavista": 80.6,
+      "Asprela": 79.8,
+      "Matosinhos": 79.8,
+      "Gaia": 74.1,
+      "Campanha": 77.3,
+      "Paranhos": 75.6,
+      "Ramalde": 69.3,
+      "Rio_Tinto": 66.6
+     },
+     "hub_profit": {
+      "Trindade": 3029.0,
+      "Aliados": 2829.3,
+      "Boavista": 2727.3,
+      "Asprela": 1794.5,
+      "Matosinhos": 2134.5,
+      "Gaia": 1901.2,
+      "Campanha": 1738.3,
+      "Paranhos": 1434.7,
+      "Ramalde": 832.8,
+      "Rio_Tinto": 759.8
+     },
+     "profit": 19181.4,
+     "expected_profit": null,
+     "plan_profit_full_use": 21496.5,
+     "benchmark_profit": 21584.3,
+     "total_fleet": 770.2,
+     "social_discount": true,
+     "avg_utilisation": 0.946,
+     "total_stockouts": 18,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 672
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 77.88393088820948,
+      "Aliados": 75.63104676459196,
+      "Boavista": 73.40082095830968,
+      "Asprela": 60.1875,
+      "Matosinhos": 60.138001543209874,
+      "Gaia": 54.42402343750002,
+      "Campanha": 47.811633873456785,
+      "Paranhos": 46.110124421296284,
+      "Ramalde": 40.802241512345674,
+      "Rio_Tinto": 37.08903067129629
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 77.9,
+      "Aliados": 75.6,
+      "Boavista": 73.4,
+      "Asprela": 60.2,
+      "Matosinhos": 60.1,
+      "Gaia": 54.4,
+      "Campanha": 47.8,
+      "Paranhos": 46.1,
+      "Ramalde": 40.8,
+      "Rio_Tinto": 37.1
+     },
+     "hub_profit": {
+      "Trindade": 2977.8,
+      "Aliados": 2771.7,
+      "Boavista": 2680.2,
+      "Asprela": 1390.7,
+      "Matosinhos": 1791.4,
+      "Gaia": 1396.8,
+      "Campanha": 1059.1,
+      "Paranhos": 1005.5,
+      "Ramalde": 776.1,
+      "Rio_Tinto": 615.3
+     },
+     "profit": 16464.7,
+     "expected_profit": null,
+     "plan_profit_full_use": 17352.1,
+     "benchmark_profit": 17352.1,
+     "total_fleet": 573.5,
+     "social_discount": false,
+     "avg_utilisation": 0.978,
+     "total_stockouts": 48,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 585
+    }
+   },
+   "prices": {
+    "Trindade": 83.83,
+    "Aliados": 82.7,
+    "Boavista": 81.59,
+    "Asprela": 74.98,
+    "Matosinhos": 74.96,
+    "Gaia": 72.11,
+    "Campanha": 68.8,
+    "Paranhos": 67.95,
+    "Ramalde": 65.31,
+    "Rio_Tinto": 63.45
+   },
+   "consumer_surplus": 46035.6,
+   "switches": 22,
+   "regulator": {
+    "tick": 8,
+    "city_total_fleet": 1343.6,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": true,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 9,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 91.05803455589526,
+      "Aliados": 88.96225439548179,
+      "Boavista": 86.88755248380812,
+      "Asprela": 79.90625,
+      "Matosinhos": 79.85692515432099,
+      "Gaia": 74.16298828125002,
+      "Campanha": 72.45992380401233,
+      "Paranhos": 70.76438223379628,
+      "Ramalde": 64.9322125771605,
+      "Rio_Tinto": 61.7749291087963
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 84.5,
+      "Aliados": 82.6,
+      "Boavista": 80.7,
+      "Asprela": 79.9,
+      "Matosinhos": 79.9,
+      "Gaia": 74.2,
+      "Campanha": 77.4,
+      "Paranhos": 75.7,
+      "Ramalde": 69.3,
+      "Rio_Tinto": 66.7
+     },
+     "hub_profit": {
+      "Trindade": 3028.4,
+      "Aliados": 2828.7,
+      "Boavista": 2726.7,
+      "Asprela": 1623.7,
+      "Matosinhos": 2218.9,
+      "Gaia": 1900.5,
+      "Campanha": 1737.6,
+      "Paranhos": 1279.9,
+      "Ramalde": 1054.0,
+      "Rio_Tinto": 1118.6
+     },
+     "profit": 19517.1,
+     "expected_profit": null,
+     "plan_profit_full_use": 21528.2,
+     "benchmark_profit": 21616.4,
+     "total_fleet": 770.8,
+     "social_discount": true,
+     "avg_utilisation": 0.956,
+     "total_stockouts": 22,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 691
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 77.76822740163863,
+      "Aliados": 75.51800629477552,
+      "Boavista": 73.29041672203316,
+      "Asprela": 60.078125,
+      "Matosinhos": 60.028694058641975,
+      "Gaia": 54.32250976562502,
+      "Campanha": 47.70571599744776,
+      "Paranhos": 46.00652738826566,
+      "Ramalde": 40.70737587547483,
+      "Rio_Tinto": 36.99773832576567
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 77.8,
+      "Aliados": 75.5,
+      "Boavista": 73.3,
+      "Asprela": 60.1,
+      "Matosinhos": 60.0,
+      "Gaia": 54.3,
+      "Campanha": 47.7,
+      "Paranhos": 46.0,
+      "Ramalde": 40.7,
+      "Rio_Tinto": 37.0
+     },
+     "hub_profit": {
+      "Trindade": 2984.9,
+      "Aliados": 2778.6,
+      "Boavista": 2578.1,
+      "Asprela": 1797.0,
+      "Matosinhos": 1797.7,
+      "Gaia": 1402.5,
+      "Campanha": 1065.0,
+      "Paranhos": 1011.2,
+      "Ramalde": 781.2,
+      "Rio_Tinto": 620.1
+     },
+     "profit": 16816.3,
+     "expected_profit": null,
+     "plan_profit_full_use": 17334.6,
+     "benchmark_profit": 17334.6,
+     "total_fleet": 572.4,
+     "social_discount": false,
+     "avg_utilisation": 0.986,
+     "total_stockouts": 59,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 566
+    }
+   },
+   "prices": {
+    "Trindade": 83.85,
+    "Aliados": 82.73,
+    "Boavista": 81.61,
+    "Asprela": 75.01,
+    "Matosinhos": 74.98,
+    "Gaia": 72.13,
+    "Campanha": 68.82,
+    "Paranhos": 67.97,
+    "Ramalde": 65.33,
+    "Rio_Tinto": 63.47
+   },
+   "consumer_surplus": 46005.0,
+   "switches": 39,
+   "regulator": {
+    "tick": 9,
+    "city_total_fleet": 1343.2,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": true,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 10,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 91.11588629918069,
+      "Aliados": 89.01877463039001,
+      "Boavista": 86.94275460194638,
+      "Asprela": 79.9609375,
+      "Matosinhos": 79.91157889660494,
+      "Gaia": 74.21374511718751,
+      "Campanha": 72.51288274201686,
+      "Paranhos": 70.8161807503116,
+      "Ramalde": 64.97964539559591,
+      "Rio_Tinto": 61.82057528156161
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 84.6,
+      "Aliados": 82.6,
+      "Boavista": 80.7,
+      "Asprela": 80.0,
+      "Matosinhos": 79.9,
+      "Gaia": 74.2,
+      "Campanha": 77.4,
+      "Paranhos": 75.7,
+      "Ramalde": 69.4,
+      "Rio_Tinto": 66.7
+     },
+     "hub_profit": {
+      "Trindade": 3025.5,
+      "Aliados": 2825.9,
+      "Boavista": 2724.0,
+      "Asprela": 2216.1,
+      "Matosinhos": 2216.2,
+      "Gaia": 1734.6,
+      "Campanha": 1345.1,
+      "Paranhos": 1200.4,
+      "Ramalde": 1199.9,
+      "Rio_Tinto": 900.7
+     },
+     "profit": 19388.3,
+     "expected_profit": null,
+     "plan_profit_full_use": 21535.5,
+     "benchmark_profit": 21625.5,
+     "total_fleet": 771.3,
+     "social_discount": true,
+     "avg_utilisation": 0.951,
+     "total_stockouts": 10,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 691
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 77.73516926261837,
+      "Aliados": 75.48570901768508,
+      "Boavista": 73.25887265452556,
+      "Asprela": 60.046875,
+      "Matosinhos": 59.99746334876543,
+      "Gaia": 54.29350585937502,
+      "Campanha": 47.67545374715948,
+      "Paranhos": 45.9769282359712,
+      "Ramalde": 40.68027140779745,
+      "Rio_Tinto": 36.97165479847121
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 77.7,
+      "Aliados": 75.5,
+      "Boavista": 73.3,
+      "Asprela": 60.0,
+      "Matosinhos": 60.0,
+      "Gaia": 54.3,
+      "Campanha": 47.7,
+      "Paranhos": 46.0,
+      "Ramalde": 40.7,
+      "Rio_Tinto": 37.0
+     },
+     "hub_profit": {
+      "Trindade": 2985.4,
+      "Aliados": 2779.2,
+      "Boavista": 2578.7,
+      "Asprela": 1797.7,
+      "Matosinhos": 1698.4,
+      "Gaia": 1403.3,
+      "Campanha": 974.0,
+      "Paranhos": 1012.0,
+      "Ramalde": 782.0,
+      "Rio_Tinto": 620.9
+     },
+     "profit": 16631.7,
+     "expected_profit": null,
+     "plan_profit_full_use": 17319.3,
+     "benchmark_profit": 17319.3,
+     "total_fleet": 572.1,
+     "social_discount": false,
+     "avg_utilisation": 0.982,
+     "total_stockouts": 32,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 566
+    }
+   },
+   "prices": {
+    "Trindade": 83.84,
+    "Aliados": 82.71,
+    "Boavista": 81.6,
+    "Asprela": 75.0,
+    "Matosinhos": 74.97,
+    "Gaia": 72.12,
+    "Campanha": 68.81,
+    "Paranhos": 67.96,
+    "Ramalde": 65.32,
+    "Rio_Tinto": 63.46
+   },
+   "consumer_surplus": 46020.3,
+   "switches": 10,
+   "regulator": {
+    "tick": 10,
+    "city_total_fleet": 1343.4,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": true,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 11,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 91.13241536869081,
+      "Aliados": 89.03492326893523,
+      "Boavista": 86.95852663570018,
+      "Asprela": 79.9765625,
+      "Matosinhos": 79.92719425154321,
+      "Gaia": 74.22824707031252,
+      "Campanha": 72.528013867161,
+      "Paranhos": 70.83098032645883,
+      "Ramalde": 64.9931976294346,
+      "Rio_Tinto": 61.83361704520884
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 84.6,
+      "Aliados": 82.7,
+      "Boavista": 80.7,
+      "Asprela": 80.0,
+      "Matosinhos": 79.9,
+      "Gaia": 74.2,
+      "Campanha": 77.4,
+      "Paranhos": 75.8,
+      "Ramalde": 69.4,
+      "Rio_Tinto": 66.8
+     },
+     "hub_profit": {
+      "Trindade": 3025.4,
+      "Aliados": 2825.8,
+      "Boavista": 2723.8,
+      "Asprela": 1620.9,
+      "Matosinhos": 2216.0,
+      "Gaia": 1897.9,
+      "Campanha": 1812.9,
+      "Paranhos": 1662.4,
+      "Ramalde": 1421.8,
+      "Rio_Tinto": 1260.1
+     },
+     "profit": 20467.0,
+     "expected_profit": null,
+     "plan_profit_full_use": 21543.4,
+     "benchmark_profit": 21633.7,
+     "total_fleet": 771.4,
+     "social_discount": true,
+     "avg_utilisation": 0.979,
+     "total_stockouts": 27,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 696
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 77.70624339097566,
+      "Aliados": 75.45744890023099,
+      "Boavista": 73.23127159545645,
+      "Asprela": 60.01953125,
+      "Matosinhos": 59.970136477623456,
+      "Gaia": 54.26812744140627,
+      "Campanha": 47.64897427815721,
+      "Paranhos": 45.951028977713534,
+      "Ramalde": 40.656554998579736,
+      "Rio_Tinto": 36.94883171208855
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 77.7,
+      "Aliados": 75.5,
+      "Boavista": 73.2,
+      "Asprela": 60.0,
+      "Matosinhos": 60.0,
+      "Gaia": 54.3,
+      "Campanha": 47.6,
+      "Paranhos": 46.0,
+      "Ramalde": 40.7,
+      "Rio_Tinto": 36.9
+     },
+     "hub_profit": {
+      "Trindade": 2987.2,
+      "Aliados": 2780.9,
+      "Boavista": 2580.4,
+      "Asprela": 1799.2,
+      "Matosinhos": 1700.0,
+      "Gaia": 1404.7,
+      "Campanha": 1067.3,
+      "Paranhos": 1013.4,
+      "Ramalde": 609.1,
+      "Rio_Tinto": 622.1
+     },
+     "profit": 16564.4,
+     "expected_profit": null,
+     "plan_profit_full_use": 17315.0,
+     "benchmark_profit": 17315.0,
+     "total_fleet": 571.9,
+     "social_discount": false,
+     "avg_utilisation": 0.979,
+     "total_stockouts": 29,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 561
+    }
+   },
+   "prices": {
+    "Trindade": 83.84,
+    "Aliados": 82.72,
+    "Boavista": 81.61,
+    "Asprela": 75.0,
+    "Matosinhos": 74.98,
+    "Gaia": 72.13,
+    "Campanha": 68.82,
+    "Paranhos": 67.97,
+    "Ramalde": 65.32,
+    "Rio_Tinto": 63.47
+   },
+   "consumer_surplus": 46012.6,
+   "switches": 21,
+   "regulator": {
+    "tick": 11,
+    "city_total_fleet": 1343.3,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": true,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 12,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 91.14687830451217,
+      "Aliados": 89.04905332766228,
+      "Boavista": 86.97232716523473,
+      "Asprela": 79.990234375,
+      "Matosinhos": 79.9408576871142,
+      "Gaia": 74.24093627929689,
+      "Campanha": 72.54125360166213,
+      "Paranhos": 70.84392995558767,
+      "Ramalde": 65.00505583404346,
+      "Rio_Tinto": 61.84502858840017
+     },
+     "safeguard_notes": [],
+     "guardrail": "equity ratio 0.52 < 0.60: moved 19 vehicles from core to periphery (new ratio 0.60)",
+     "fleet": {
+      "Trindade": 84.6,
+      "Aliados": 82.7,
+      "Boavista": 80.7,
+      "Asprela": 80.0,
+      "Matosinhos": 79.9,
+      "Gaia": 74.2,
+      "Campanha": 77.5,
+      "Paranhos": 75.8,
+      "Ramalde": 69.4,
+      "Rio_Tinto": 66.8
+     },
+     "hub_profit": {
+      "Trindade": 3024.7,
+      "Aliados": 2918.8,
+      "Boavista": 2723.1,
+      "Asprela": 1960.3,
+      "Matosinhos": 2215.4,
+      "Gaia": 1897.3,
+      "Campanha": 1422.3,
+      "Paranhos": 1199.6,
+      "Ramalde": 1347.2,
+      "Rio_Tinto": 1259.6
+     },
+     "profit": 19968.1,
+     "expected_profit": null,
+     "plan_profit_full_use": 21545.2,
+     "benchmark_profit": 21635.8,
+     "total_fleet": 771.6,
+     "social_discount": true,
+     "avg_utilisation": 0.966,
+     "total_stockouts": 16,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 699
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 77.6979788562206,
+      "Aliados": 75.44937458095838,
+      "Boavista": 73.22338557857955,
+      "Asprela": 60.01171875,
+      "Matosinhos": 59.96232880015432,
+      "Gaia": 54.26087646484377,
+      "Campanha": 47.64140871558514,
+      "Paranhos": 45.94362918963992,
+      "Ramalde": 40.64977888166039,
+      "Rio_Tinto": 36.94231083026493
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "fleet": {
+      "Trindade": 77.7,
+      "Aliados": 75.4,
+      "Boavista": 73.2,
+      "Asprela": 60.0,
+      "Matosinhos": 60.0,
+      "Gaia": 54.3,
+      "Campanha": 47.6,
+      "Paranhos": 45.9,
+      "Ramalde": 40.6,
+      "Rio_Tinto": 36.9
+     },
+     "hub_profit": {
+      "Trindade": 2987.4,
+      "Aliados": 2781.0,
+      "Boavista": 2580.5,
+      "Asprela": 1799.4,
+      "Matosinhos": 1700.2,
+      "Gaia": 1404.9,
+      "Campanha": 975.7,
+      "Paranhos": 651.2,
+      "Ramalde": 783.5,
+      "Rio_Tinto": 622.4
+     },
+     "profit": 16286.1,
+     "expected_profit": null,
+     "plan_profit_full_use": 17311.2,
+     "benchmark_profit": 17311.2,
+     "total_fleet": 571.8,
+     "social_discount": false,
+     "avg_utilisation": 0.971,
+     "total_stockouts": 34,
+     "regulator_flags": [
+      "peripheral equity ratio 0.50 below minimum"
+     ],
+     "riders": 558
+    }
+   },
+   "prices": {
+    "Trindade": 83.84,
+    "Aliados": 82.72,
+    "Boavista": 81.6,
+    "Asprela": 75.0,
+    "Matosinhos": 74.97,
+    "Gaia": 72.12,
+    "Campanha": 68.81,
+    "Paranhos": 67.97,
+    "Ramalde": 65.32,
+    "Rio_Tinto": 63.47
+   },
+   "consumer_surplus": 46016.5,
+   "switches": 19,
+   "regulator": {
+    "tick": 12,
+    "city_total_fleet": 1343.4,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.499,
+    "equity_ratio_velogrid": 0.6,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": true,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.50 below minimum"
+    ]
+   }
+  }
+ ]
+}
