@@ -21,6 +21,7 @@ Status: **D** = decided, **R** = decided but to revisit with data, **O** = open.
 | D11 | SDG metric & guardrail | Peripheral Access Equity Ratio, minimum 0.60, deterministic reallocation | R |
 | D12 | Safeguards / escape capsule | Clip + per-tick fallback + kill switch | D |
 | D13 | Prompt v2 | Clarified labels after the first real run; v1 kept as an ablation | D |
+| D14 | JSON reminder | Remind the answer format after tool results; switch to compare | D |
 | O1 | Price as a decision | Fleet only for now; bounded price adjustment (±20%) is level 3 | O |
 | O2 | Charging network | Not modelled; level 4 if time allows | O |
 | O3 | LLM "board" (Regulator + Managing Partner with CrewAI) | Deterministic today; CrewAI board is the next step | O |
@@ -102,3 +103,15 @@ Three levels, all deterministic:
   `my_equity_ratio`), market-wide flags labelled as such. v1 kept (`--prompt v1`) → prompt-phrasing
   ablation, as suggested in the Class 11 validation guide.
 - **Also decided.** `LLM_REASONING_EFFORT=none` for local runs: 72 s/week instead of 12 min/week.
+
+### D14 — JSON reminder after tool results (14-12-2026)
+- **Evidence.** In the 13-12 runs only 47% of decisions were valid at the first try (100% after one repair).
+  The trajectories now store the reason of every repair: all but one were "no JSON object found" — after
+  using the tools the model answered in prose.
+- **Decision.** After the tool results, the loop adds one short user message: when you are done, reply with
+  ONLY the JSON object. Default on; `--no-json-reminder` turns it off.
+- **Consequence for comparisons.** Runs before 14-12 were made without the reminder. Compare like with like:
+  the reminder can change behaviour, not only format (it may make the agent stop calling tools sooner).
+- **Also changed.** Experiment trajectories are now named after the experiment and variant
+  (`..._ablation-no_memory-rep1_...`) and each ablation call writes its own CSV. Before, the file name did not
+  say which variant it was, and the variants were misread once (see AI log, entry 6).

@@ -47,6 +47,14 @@ def test_tool_then_answer():
     assert b.seen[1][-1]["content"] == "4"            # tool result went back to the model
 
 
+def test_json_reminder_follows_tool_results():
+    b = Scripted([tool_call("double", {"x": 2}), text(GOOD)])
+    run_agent_turn(b, "sys", "user", [{}], {"double": lambda x: 2 * x}, 4, json_reminder=True)
+    sent = b.seen[1]
+    assert sent[-2]["role"] == "tool" and sent[-2]["content"] == "4"
+    assert sent[-1]["role"] == "user" and "ONLY the JSON object" in sent[-1]["content"]
+
+
 def test_bad_json_is_repaired_once():
     b = Scripted([text("I think 10 vehicles"), text("```json\n" + GOOD + "\n```")])
     d, trace = run_agent_turn(b, "sys", "user", [], {}, 4)

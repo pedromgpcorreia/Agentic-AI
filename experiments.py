@@ -11,6 +11,7 @@ Examples
   uv run python experiments.py consistency --runs 3 --backend openai
   uv run python experiments.py topology --seeds 10
   uv run python experiments.py ablation --seeds 5 --backend openai
+  uv run python experiments.py ablation --seeds 1 --repeats 2 --variants no_memory no_guardrail --backend openai
 """
 import argparse
 import json
@@ -31,15 +32,16 @@ STAMP = time.strftime("%Y%m%d-%H%M%S")
 _counter = 0
 
 
-def run_one(cfg: Config) -> tuple[AuraModel, dict]:
-    """Run and save the full trajectory (evidence of reproducibility)."""
+def run_one(cfg: Config, label: str) -> tuple[AuraModel, dict]:
+    """Run and save the full trajectory (evidence of reproducibility).
+    `label` names the experiment and variant in the file name, e.g. 'ablation-no_memory'."""
     global _counter
     _counter += 1
     m = AuraModel(cfg)
     summary = m.run()
     d = OUT / "trajectories"
     d.mkdir(parents=True, exist_ok=True)
-    name = (f"{STAMP}_{_counter:03d}_{cfg.topology}_{cfg.velogrid_controller}-vs-{cfg.metromove_controller}"
+    name = (f"{STAMP}_{_counter:03d}_{label}_{cfg.topology}_{cfg.velogrid_controller}-vs-{cfg.metromove_controller}"
             f"_{cfg.llm_backend}_prompt{cfg.prompt_version}_seed{cfg.seed}.json")
     (d / name).write_text(json.dumps({"summary": summary, "trajectory": m.history}, indent=1, default=str))
     return m, summary
@@ -64,7 +66,7 @@ def cv(xs: list[float]) -> float:
 # ------------------------------------------------------------------ layer 2
 def consistency(base: Config, runs: int) -> None:
     """Identical inputs (same seed!) -> any difference comes from the LLM."""
-    models = [run_one(base)[0] for _ in range(runs)]
+    models = [run_one(base, f"consistency-run{i + 1}")[0] for i in range(runs)]
     ticks, hubs = base.ticks, models[0].hubs
 
     def direction(m, t, h):
@@ -106,25 +108,34 @@ def consistency(base: Config, runs: int) -> None:
 
 # ------------------------------------------------------------ sensitivity
 def topology(base: Config, seeds: int) -> None:
-    rows = [row(run_one(base.with_(topology=t, seed=s))[1], topology=t, seed=s)
+    rows = [row(run_one(base.with_(topology=t, seed=s), f"topology-{t}")[1], topology=t, seed=s)
             for t in ("radial", "small_world") for s in range(seeds)]
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "topology_sweep.csv", index=False)
     print(df.groupby("topology").agg(["mean", "std"]).drop(columns="seed").round(1).T.to_string())
 
 
-def ablation(base: Config, seeds: int) -> None:
+def ablation(base: Config, seeds: int, only: list[str] | None = None, repeats: int = 1) -> None:
+    """All variants (or `only` some of them) x seeds 0..seeds-1 x `repeats` runs with the same seed
+    (same seed = any difference between repeats comes from the LLM)."""
     variants = {"full": {}, "no_memory": {"memory": False}, "no_word_of_mouth": {"word_of_mouth": False},
                 "no_guardrail": {"sdg_guardrail": False},
                 # no_kill_switch left out: the switch never fired in real runs, so that
                 # variant would only repeat "full" (the switch is verified in tests/)
                 "prompt_v1": {"prompt_version": "v1"},
                 "cournot_benchmark": {"velogrid_controller": "cournot"}}
-    rows = [row(run_one(base.with_(seed=s, **chg))[1], variant=name, seed=s)
-            for name, chg in variants.items() for s in range(seeds)]
+    if only:
+        unknown = set(only) - set(variants)
+        if unknown:
+            raise SystemExit(f"unknown variants {sorted(unknown)}; choose from {sorted(variants)}")
+        variants = {k: v for k, v in variants.items() if k in only}
+    rows = [row(run_one(base.with_(seed=s, **chg), f"ablation-{name}-rep{r + 1}")[1], variant=name, seed=s, repeat=r + 1)
+            for name, chg in variants.items() for s in range(seeds) for r in range(repeats)]
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "ablation.csv", index=False)
-    print(df.groupby("variant").mean(numeric_only=True).drop(columns="seed").round(1).to_string())
+    out = OUT / f"ablation_{STAMP}.csv"            # one file per call: earlier results are never overwritten
+    df.to_csv(out, index=False)
+    print(df.groupby("variant").mean(numeric_only=True).drop(columns=["seed", "repeat"]).round(1).to_string())
+    print(f"saved {out}")
 
 
 if __name__ == "__main__":
@@ -138,6 +149,8 @@ if __name__ == "__main__":
     p.add_argument("--metromove", choices=["llm", "cournot"], default="cournot")
     p.add_argument("--ticks", type=int, default=12)
     p.add_argument("--prompt", choices=["v1", "v2"], default="v2")
+    p.add_argument("--variants", nargs="+", help="ablation only: run just these variants, e.g. full no_memory")
+    p.add_argument("--repeats", type=int, default=1, help="ablation only: runs per variant and seed")
     a = p.parse_args()
     OUT.mkdir(exist_ok=True)
     cfg = Config(llm_backend=a.backend, topology=a.topology, ticks=a.ticks,
@@ -145,4 +158,4 @@ if __name__ == "__main__":
                  prompt_version=a.prompt)
     {"consistency": lambda: consistency(cfg, a.runs),
      "topology": lambda: topology(cfg, a.seeds),
-     "ablation": lambda: ablation(cfg, a.seeds)}[a.experiment]()
+     "ablation": lambda: ablation(cfg, a.seeds, a.variants, a.repeats)}[a.experiment]()

@@ -123,7 +123,8 @@ class LLMController:
                 "Decide next week's fleet for every hub.")
         try:
             decision, trace = run_agent_turn(self.backend, self.system, user, TOOLS,
-                                             tool_impls, self.cfg.max_tool_rounds)
+                                             tool_impls, self.cfg.max_tool_rounds,
+                                             json_reminder=self.cfg.json_reminder)
         except LLMError as e:                      # escape capsule, level 1: per-tick fallback
             plan, _ = self.fallback.decide(obs)
             return plan, {"controller": "cournot (fallback)", "error": str(e)}

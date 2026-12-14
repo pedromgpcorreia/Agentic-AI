@@ -39,8 +39,13 @@ rationale, reflection, tool call, safeguard note and regulator flag) to
 ```bash
 uv run python experiments.py consistency --runs 3 --backend openai   # flip rate, CV, schema compliance
 uv run python experiments.py topology --seeds 10 --velogrid cournot  # radial vs small-world
-uv run python experiments.py ablation --seeds 3 --backend openai     # memory / word of mouth / guardrail / kill switch off
+uv run python experiments.py ablation --seeds 1 --backend openai     # every variant once: memory / word of mouth / guardrail off, prompt v1
+uv run python experiments.py ablation --seeds 1 --repeats 2 --variants no_memory no_guardrail --backend openai  # repeat chosen variants
 ```
+
+Trajectories go to `results/trajectories/`, named after the experiment and variant
+(e.g. `..._ablation-no_memory-rep1_...`). Runs made before 14-12-2026 have no variant in the name and no
+JSON reminder (DECISIONS.md D14).
 
 The mock backend is a scripted stand-in that follows the protocol (calls a tool,
 returns JSON) but does not reason. Use it to test the code, never as a result.

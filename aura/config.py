@@ -84,6 +84,7 @@ class Config:
 
     # ---------------- LLM [D9] ----------------
     prompt_version: str = "v2"          # "v1" = first prompt (ambiguous labels), "v2" = clarified [D13]
+    json_reminder: bool = True          # remind the JSON format after tool results [D14]
     temperature: float = 0.2
     max_tool_rounds: int = 4
     memory_episodes: int = 3            # recent episodes shown in full

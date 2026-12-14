@@ -61,14 +61,13 @@ class MockBackend:
     name = "mock"
 
     def chat(self, messages: list, tools: list | None):
-        last = messages[-1]
-        role = last["role"] if isinstance(last, dict) else last.role
-        if role == "user" and tools:
+        tool_msgs = [m for m in messages if (m["role"] if isinstance(m, dict) else m.role) == "tool"]
+        if not tool_msgs:
             call = SimpleNamespace(id="mock-1", type="function",
                                    function=SimpleNamespace(name="best_response_plan", arguments="{}"))
             return SimpleNamespace(role="assistant", content=None, tool_calls=[call]), 0
         # we have the tool result: build the answer from it
-        br = json.loads(_content(last))
+        br = json.loads(_content(tool_msgs[-1]))
         obs = _observation_from(messages)
         fleet = dict(br)
         eq = obs.get("equity", {})
@@ -95,8 +94,17 @@ def make_backend(name: str, temperature: float):
 
 
 # ======================================================== tool-calling loop
+# [D14] After real runs, every repair had the same cause: after using the tools the model
+# answered in prose with no JSON ("no JSON object found"). This short reminder follows the
+# tool results. It is a prompt change, so it is a switch (Config.json_reminder).
+JSON_REMINDER = ("Tool results are above. Call more tools if you need them; when you are done, "
+                 "your reply must be ONLY the JSON object with the keys reflection, lesson, fleet, "
+                 "rationale, expected_profit - no text before or after it.")
+
+
 def run_agent_turn(backend, system: str, user: str, tools: list,
-                   tool_impls: dict[str, Callable[..., Any]], max_rounds: int) -> tuple[FleetDecision, dict]:
+                   tool_impls: dict[str, Callable[..., Any]], max_rounds: int,
+                   json_reminder: bool = False) -> tuple[FleetDecision, dict]:
     """One agent decision: let the model call tools, then parse its final JSON.
 
     Returns (decision, trace). Raises LLMError if no valid decision is obtained
@@ -105,12 +113,12 @@ def run_agent_turn(backend, system: str, user: str, tools: list,
     trace = {"tool_calls": [], "tokens": 0, "repairs": 0, "backend": backend.name, "seconds": 0.0}
     t0 = time.time()
     try:
-        return _turn(backend, messages, tools, tool_impls, max_rounds, trace)
+        return _turn(backend, messages, tools, tool_impls, max_rounds, trace, json_reminder)
     finally:
         trace["seconds"] = round(time.time() - t0, 1)
 
 
-def _turn(backend, messages, tools, tool_impls, max_rounds, trace):
+def _turn(backend, messages, tools, tool_impls, max_rounds, trace, json_reminder=False):
     repaired = False
     tool_rounds = 0
     for _ in range(max_rounds + 3):
@@ -132,6 +140,8 @@ def _turn(backend, messages, tools, tool_impls, max_rounds, trace):
                 trace["tool_calls"].append({"name": name, "args": call.function.arguments})
                 messages.append({"role": "tool", "tool_call_id": call.id,
                                  "content": json.dumps(result)})
+            if json_reminder:
+                messages.append({"role": "user", "content": JSON_REMINDER})
             tool_rounds += 1
             if tool_rounds >= max_rounds:
                 tools = None  # stop offering tools: force a final answer

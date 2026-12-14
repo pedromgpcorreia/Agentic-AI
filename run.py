@@ -30,12 +30,13 @@ def parse() -> Config:
     p.add_argument("--no-guardrail", action="store_true")
     p.add_argument("--no-kill-switch", action="store_true")
     p.add_argument("--prompt", choices=["v1", "v2"], default="v2", help="LLM prompt version [D13]")
+    p.add_argument("--no-json-reminder", action="store_true", help="drop the JSON reminder after tool results [D14]")
     a = p.parse_args()
     return Config(topology=a.topology, velogrid_controller=a.velogrid, metromove_controller=a.metromove,
                   llm_backend=a.backend, ticks=a.ticks, seed=a.seed,
                   word_of_mouth=not a.no_word_of_mouth, memory=not a.no_memory,
                   sdg_guardrail=not a.no_guardrail, kill_switch=not a.no_kill_switch,
-                  prompt_version=a.prompt)
+                  prompt_version=a.prompt, json_reminder=not a.no_json_reminder)
 
 
 def save_run(model: AuraModel, summary: dict, out_dir: Path, label: str) -> Path:
