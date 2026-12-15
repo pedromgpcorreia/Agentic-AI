@@ -7,6 +7,8 @@ Examples
   uv run python run.py --backend openai                  # real LLM (needs .env)
   uv run python run.py --metromove llm --backend openai  # LLM vs LLM
   uv run python run.py --topology small_world --no-word-of-mouth
+  uv run python run.py --board --backend openai --ticks 4     # with the strategy board [D15]
+  uv run python run.py --board --shock-week 7 --backend openai  # board + mid-run cost shock [D19]
 """
 import argparse
 import json
@@ -31,12 +33,38 @@ def parse() -> Config:
     p.add_argument("--no-kill-switch", action="store_true")
     p.add_argument("--prompt", choices=["v1", "v2"], default="v2", help="LLM prompt version [D13]")
     p.add_argument("--no-json-reminder", action="store_true", help="drop the JSON reminder after tool results [D14]")
+    add_board_args(p)
     a = p.parse_args()
     return Config(topology=a.topology, velogrid_controller=a.velogrid, metromove_controller=a.metromove,
                   llm_backend=a.backend, ticks=a.ticks, seed=a.seed,
                   word_of_mouth=not a.no_word_of_mouth, memory=not a.no_memory,
                   sdg_guardrail=not a.no_guardrail, kill_switch=not a.no_kill_switch,
-                  prompt_version=a.prompt, json_reminder=not a.no_json_reminder)
+                  prompt_version=a.prompt, json_reminder=not a.no_json_reminder, **board_kwargs(a))
+
+
+def add_board_args(p: argparse.ArgumentParser) -> None:
+    """Switches of the strategy board and the cost shock [D15-D19] (shared with experiments.py)."""
+    p.add_argument("--board", action="store_true", help="strategy board meets every --board-every weeks [D15]")
+    p.add_argument("--board-every", type=int, default=4)
+    p.add_argument("--board-process", choices=["sequential", "hierarchical"], default="sequential", help="[D18]")
+    p.add_argument("--sdgs", type=int, nargs="+", default=[10, 11], help="SDGs reported in the brief [D17]")
+    p.add_argument("--board-verbose", action="store_true", help="show the CrewAI log")
+    p.add_argument("--shock-week", type=int, default=None, help="MetroMove subsidy + tighter cap from this week [D19]")
+
+
+def board_kwargs(a: argparse.Namespace) -> dict:
+    return dict(board=a.board, board_every=a.board_every, board_process=a.board_process,
+                board_sdgs=tuple(a.sdgs), board_verbose=a.board_verbose, shock_week=a.shock_week)
+
+
+def run_tag(cfg: Config) -> str:
+    """File-name suffix for the board and the shock (empty for older-style runs)."""
+    tag = ""
+    if cfg.board:
+        tag += "_board" + ("-hier" if cfg.board_process == "hierarchical" else "")
+    if cfg.shock_week is not None:
+        tag += f"_shock{cfg.shock_week}"
+    return tag
 
 
 def save_run(model: AuraModel, summary: dict, out_dir: Path, label: str) -> Path:
@@ -55,6 +83,16 @@ def print_summary(s: dict) -> None:
               f"riders {t['final_riders']:>4d} | stockouts {t['stockouts']:>4d} | "
               f"fallbacks {t['fallback_ticks']} | guardrail {t['guardrail_ticks']} | "
               f"kill switch {t['kill_switch_ejected_at']}")
+    if s.get("intervention_rate_velogrid") is not None:
+        print(f"  VeloGrid weeks with a fixed-rule intervention: {s['intervention_rate_velogrid']:.0%}")
+    if "board" in s:
+        b = s["board"]
+        print(f"  board: {b['meetings']} meetings ({', '.join(b['engines'])}) | {b['seconds']:.0f} s | "
+              f"{b['tokens']} tokens | verifier rejections {b['verifier_rejections']} | "
+              f"SDG breach -> recommendation changed {b['sdg_changed_recommendation']}/{b['meetings']} | "
+              f"mean directive gap {b['mean_directive_gap']}")
+    if "shock" in s:
+        print(f"  shock at week {s['shock']['week']}: {s['shock']['before']} -> {s['shock']['after']}")
     sn = s["social_network"]
     print(f"  market equity ratio (final): {s['final_equity_ratio_market']:.2f} | switches: {s['total_switches']} | "
           f"firm assortativity {sn['firm_assortativity_start']:+.3f} -> {sn['firm_assortativity_end']:+.3f}")
@@ -67,7 +105,7 @@ if __name__ == "__main__":
     summary = model.run()
     summary["runtime_s"] = round(time.time() - t0, 1)
     label = (f"{cfg.topology}_{cfg.velogrid_controller}-vs-{cfg.metromove_controller}_{cfg.llm_backend}"
-             f"_prompt{cfg.prompt_version}_seed{cfg.seed}_{time.strftime('%Y%m%d-%H%M%S')}")
+             f"_prompt{cfg.prompt_version}{run_tag(cfg)}_seed{cfg.seed}_{time.strftime('%Y%m%d-%H%M%S')}")
     path = save_run(model, summary, Path("results"), label)
     print_summary(summary)
     print(f"\nTrajectory saved to {path} ({summary['runtime_s']} s)")

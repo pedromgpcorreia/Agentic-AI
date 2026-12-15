@@ -22,9 +22,15 @@ Status: **D** = decided, **R** = decided but to revisit with data, **O** = open.
 | D12 | Safeguards / escape capsule | Clip + per-tick fallback + kill switch | D |
 | D13 | Prompt v2 | Clarified labels after the first real run; v1 kept as an ablation | D |
 | D14 | JSON reminder | Remind the answer format after tool results; switch to compare | D |
+| D15 | Strategy board (merge with the class exercise) | The class 4-agent CrewAI crew meets on top of the simulation before weeks 1, 5, 9 | D |
+| D16 | How the board acts | Its brief becomes a directive in the weekly agent's observation; the equity guardrail stays as a safety net | D |
+| D17 | SDG rule of the Managing Partner | The Partner checks the equity of the **Quant's plan** and must change it if < 0.60; which SDGs the brief reports is a switch | R |
+| D18 | Board topology | Sequential by default; hierarchical kept as a switch (class results already compare them) | D |
+| D19 | Cost shock | Class "shock" scenario mid-run (week 7): MetroMove cost 45 → 22, city cap 1,400 → 1,150 | D |
+| D20 | Verifiers, one model, no thinking | Class numeric guardrails ("verifiers") on every board task; same model and .env as the weekly agent; thinking off | D |
 | O1 | Price as a decision | Fleet only for now; bounded price adjustment (±20%) is level 3 | O |
 | O2 | Charging network | Not modelled; level 4 if time allows | O |
-| O3 | LLM "board" (Regulator + Managing Partner with CrewAI) | Deterministic today; CrewAI board is the next step | O |
+| O3 | LLM "board" (Regulator + Managing Partner with CrewAI) | Done: see D15–D20 | D |
 | O4 | Which LLM | To choose after the tool-calling test (see README) | O |
 
 ---
@@ -115,3 +121,77 @@ Three levels, all deterministic:
 - **Also changed.** Experiment trajectories are now named after the experiment and variant
   (`..._ablation-no_memory-rep1_...`) and each ablation call writes its own CSV. Before, the file name did not
   say which variant it was, and the variants were misread once (see AI log, entry 6).
+
+### D15 — Strategy board: the class crew on top of the live city (15-12-2026)
+- **What.** The four agents of the class exercise (Project Aura, `class_exercise/`) become VeloGrid's strategy
+  board (`aura/board.py`). The weekly LLM agent stays the firm "on the ground"; the board is the strategy and
+  governance layer. Roles: Market Analyst (class Researcher; reads the simulation instead of a dossier), Quant
+  Strategist, Municipal Regulator (class Adversarial Critic, as the project brief suggests in 2.2.2), Managing
+  Partner (writes the brief with the SDG audit).
+- **When.** Before weeks 1, 5 and 9 (`board_every = 4`): 3 meetings per run. The first meeting is the class
+  entry decision; the other two react to what happened in the city.
+- **Alternatives.** Only at the end (cheap, but the board would only comment and could not show the Partner
+  changing the recommendation, as the brief asks); every 4 weeks plus extra meetings after shocks (more
+  realistic, but a variable number of meetings makes runs harder to compare).
+- **Switch.** `Config.board` / `--board`, off by default: every earlier run stays reproducible (checked: with
+  the board off, the trajectories of the mock, Cournot, small-world and prompt-v1 runs are identical to before).
+
+### D16 — How the board acts on the simulation
+- **Decision.** The Managing Partner's brief becomes `board_directive` in the weekly agent's observation until the
+  next meeting, and the weekly prompt gets one extra rule (follow it unless the data justify deviating, and say
+  why). Both only when the board is on. The deterministic equity guardrail (D11) stays active every week.
+- **New metric.** `directive_gap`: distance between the weekly agent's own proposal and the directive
+  (sum of absolute differences / directive total; 0 = followed exactly). Shows whether the two layers agree.
+- **Alternatives.** Partner replaces the guardrail (more "agentic", but no safety net if the LLM fails and we lose
+  the comparison with earlier runs); directive applied directly (the weekly agent would stop deciding in meeting
+  weeks and the two layers would blur).
+
+### D17 — The SDG rule: what the Managing Partner compares with 0.60
+- **Decision.** The equity ratio of the **Quant's proposed plan** (from the Regulator's `audit_plan` tool). If it
+  is below 0.60 the Partner must change the recommendation (tool `rebalance_for_equity`, or its own plan checked
+  with `audit_plan`); a verifier rejects any brief whose final plan is below the minimum.
+- **Why.** The project brief (2.3.3) asks to show "how your Managing Partner agent modifies VeloGrid's recommended
+  deployment strategy when that SDG indicator breaches a minimum threshold". The profit-maximising plan
+  concentrates vehicles in the centre (equity ≈ 0.46–0.49), so the change happens for real.
+- **Rejected.** Market-wide equity (always < 0.60 because of MetroMove, which VeloGrid does not control — the
+  mistake of prompt v1); last week's VeloGrid equity (already ≥ 0.60 thanks to the guardrail, so it never fires).
+- **Roles, as in the orchestration slides (separation of generation and verification).** The Quant proposes, the
+  Regulator audits, the Partner decides; Python computes every number.
+- **Threshold.** 0.60 comes from the course (Closure, *Human-in-the-loop MAS*, slide 8: `equity_threshold = 0.60`);
+  the metric is the project brief's own example ("Peripheral Access Equity Ratio"). It is a value judgement.
+- **To revisit (group).** Which SDGs: today 10 + 11 (`board_sdgs`, `--sdgs`). Option under discussion: 11 + 16,
+  with `intervention_rate_velogrid` (share of weeks in which a fixed rule had to correct the AI) as the SDG 16
+  metric; it is computed for every run, including earlier ones.
+
+### D18 — Sequential vs hierarchical board
+- **Decision.** Sequential by default; `--board-process hierarchical` kept. The class runs already compare them
+  (hierarchical: role collapse, +24% time, same decision), so we do not repeat that comparison unless time allows.
+- **Not tested end to end.** The hierarchical crew is built in the tests but only the real LLM runs it.
+
+### D19 — Cost shock in the middle of a run
+- **What.** `--shock-week 7`: from week 7, MetroMove's cost falls from 45 to 22 (green-fleet subsidy) and the city
+  cap from 1,400 to 1,150 — the class "shock" scenario. The weekly agent sees the new cap at once; the board
+  reacts at its week-9 meeting.
+- **Hypothesis 6 of the class exercise.** In the class, the cap was applied keeping MetroMove's fleet fixed
+  ("first come keeps the licence"), which gave VeloGrid 276.67 vehicles. Here the city cap cuts **both** firms
+  proportionally (`governance.enforce_city_cap`). Comparing the two tests the class's own hypothesis that a
+  different allocation of licences "would change everything". Report this explicitly.
+- **Mock check.** With the deterministic board and the mock agent, MetroMove's profit rises from 220k to 350k
+  after the shock; VeloGrid ends with 507 vehicles. Real-LLM results to come.
+
+### D20 — Verifiers, one model, no hidden thinking
+- **Verifiers.** The class "guardrails" (Python recomputes the agents' numbers and rejects answers that do not
+  match) on all four board tasks, plus the SDG rule above. Called *verifiers* here so they are not confused with
+  the SDG equity guardrail (D11). Up to 2 rejections per task; then the meeting is decided by the deterministic
+  board and the error is logged (escape capsule, as in D12).
+- **One model.** The board uses the same `.env` as the weekly agent (`BOARD_LLM_MODEL` may override it), so Ollama
+  does not hold two models in memory.
+- **Thinking off.** Test on 15-12-2026: `gemma4-12b-8k` without `reasoning_effort` answered "17 × 23" with 411
+  tokens of hidden reasoning; with `reasoning_effort: "none"`, 102 visible tokens and no reasoning. The class runs
+  (11–15 min each) had thinking on without knowing it. CrewAI 1.15.52 sends `reasoning_effort` to compatible
+  servers, so `LLM_REASONING_EFFORT=none` works for the board too.
+- **CrewAI settings.** Version pinned (1.15.52): the verifier hook reads the JSON from `.raw` because in this version
+  it runs before `.pydantic` is filled (class lesson). Telemetry and the end-of-run "View trace?" question are off.
+- **Engines.** `DeterministicBoard` (pure Python: mock backend, tests, fallback) and `CrewBoard` (CrewAI). Both
+  produce the same `BoardBrief`, so the tests check the contracts and verifiers without an LLM; the CrewAI wiring
+  is tested with a scripted fake LLM (`tests/test_board_crew.py`).

@@ -1,0 +1,67 @@
+{
+ "runs": 3,
+ "backend": "openai",
+ "topology": "radial",
+ "decision_flip_rate": 0.008,
+ "cv_total_fleet_mean": 0.0009,
+ "cv_cumulative_profit": 0.0008,
+ "schema_compliance_first_try": 0.972,
+ "fallback_rate": 0.0,
+ "kill_switch_runs": 0,
+ "tokens_total": 376340,
+ "seconds_per_decision": 72.2,
+ "cumulative_profit_per_run": [
+  315399.5,
+  315907.4,
+  315907.4
+ ],
+ "board": {
+  "meetings_per_run": 3,
+  "engines": [
+   [
+    "crewai-sequential",
+    "crewai-sequential",
+    "crewai-sequential"
+   ],
+   [
+    "crewai-sequential",
+    "crewai-sequential",
+    "crewai-sequential"
+   ],
+   [
+    "crewai-sequential",
+    "crewai-sequential",
+    "crewai-sequential"
+   ]
+  ],
+  "verifier_rejections_total": 0,
+  "fallback_meetings": 0,
+  "sdg_breach_meetings": 9,
+  "sdg_changed_recommendation": 9,
+  "recommended_total_by_meeting": [
+   [
+    582.2,
+    727.4,
+    749.2
+   ],
+   [
+    582.2,
+    727.4,
+    749.2
+   ],
+   [
+    582.2,
+    727.4,
+    749.2
+   ]
+  ],
+  "cv_recommended_total_mean": 0.0,
+  "seconds_per_meeting": 216.4,
+  "tokens_total": 213278,
+  "mean_directive_gap": [
+   0.002,
+   0.0,
+   0.0
+  ]
+ }
+}

@@ -12,6 +12,7 @@ Examples
   uv run python experiments.py topology --seeds 10
   uv run python experiments.py ablation --seeds 5 --backend openai
   uv run python experiments.py ablation --seeds 1 --repeats 2 --variants no_memory no_guardrail --backend openai
+  uv run python experiments.py consistency --runs 3 --board --backend openai     # full pipeline [D15]
 """
 import argparse
 import json
@@ -24,6 +25,7 @@ import pandas as pd
 
 from aura.config import Config
 from aura.model import AuraModel
+from run import add_board_args, board_kwargs, run_tag
 
 OUT = Path("results")
 STAMP = time.strftime("%Y%m%d-%H%M%S")
@@ -42,7 +44,7 @@ def run_one(cfg: Config, label: str) -> tuple[AuraModel, dict]:
     d = OUT / "trajectories"
     d.mkdir(parents=True, exist_ok=True)
     name = (f"{STAMP}_{_counter:03d}_{label}_{cfg.topology}_{cfg.velogrid_controller}-vs-{cfg.metromove_controller}"
-            f"_{cfg.llm_backend}_prompt{cfg.prompt_version}_seed{cfg.seed}.json")
+            f"_{cfg.llm_backend}_prompt{cfg.prompt_version}{run_tag(cfg)}_seed{cfg.seed}.json")
     (d / name).write_text(json.dumps({"summary": summary, "trajectory": m.history}, indent=1, default=str))
     return m, summary
 
@@ -99,8 +101,25 @@ def consistency(base: Config, runs: int) -> None:
         "seconds_per_decision": round(st.mean(secs), 1) if secs else 0,
         "cumulative_profit_per_run": profits,
     }
+    if base.board:                                   # the full orchestration pipeline [D15-D20]
+        meets = [[r["board"] for r in m.history if "board" in r] for m in models]
+        rec = [[mt["outputs"]["partner"]["recommended_total_fleet"] for mt in ms] for ms in meets]
+        result["board"] = {
+            "meetings_per_run": len(meets[0]),
+            "engines": [[mt["engine"] for mt in ms] for ms in meets],
+            "verifier_rejections_total": sum(sum(mt["verifier_rejections"].values()) for ms in meets for mt in ms),
+            "fallback_meetings": sum(1 for ms in meets for mt in ms if mt["error"]),
+            "sdg_breach_meetings": sum(1 for ms in meets for mt in ms if mt["sdg_breach"]),
+            "sdg_changed_recommendation": sum(1 for ms in meets for mt in ms if mt["sdg_changed_recommendation"]),
+            "recommended_total_by_meeting": rec,
+            "cv_recommended_total_mean": round(st.mean(cv(list(x)) for x in zip(*rec)), 4) if rec and rec[0] else None,
+            "seconds_per_meeting": round(st.mean(mt["seconds"] for ms in meets for mt in ms), 1),
+            "tokens_total": sum(mt["tokens"] for ms in meets for mt in ms),
+            "mean_directive_gap": [m.summary()["board"]["mean_directive_gap"] for m in models],
+        }
     OUT.mkdir(exist_ok=True)
-    (OUT / f"consistency_{base.llm_backend}_{base.topology}.json").write_text(json.dumps(result, indent=1))
+    (OUT / f"consistency_{base.llm_backend}_{base.topology}{run_tag(base)}_{STAMP}.json").write_text(
+        json.dumps(result, indent=1))
     print(json.dumps(result, indent=1))
     if base.llm_backend == "mock":
         print("\nNOTE: the mock agent is deterministic, so flip rate 0 is expected. Use --backend openai.")
@@ -151,11 +170,12 @@ if __name__ == "__main__":
     p.add_argument("--prompt", choices=["v1", "v2"], default="v2")
     p.add_argument("--variants", nargs="+", help="ablation only: run just these variants, e.g. full no_memory")
     p.add_argument("--repeats", type=int, default=1, help="ablation only: runs per variant and seed")
+    add_board_args(p)
     a = p.parse_args()
     OUT.mkdir(exist_ok=True)
     cfg = Config(llm_backend=a.backend, topology=a.topology, ticks=a.ticks,
                  velogrid_controller=a.velogrid, metromove_controller=a.metromove,
-                 prompt_version=a.prompt)
+                 prompt_version=a.prompt, **board_kwargs(a))
     {"consistency": lambda: consistency(cfg, a.runs),
      "topology": lambda: topology(cfg, a.seeds),
      "ablation": lambda: ablation(cfg, a.seeds, a.variants, a.repeats)}[a.experiment]()

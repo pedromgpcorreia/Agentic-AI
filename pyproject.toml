@@ -13,6 +13,7 @@ dependencies = [
     "pydantic>=2.10",
     "openai>=1.65",
     "python-dotenv>=1.0",
+    "crewai==1.15.52",   # strategy board [D15]; pinned: the verifier hook depends on this version
 ]
 
 [dependency-groups]
@@ -24,3 +25,4 @@ package = false
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:crewai.*"]

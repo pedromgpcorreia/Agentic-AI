@@ -14,6 +14,7 @@ import mesa
 import networkx as nx
 
 from . import governance, market
+from .board import Board, BoardContext
 from .config import FIRMS, Config
 from .controllers import make_controller
 from .network import build_transit_graph, graph_summary, top_central_hubs
@@ -78,6 +79,7 @@ class AuraModel(mesa.Model):
     def __init__(self, cfg: Config):
         super().__init__(rng=cfg.seed)
         self.cfg = cfg
+        self.cfg_initial = cfg                      # self.cfg changes if a shock hits [D19]
         self.tick = 0
         self.rival = {FIRMS[0]: FIRMS[1], FIRMS[1]: FIRMS[0]}
         self.costs = {"VeloGrid": cfg.cost_velogrid, "MetroMove": cfg.cost_metromove}
@@ -118,6 +120,11 @@ class AuraModel(mesa.Model):
             "VeloGrid": make_controller(cfg.velogrid_controller, "VeloGrid", "MetroMove", cfg.cost_velogrid, cfg),
             "MetroMove": make_controller(cfg.metromove_controller, "MetroMove", "VeloGrid", cfg.cost_metromove, cfg),
         }
+
+        # ---- strategy board above VeloGrid's weekly agent [D15-D17]
+        self.board = Board(cfg) if cfg.board else None
+        self.directive: dict | None = None
+        self.shock_info: dict | None = None
 
         self.last = {f: {} for f in FIRMS}          # last outcome per firm (for observations)
         self.last_report = None
@@ -200,13 +207,19 @@ class AuraModel(mesa.Model):
             for_llm["regulator_flags"] = [clarify_flag(f) for f in for_llm["regulator_flags"]]
             for_llm["equity"] = {"my_equity_ratio": for_llm["equity"]["velogrid_ratio"],
                                  "my_minimum": self.cfg.equity_threshold}
+        if firm == "VeloGrid" and self.directive is not None:   # [D16] only when the board is on
+            for_llm["board_directive"] = self.directive
         return {"rival_fleet": dict(other), "demand_a": self.demand_a, "for_llm": for_llm}
 
     # ------------------------------------------------------------------- step
     def step(self) -> None:
-        cfg, b = self.cfg, self.cfg.demand_slope_b
         self.tick += 1
         record = {"tick": self.tick, "firms": {}}
+        if self.cfg.shock_week is not None and self.tick == self.cfg.shock_week:
+            record["shock"] = self._apply_shock()             # [D19]
+        if self.board is not None and (self.tick - 1) % self.cfg.board_every == 0:
+            record["board"] = self._board_meeting()           # [D15]
+        cfg, b = self.cfg, self.cfg.demand_slope_b
 
         # 1-2. decide (simultaneously) + safeguards + guardrail
         proposals = {}
@@ -220,6 +233,8 @@ class AuraModel(mesa.Model):
             proposals[firm] = plan
             record["firms"][firm] = {"info": info, "proposed": proposed,
                                      "safeguard_notes": notes, "guardrail": guard}
+            if firm == "VeloGrid" and self.directive is not None:
+                record["firms"][firm]["directive_gap"] = self._directive_gap(proposed)
         self.fleet = proposals
 
         # 3. regulator: city cap
@@ -287,6 +302,58 @@ class AuraModel(mesa.Model):
         self.history.append(record)
         self.datacollector.collect(self)
 
+    # ------------------------------------------------- board and shock [D15-D19]
+    def _board_context(self) -> BoardContext:
+        firm, rival = "VeloGrid", "MetroMove"
+        recent = [{"profit": r["firms"][firm]["profit"], "penalty": r["firms"][firm]["social_discount"],
+                   "market_equity": r["regulator"]["equity_ratio_market"],
+                   "utilisation": r["firms"][firm]["avg_utilisation"],
+                   "stockouts": r["firms"][firm]["total_stockouts"], "flags": r["regulator"]["flags"]}
+                  for r in self.history[-self.cfg.board_every:]]
+        return BoardContext(week=self.tick, cfg=self.cfg, firm=firm, cost=self.costs[firm],
+                            my_fleet=dict(self.fleet[firm]), rival_fleet=dict(self.fleet[rival]),
+                            demand_a=dict(self.demand_a), central_hubs=list(self.central_hubs),
+                            recent=recent, shock=self.shock_info)
+
+    def _board_meeting(self) -> dict:
+        result = self.board.meet(self._board_context())
+        self.directive = result.directive(valid_until=min(self.tick + self.cfg.board_every - 1, self.cfg.ticks))
+        return result.record()
+
+    def _directive_gap(self, proposed: dict) -> float:
+        """How far the weekly agent's own proposal is from the board's directive
+        (sum of absolute differences / directive total; 0 = followed exactly)."""
+        d = self.directive["recommended_fleet_by_hub"]
+        total = sum(d.values()) or 1.0
+        gap = 0.0
+        for h in self.hubs:
+            try:
+                q = float(proposed.get(h, self.fleet["VeloGrid"][h]))
+            except (TypeError, ValueError):
+                q = self.fleet["VeloGrid"][h]
+            gap += abs(q - d[h])
+        return round(gap / total, 3)
+
+    def _apply_shock(self) -> dict:
+        """[D19] The class 'shock' scenario, mid-run: MetroMove gets a green-fleet subsidy and the
+        city tightens the cap. The cap keeps cutting BOTH firms proportionally (unlike the class
+        exercise, where MetroMove kept its fleet): this tests the class hypothesis 6."""
+        cfg = self.cfg
+        before = {"cost_metromove": cfg.cost_metromove, "city_fleet_cap": cfg.city_fleet_cap}
+        self.cfg = cfg.with_(cost_metromove=cfg.shock_cost_metromove, city_fleet_cap=cfg.shock_city_cap)
+        self.costs["MetroMove"] = self.cfg.cost_metromove
+        for firm, ctrl in self.controllers.items():
+            for c in (ctrl, getattr(ctrl, "fallback", None)):
+                if c is None:
+                    continue
+                c.cfg = self.cfg
+                if firm == "MetroMove":
+                    c.cost = self.cfg.cost_metromove
+        self.shock_info = {"week": self.tick, "before": before,
+                           "after": {"cost_metromove": self.cfg.cost_metromove,
+                                     "city_fleet_cap": self.cfg.city_fleet_cap}}
+        return self.shock_info
+
     # -------------------------------------------------------------------- run
     def run(self) -> dict:
         for _ in range(self.cfg.ticks):
@@ -295,7 +362,7 @@ class AuraModel(mesa.Model):
 
     def summary(self) -> dict:
         h = self.history
-        out = {"config": {k: v for k, v in self.cfg.__dict__.items() if k != "hubs"},
+        out = {"config": {k: v for k, v in self.cfg_initial.__dict__.items() if k != "hubs"},
                "graph": graph_summary(self.graph),
                "social_network": {
                    "commuters": self.social.number_of_nodes(),
@@ -322,4 +389,27 @@ class AuraModel(mesa.Model):
         out["final_equity_ratio_market"] = h[-1]["regulator"]["equity_ratio_market"]
         out["total_switches"] = sum(r["switches"] for r in h)
         out["cumulative_consumer_surplus"] = round(sum(r["consumer_surplus"] for r in h), 1)
+        # SDG 16 candidate metric: share of VeloGrid's weeks in which a fixed rule had to step in
+        # (safeguard clip, equity guardrail, per-week fallback or kill switch) [D20]
+        v = [r["firms"]["VeloGrid"] for r in h]
+        out["intervention_rate_velogrid"] = round(sum(
+            1 for f in v if f["safeguard_notes"] or f["guardrail"] or "cournot" in f["info"]["controller"]
+        ) / len(v), 3) if self.cfg.velogrid_controller == "llm" else None
+        if self.shock_info:
+            out["shock"] = self.shock_info
+        if self.board is not None:
+            meetings = [r["board"] for r in h if "board" in r]
+            gaps = [f["directive_gap"] for f in v if "directive_gap" in f]
+            out["board"] = {
+                "meetings": len(meetings),
+                "process": self.cfg.board_process,
+                "engines": [m["engine"] for m in meetings],
+                "seconds": round(sum(m["seconds"] for m in meetings), 1),
+                "tokens": sum(m["tokens"] for m in meetings),
+                "verifier_rejections": sum(sum(m["verifier_rejections"].values()) for m in meetings),
+                "sdg_breaches": sum(1 for m in meetings if m["sdg_breach"]),
+                "sdg_changed_recommendation": sum(1 for m in meetings if m["sdg_changed_recommendation"]),
+                "fallback_meetings": sum(1 for m in meetings if m["error"]),
+                "mean_directive_gap": round(sum(gaps) / len(gaps), 3) if gaps else None,
+            }
         return out

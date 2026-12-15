@@ -67,6 +67,13 @@ V2_RULES = """- PENALTY: if your total fleet exceeds {threshold} vehicles, the c
   fix it alone. Your own minimum is {eq:.2f}; below it a company rule reallocates your fleet.
 """
 
+# [D16] Only added when the strategy board is on (Config.board), so earlier runs stay reproducible.
+BOARD_RULE = """- A strategy board (analyst, quant, municipal regulator, managing partner) meets every few weeks.
+  Its latest directive is in the observation as "board_directive": a recommended fleet per hub that
+  already respects the equity minimum. Follow it unless what you observe this week clearly justifies
+  deviating, and explain any deviation in your rationale.
+"""
+
 TOOLS = [
     {"type": "function", "function": {
         "name": "best_response_plan",
@@ -95,6 +102,8 @@ class LLMController:
         self.fallback = CournotController(firm, cost, cfg)
         v2 = V2_RULES.format(threshold=cfg.discount_threshold, disc=cfg.social_discount * 100,
                              eq=cfg.equity_threshold) if cfg.prompt_version == "v2" else ""
+        if cfg.board:
+            v2 += BOARD_RULE
         self.system = SYSTEM_PROMPT.format(firm=firm, rival=rival, max_pct=cfg.max_change_pct * 100,
                                            min_step=cfg.min_step, budget=cfg.firm_max_fleet, v2_rules=v2)
 

@@ -44,6 +44,19 @@ class Config:
     memory: bool = True                 # LLM agent remembers past episodes/lessons [D8]
     sdg_guardrail: bool = True          # Managing-Partner equity guardrail         [D11]
     kill_switch: bool = True            # escape capsule: hand control back to Cournot [D12]
+    board: bool = False                 # strategy board (class 4-agent crew) above the weekly agent [D15-D17]
+
+    # ---------------- strategy board (merge with the class exercise) [D15-D20] ----------------
+    board_every: int = 4                # meetings before weeks 1, 5, 9                  [D15]
+    board_process: str = "sequential"   # "sequential" or "hierarchical" (class topology switch) [D18]
+    board_sdgs: tuple[int, ...] = (10, 11)  # SDGs the brief must report (group decision pending) [D11, D17]
+    board_max_retries: int = 2          # verifier rejections allowed per task before the fallback [D20]
+    board_verbose: bool = False         # CrewAI console log
+
+    # ---------------- cost shock (class "shock" scenario, mid-run) [D19] ----------------
+    shock_week: int | None = None       # from this week: MetroMove subsidy + tighter city cap
+    shock_cost_metromove: float = 22.0
+    shock_city_cap: int = 1150
 
     # ---------------- time and randomness ----------------
     ticks: int = 12                     # one tick = one week; brief requires T >= 10 [D3]

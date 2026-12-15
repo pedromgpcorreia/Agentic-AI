@@ -11,6 +11,7 @@ layer 2  commuters (Mesa agents)    ride, meet stockouts, tell friends, switch f
 market   Cournot per hub            deterministic, never computed by the LLM
 firms    LLM agent or Cournot rule  Observe → Recall → Plan → Act → Reflect → Update
 govern.  regulator + safeguards     city cap, HHI, predation, equity guardrail, kill switch
+board    4-agent CrewAI crew        analyst, quant, regulator, managing partner; meets every 4 weeks
 ```
 
 ## Setup
@@ -18,7 +19,7 @@ govern.  regulator + safeguards     city cap, HHI, predation, equity guardrail, 
 ```bash
 uv sync                      # installs from pyproject.toml (Python ≥ 3.12)
 cp .env.example .env         # then fill in ONE backend (never commit .env)
-uv run pytest -v             # 30 tests, no API calls
+uv run pytest -v             # 48 tests, no API calls
 ```
 
 ## Run
@@ -34,6 +35,23 @@ Each run prints a summary and saves the full trajectory (every decision,
 rationale, reflection, tool call, safeguard note and regulator flag) to
 `results/<label>.json`.
 
+## Strategy board (merge with the class exercise)
+
+The four agents of the class exercise (`class_exercise/`) meet before weeks 1, 5 and 9, read the
+simulation through deterministic tools, and the Managing Partner writes a `BoardBrief` with the SDG
+audit. Its directive goes into the weekly agent's observation (DECISIONS.md D15–D20).
+
+```bash
+uv run python run.py --board                                      # deterministic board + mock agent (instant)
+uv run python run.py --board --backend openai --ticks 4           # first real test: 2 meetings, 4 weeks
+caffeinate -i uv run python run.py --board --backend openai       # full run
+caffeinate -i uv run python run.py --board --shock-week 7 --backend openai   # with the cost shock [D19]
+uv run python run.py --board --board-process hierarchical --backend openai  # class topology switch [D18]
+uv run python run.py --board --sdgs 11 16                         # SDGs reported in the brief [D17]
+```
+Add `--board-verbose` to watch the CrewAI agents. Each meeting is saved in the trajectory under
+`board` (the four contracts, time, tokens, verifier rejections, engine).
+
 ## Validation experiments
 
 ```bash
@@ -41,6 +59,7 @@ uv run python experiments.py consistency --runs 3 --backend openai   # flip rate
 uv run python experiments.py topology --seeds 10 --velogrid cournot  # radial vs small-world
 uv run python experiments.py ablation --seeds 1 --backend openai     # every variant once: memory / word of mouth / guardrail off, prompt v1
 uv run python experiments.py ablation --seeds 1 --repeats 2 --variants no_memory no_guardrail --backend openai  # repeat chosen variants
+uv run python experiments.py consistency --runs 3 --board --backend openai   # the full orchestration pipeline
 ```
 
 Trajectories go to `results/trajectories/`, named after the experiment and variant
@@ -76,6 +95,8 @@ each decision is saved in the trajectory (`info.trace.seconds`).
 | `aura/controllers.py` | Cournot rule and the LLM agent (memory, prompt, tools) |
 | `aura/llm.py` | OpenAI-compatible and mock backends, tool-calling loop |
 | `aura/schemas.py` | Pydantic contract of an agent decision |
+| `aura/board.py` | strategy board: contracts, tools, verifiers, CrewAI crew, deterministic board |
+| `class_exercise/` | the class exercise this project extends (Project Aura, CrewAI), with its runs |
 | `run.py`, `experiments.py` | one run; validation experiments |
 | `tests/` | verification (pytest) |
 | `DECISIONS.md` | decision log |
