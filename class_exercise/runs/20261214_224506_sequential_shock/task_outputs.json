@@ -1,0 +1,57 @@
+{
+  "1_market_brief": {
+    "demand_intercept_a": 140.0,
+    "demand_slope_b": 0.05,
+    "entrant_marginal_cost": 35.0,
+    "incumbent_marginal_cost": 22.0,
+    "municipal_fleet_cap": 1150,
+    "discount_threshold": 750,
+    "key_regulatory_notes": [
+      "City Ordinance 2026-14 caps total shared vehicles at 1,150 units across both firms.",
+      "Mandatory 15% fare discount on any operator deploying more than 750 vehicles."
+    ]
+  },
+  "2_quant_strategy": {
+    "recommended_fleet_q1": 613.33,
+    "expected_incumbent_q2": 873.33,
+    "projected_market_price": 65.67,
+    "projected_monthly_profit": 18808.89,
+    "regulatory_cap_violated": true,
+    "discount_threshold_exceeded": false,
+    "rationale": "The unconstrained Cournot-Nash equilibrium yields a total fleet of 1,486.67 units, which exceeds the municipal cap of 1,150. However, VeloGrid's individual deployment of 613.33 units remains below the 750-unit discount threshold."
+  },
+  "3_risk_audit": {
+    "compared_strategies": [
+      {
+        "strategy": "Unconstrained Cournot",
+        "fleet_q1": 613.33,
+        "effective_price_eur": 82.5,
+        "monthly_profit_eur": 13141.82,
+        "social_discount_triggered": false,
+        "cap_binding": true
+      },
+      {
+        "strategy": "Stay at threshold",
+        "fleet_q1": 750.0,
+        "effective_price_eur": 82.5,
+        "monthly_profit_eur": 13141.82,
+        "social_discount_triggered": false,
+        "cap_binding": true
+      }
+    ],
+    "constrained_optimal_q1": 276.67,
+    "constrained_optimal_profit": 13141.82,
+    "threshold_cliff_detected": false,
+    "competitive_and_regulatory_risks": [
+      "Severe regulatory cap binding: The municipal cap of 1,150 units significantly restricts VeloGrid's operational capacity, effectively capping our fleet at 276.67 units given the incumbent's presence.",
+      "Market Share Erosion: Because the cap is binding, any expansion by MetroMove (q2) directly reduces our available fleet size, creating a zero-sum game for market share.",
+      "Regulatory Compliance Risk: Failure to adhere to the 1,150 unit cap could result in immediate license revocation or heavy fines."
+    ],
+    "data_gaps_or_assumptions": [
+      "Assumes MetroMove (q2) remains constant at 873.33 units; any aggressive expansion by the incumbent will further squeeze our permitted fleet size.",
+      "Assumes the 15% social discount is only triggered if the fleet exceeds 750 units, not if the total market fleet exceeds a certain level."
+    ],
+    "overall_risk_rating": "HIGH"
+  },
+  "4_board_memo": "**MEMORANDUM**\n\n**TO:** Board of Directors, VeloGrid\n**FROM:** Managing Partner, Strategic Advisory\n**DATE:** 14 December 2026\n**SUBJECT:** Strategic Fleet Deployment and Regulatory Compliance\n\n**DECISION: CONDITIONAL GO**\n\n**Executive Summary**\nBased on current economic modeling and regulatory constraints, VeloGrid should proceed with a constrained deployment strategy. While the unconstrained Cournot model suggests a fleet of 613.33, this is non-viable due to the municipal cap of 1,150 units.\n\n**Operational Targets**\n*   **Target Fleet Size:** 276.67 units\n*   **Expected Monthly Profit:** 13,141.82 EUR\n*   **Projected Price:** 82.5 EUR\n\n**Strategic Rationale**\nThe target fleet of 276.67 differs from the unconstrained Cournot answer (613.33) because the combined market presence (613.33 + 873.33) would exceed the municipal cap of 1,150. To maintain compliance while securing the constrained optimal profit of 13,141.82 EUR, we must pivot to a restricted fleet size. This strategy also ensures we remain below the 750 discount threshold.\n\n**Risk Assessment & Mitigations**\n1.  **Regulatory Cap Binding:** The 1,150 unit cap severely restricts operational capacity.\n    *Mitigation:* Monitor MetroMove's 873.33 units to ensure our 276.67 allocation remains protected.\n2.  **Market Share Erosion:** The binding cap creates a zero-sum game for market share.\n    *Mitigation:* Prioritize high-margin segments to maximize the 13,141.82 EUR profit.\n3.  **Regulatory Compliance Risk:** Failure to adhere to the 1,150 cap risks license revocation.\n    *Mitigation:* Implement strict internal controls to ensure total units do not exceed the 1,150 limit."
+}

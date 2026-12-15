@@ -1,0 +1,17 @@
+[project]
+name = "project-aura-velogrid"
+version = "0.2.0"
+description = "Project Aura: 4-agent strategic advisory crew for VeloGrid's entry into Porto-North (MAS & Agentic AI)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "crewai>=1.2.0",
+    "openai>=1.65.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]

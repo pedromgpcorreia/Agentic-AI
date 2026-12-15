@@ -1,0 +1,15 @@
+{
+  "process": "hierarchical",
+  "scenario": "base",
+  "model": "gemma4:12b",
+  "wall_clock_seconds": 344.3,
+  "token_usage": {
+    "total_tokens": 24913,
+    "prompt_tokens": 18089,
+    "cached_prompt_tokens": 10238,
+    "completion_tokens": 6824,
+    "reasoning_tokens": 0,
+    "cache_creation_tokens": 0,
+    "successful_requests": 10
+  }
+}

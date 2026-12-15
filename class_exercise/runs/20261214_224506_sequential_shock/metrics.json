@@ -1,0 +1,19 @@
+{
+  "process": "sequential",
+  "scenario": "shock",
+  "model": "gemma4-12b-8k",
+  "wall_clock_seconds": 917.5,
+  "token_usage": {
+    "total_tokens": 22570,
+    "prompt_tokens": 12694,
+    "cached_prompt_tokens": 7199,
+    "completion_tokens": 9876,
+    "reasoning_tokens": 0,
+    "cache_creation_tokens": 0,
+    "successful_requests": 8
+  },
+  "guardrail_rejections": {
+    "quant": 0,
+    "critic": 0
+  }
+}

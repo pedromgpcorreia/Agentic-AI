@@ -1,0 +1,57 @@
+{
+  "1_market_brief": {
+    "demand_intercept_a": 140.0,
+    "demand_slope_b": 0.05,
+    "entrant_marginal_cost": 35.0,
+    "incumbent_marginal_cost": 45.0,
+    "municipal_fleet_cap": 1400,
+    "discount_threshold": 750,
+    "key_regulatory_notes": [
+      "City Ordinance 2026-14 caps total shared vehicles at 1,400 units",
+      "Mandatory 15% fare discount on any operator deploying more than 750 vehicles"
+    ]
+  },
+  "2_quant_strategy": {
+    "recommended_fleet_q1": 766.67,
+    "expected_incumbent_q2": 566.67,
+    "projected_market_price": 73.33,
+    "projected_monthly_profit": 29388.89,
+    "regulatory_cap_violated": false,
+    "discount_threshold_exceeded": true,
+    "rationale": "The Cournot-Nash equilibrium yields a total fleet of 1,333.33 units, which is below the municipal cap of 1,400. However, VeloGrid's optimal fleet of 766.67 units exceeds the 750-unit threshold, triggering the mandatory 15% fare discount."
+  },
+  "3_risk_audit": {
+    "compared_strategies": [
+      {
+        "strategy": "Unconstrained Cournot",
+        "fleet_q1": 766.67,
+        "effective_price_eur": 62.33,
+        "monthly_profit_eur": 20955.43,
+        "social_discount_triggered": true,
+        "cap_binding": false
+      },
+      {
+        "strategy": "Stay at threshold",
+        "fleet_q1": 750.0,
+        "effective_price_eur": 74.17,
+        "monthly_profit_eur": 29374.88,
+        "social_discount_triggered": false,
+        "cap_binding": false
+      }
+    ],
+    "constrained_optimal_q1": 750.0,
+    "constrained_optimal_profit": 29374.88,
+    "threshold_cliff_detected": true,
+    "competitive_and_regulatory_risks": [
+      "Significant profit loss (approx. 28%) due to the 15% social discount triggered by exceeding 750 units.",
+      "Regulatory risk of non-compliance if the fleet is not strictly capped at the threshold.",
+      "Competitive retaliation if MetroMove perceives a deliberate attempt to manipulate the discount threshold."
+    ],
+    "data_gaps_or_assumptions": [
+      "Assumes MetroMove's fleet remains constant at 566.67 units.",
+      "Assumes the demand intercept and slope remain stable despite regulatory changes."
+    ],
+    "overall_risk_rating": "MEDIUM"
+  },
+  "4_board_memo": "**MEMORANDUM**\n\n**TO:** Board of Directors, VeloGrid\n**FROM:** Management Team\n**DATE:** 14 December 2026\n**SUBJECT:** Strategic Fleet Deployment and Pricing Recommendation\n\n**Decision: CONDITIONAL GO**\n\n**Executive Summary**\nWe recommend a target fleet size of **750.0 units**. This strategy yields a projected monthly profit of **29,374.88 EUR** at a price point of **74.17 EUR**.\n\n**Strategic Rationale**\nThe target fleet size differs from the unconstrained Cournot result (766.67 units) due to a critical regulatory \"threshold cliff.\" While the unconstrained model suggests a larger fleet, exceeding 750 units triggers a mandatory 15% fare discount. By capping our fleet at exactly 750.0 units, we avoid this discount, thereby maximizing our profit margin and maintaining a higher price point.\n\n**Risk Assessment and Mitigation**\n1. **Significant Profit Loss:** Exceeding the 750-unit threshold would trigger a 15% social discount, leading to a substantial profit reduction (approx. 28%).\n   *Mitigation:* Strict operational monitoring to ensure the fleet remains at or below 750 units.\n2. **Regulatory Non-compliance:** Risk of penalties if the fleet size is not strictly managed.\n   *Mitigation:* Implementation of automated fleet tracking and reporting.\n3. **Competitive Retaliation:** Potential aggressive responses from MetroMove.\n   *Mitigation:* Continuous monitoring of competitor activity and market share."
+}

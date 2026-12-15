@@ -1,0 +1,57 @@
+{
+  "1_market_brief": {
+    "demand_intercept_a": 140.0,
+    "demand_slope_b": 0.05,
+    "entrant_marginal_cost": 35.0,
+    "incumbent_marginal_cost": 45.0,
+    "municipal_fleet_cap": 1400,
+    "discount_threshold": 750,
+    "key_regulatory_notes": [
+      "City Ordinance 2026-14 caps total shared vehicles at 1,400 units across both firms",
+      "Mandatory 15% fare discount on any operator deploying more than 750 vehicles"
+    ]
+  },
+  "2_quant_strategy": {
+    "recommended_fleet_q1": 766.67,
+    "expected_incumbent_q2": 566.67,
+    "projected_market_price": 73.33,
+    "projected_monthly_profit": 29388.89,
+    "regulatory_cap_violated": false,
+    "discount_threshold_exceeded": true,
+    "rationale": "The Nash equilibrium for the asymmetric duopoly yields a total fleet of 1,333.33 units, which remains below the municipal cap of 1,400. However, VeloGrid's optimal quantity of 766.67 exceeds the 750-unit threshold, triggering the mandatory 15% fare discount."
+  },
+  "3_risk_audit": {
+    "compared_strategies": [
+      {
+        "strategy": "Unconstrained Cournot",
+        "fleet_q1": 766.67,
+        "effective_price_eur": 62.33,
+        "monthly_profit_eur": 20955.43,
+        "social_discount_triggered": true,
+        "cap_binding": false
+      },
+      {
+        "strategy": "Stay at threshold",
+        "fleet_q1": 750.0,
+        "effective_price_eur": 74.17,
+        "monthly_profit_eur": 29374.88,
+        "social_discount_triggered": false,
+        "cap_binding": false
+      }
+    ],
+    "constrained_optimal_q1": 750.0,
+    "constrained_optimal_profit": 29374.88,
+    "threshold_cliff_detected": true,
+    "competitive_and_regulatory_risks": [
+      "Significant profit erosion (approx. 28%) triggered by the 750-unit social discount threshold.",
+      "Regulatory risk of non-compliance if fleet management systems allow for even a single unit over 750.",
+      "Competitive retaliation if MetroMove observes the threshold-hugging strategy and attempts to capture the remaining market share up to the 1,400 cap."
+    ],
+    "data_gaps_or_assumptions": [
+      "Assumes MetroMove's fleet (q2) remains static at 566.67 during the initial deployment phase.",
+      "Assumes the 15% discount is applied to the entire fleet's revenue, not just incremental units."
+    ],
+    "overall_risk_rating": "HIGH"
+  },
+  "4_board_memo": "**MEMORANDUM**\n\n**TO:** Board of Directors, VeloGrid\n**FROM:** Managing Partner, Strategic Advisory\n**DATE:** 14 December 2026\n**SUBJECT:** Strategic Deployment Recommendation: Market Entry and Fleet Scaling\n\n**Decision: CONDITIONAL GO**\n\n**Executive Summary**\nBased on our economic modeling of the current duopoly landscape, I recommend a deployment of **750.0** units. This strategy optimizes for profit retention by navigating the regulatory \"threshold cliff\" identified in the current municipal framework.\n\n**Financial Projections**\n*   **Target Fleet Size:** 750.0 units\n*   **Projected Monthly Profit:** 29,374.88 EUR\n*   **Projected Market Price:** 74.17 EUR\n\n**Strategic Rationale**\nThe unconstrained Cournot model suggests a fleet size of 766.67 units. However, we are advising a deliberate deviation from this model. Deploying 766.67 units would trigger a mandatory 15% discount, causing profit to erode from 29,374.88 EUR to 20,955.43 EUR. By constraining our fleet to 750.0 units, we successfully avoid the social discount while maintaining a superior profit margin.\n\n**Risk Assessment & Mitigation**\nThe overall risk rating is **HIGH** due to the following factors:\n\n1.  **Social Discount Trigger:** A single unit over 750 triggers a 15% discount.\n    *   *Mitigation:* Implement real-time fleet monitoring and automated alerts to ensure the fleet remains at 750.0.\n2.  **Regulatory Non-compliance:** Risk of penalties if fleet management systems allow for unauthorized growth.\n    *   *Mitigation:* Hard-cap software limits on vehicle deployment to prevent exceeding 750 units.\n3.  **Competitive Retaliation:** MetroMove may attempt to capture the remaining market share up to the 1,400-unit cap.\n    *   *Mitigation:* Maintain a defensive posture and monitor MetroMove's fleet (currently 566.67) for aggressive expansion."
+}

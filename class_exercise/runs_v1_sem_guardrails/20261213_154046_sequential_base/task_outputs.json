@@ -1,0 +1,58 @@
+{
+  "1_market_brief": {
+    "demand_intercept_a": 140.0,
+    "demand_slope_b": 0.05,
+    "entrant_marginal_cost": 35.0,
+    "incumbent_marginal_cost": 45.0,
+    "municipal_fleet_cap": 1400,
+    "discount_threshold": 750,
+    "key_regulatory_notes": [
+      "City Ordinance 2026-14 caps total shared vehicles at 1,400 units across both firms",
+      "Mandatory 15% fare discount on any operator deploying more than 750 vehicles"
+    ]
+  },
+  "2_quant_strategy": {
+    "recommended_fleet_q1": 766.67,
+    "expected_incumbent_q2": 566.67,
+    "projected_market_price": 73.33,
+    "projected_monthly_profit": 29388.89,
+    "regulatory_cap_violated": false,
+    "discount_threshold_exceeded": true,
+    "rationale": "The Nash equilibrium for the asymmetric duopoly yields a total fleet of 1,333.33 units, which remains below the municipal cap of 1,400. However, VeloGrid's optimal quantity of 766.67 exceeds the 750-unit threshold, triggering the mandatory 15% fare discount."
+  },
+  "3_risk_audit": {
+    "compared_strategies": [
+      {
+        "strategy": "Unconstrained Cournot",
+        "fleet_q1": 766.67,
+        "effective_price_eur": 62.33,
+        "monthly_profit_eur": 20955.43,
+        "social_discount_triggered": true,
+        "cap_binding": false
+      },
+      {
+        "strategy": "Stay at threshold",
+        "fleet_q1": 750.0,
+        "effective_price_eur": 74.17,
+        "monthly_profit_eur": 29374.88,
+        "social_discount_triggered": false,
+        "cap_binding": false
+      }
+    ],
+    "constrained_optimal_q1": 750.0,
+    "constrained_optimal_profit": 29374.88,
+    "threshold_cliff_detected": true,
+    "competitive_and_regulatory_risks": [
+      "Profit Collapse: Crossing the 750-unit threshold triggers a mandatory 15% discount, causing a ~28% drop in monthly profit despite a larger fleet.",
+      "Regulatory Enforcement: Failure to adhere to the 1,400-unit cap could result in license revocation or heavy fines.",
+      "Price War Vulnerability: The incumbent (MetroMove) may aggressively lower prices if VeloGrid attempts to scale beyond the threshold, further eroding margins."
+    ],
+    "data_gaps_or_assumptions": [
+      "Assumes MetroMove's fleet (q2) remains static at 566.67 units.",
+      "Assumes the 15% discount applies to the entire fleet's revenue, not just marginal units.",
+      "Assumes linear demand curve remains stable despite regulatory shifts."
+    ],
+    "overall_risk_rating": "HIGH"
+  },
+  "4_board_memo": "**MEMORANDUM**\n\n**TO:** Board of Directors, VeloGrid\n**FROM:** Managing Partner, Strategic Advisory\n**DATE:** October 26, 2023\n**SUBJECT:** Strategic Fleet Deployment and Regulatory Compliance\n\n**Recommendation: CONDITIONAL GO**\n\n**Executive Summary**\nVeloGrid should deploy a target fleet of **750.0** units. This strategy optimizes for a projected monthly profit of **29,374.88** at a price of **74.17**.\n\n**Strategic Rationale**\nThe unconstrained Cournot model suggests a fleet of **766.67** units. However, our analysis identifies a \"threshold cliff\" regarding City Ordinance 2026-14. Exceeding the **750**-unit threshold triggers a mandatory **15%** fare discount. While a larger fleet (766.67) would theoretically capture more volume, the resulting discount causes a ~28% drop in monthly profit (falling to **20,955.43**). By constraining the fleet to **750.0**, we avoid the discount and preserve superior margins.\n\n**Risk Assessment & Mitigations**\n1. **Profit Collapse (Threshold Trigger):** Crossing the **750**-unit threshold triggers a mandatory **15%** discount.\n   *Mitigation:* Maintain a strict operational cap of **750.0** units to protect the **29,374.88** profit margin.\n2. **Regulatory Enforcement:** Violation of the **1,400**-unit municipal cap.\n   *Mitigation:* Conduct quarterly audits to ensure total market units remain below the **1,400** limit.\n3. **Price War Vulnerability:** Aggressive pricing from MetroMove (currently at **566.67** units).\n   *Mitigation:* Monitor competitor pricing and market share to defend our **74.17** price point."
+}
