@@ -48,3 +48,23 @@ def test_served_never_exceeds_capacity():
     for h in m.hubs:
         for f in ("VeloGrid", "MetroMove"):
             assert m.served[h][f] <= m.fleet[f][h] * k + 1e-9
+
+
+# ---------------------------------------------------------------- [D4, D21]
+def test_graph_seed_fixes_the_small_world_graph():
+    from aura.config import Config
+    from aura.network import build_transit_graph
+    edges = lambda c: sorted(map(sorted, build_transit_graph(c).edges()))
+    base = Config(topology="small_world")
+    assert len({str(edges(base.with_(seed=s))) for s in range(5)}) > 1    # default: graph follows the run seed
+    assert edges(base.with_(seed=0, graph_seed=7)) == edges(base.with_(seed=1, graph_seed=7))
+
+
+def test_cournot_capped_controller_runs_and_beats_plain_rule():
+    from aura.config import Config
+    from aura.model import AuraModel
+    plain = AuraModel(Config(velogrid_controller="cournot", seed=0)).run()["totals"]["VeloGrid"]
+    capped = AuraModel(Config(velogrid_controller="cournot_capped", seed=0)).run()["totals"]["VeloGrid"]
+    assert capped["controller"] == "cournot_capped"
+    assert capped["cumulative_profit"] > plain["cumulative_profit"]
+    assert plain["cumulative_benchmark_capped_profit"] >= plain["cumulative_benchmark_profit"]

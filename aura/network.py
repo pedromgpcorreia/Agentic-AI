@@ -34,7 +34,7 @@ def build_transit_graph(cfg: Config) -> nx.Graph:
         for a, b in [(3, 4), (5, 6), (7, 8)]:
             g.add_edge(names[a], names[b], travel_min=_travel_minutes(a, b))
     elif cfg.topology == "small_world":
-        ws = nx.connected_watts_strogatz_graph(len(names), k=4, p=0.3, seed=cfg.seed)
+        ws = nx.connected_watts_strogatz_graph(len(names), k=4, p=0.3, seed=cfg.seed if cfg.graph_seed is None else cfg.graph_seed)
         for i, j in ws.edges():
             g.add_edge(names[i], names[j], travel_min=_travel_minutes(i, j))
     else:

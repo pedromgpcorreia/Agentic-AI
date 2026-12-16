@@ -1,0 +1,5 @@
+controller,runs,cumulative_profit,weeks_above_750,final_fleet
+LLM,3,289364.7,3,750.0
+LLM + board,3,315738.1,0,749.2
+Cournot (plain),1,253013.5,9,776.7
+Cournot (capped at 750),1,327830.7,0,750.0

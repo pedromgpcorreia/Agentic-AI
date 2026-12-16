@@ -24,12 +24,16 @@ from .llm import LLMError, make_backend, run_agent_turn
 class CournotController:
     kind = "cournot"
 
-    def __init__(self, firm: str, cost: float, cfg: Config):
+    def __init__(self, firm: str, cost: float, cfg: Config, capped: bool = False):
         self.firm, self.cost, self.cfg = firm, cost, cfg
+        self.capped = capped                     # [D21] knows the 15% fare-cut rule
+        if capped:
+            self.kind = "cournot_capped"
 
     def decide(self, obs: dict) -> tuple[dict[str, float], dict]:
-        plan = market.best_response_plan(obs["rival_fleet"], obs["demand_a"], self.cost, self.cfg)
-        return plan, {"controller": "cournot"}
+        rule = market.capped_best_response_plan if self.capped else market.best_response_plan
+        plan = rule(obs["rival_fleet"], obs["demand_a"], self.cost, self.cfg)
+        return plan, {"controller": self.kind}
 
     def record_outcome(self, tick: int, outcome: dict) -> None:
         pass
@@ -169,6 +173,8 @@ class LLMController:
 def make_controller(kind: str, firm: str, rival: str, cost: float, cfg: Config):
     if kind == "cournot":
         return CournotController(firm, cost, cfg)
+    if kind == "cournot_capped":
+        return CournotController(firm, cost, cfg, capped=True)
     if kind == "llm":
         return LLMController(firm, rival, cost, cfg)
     raise ValueError(f"unknown controller {kind!r}")

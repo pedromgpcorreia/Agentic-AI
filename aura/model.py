@@ -287,6 +287,10 @@ class AuraModel(mesa.Model):
                                "prices": {h: round(p, 2) for h, p in prices.items()},
                                "utilisation": {h: round(u, 3) for h, u in util.items()},
                                "stockouts": {h: self.stockouts[h][firm] for h in self.hubs}}
+            # [D21] second benchmark, kept out of `outcome` so the LLM's memory (and old runs) do not change
+            br_cap = market.capped_best_response_plan(rival_q, self.demand_a, self.costs[firm], cfg)
+            record["firms"][firm]["benchmark_capped_profit"] = market.evaluate_plan(
+                br_cap, rival_q, self.demand_a, self.costs[firm], cfg)["total_profit"]
             record["firms"][firm].update({
                 "fleet": {h: round(v, 1) for h, v in q.items()},
                 "hub_profit": {h: round(v, 1) for h, v in hub_profit.items()},
@@ -379,6 +383,7 @@ class AuraModel(mesa.Model):
                 "controller": ctrl.kind,
                 "cumulative_profit": round(sum(r["firms"][f]["profit"] for r in h), 1),
                 "cumulative_benchmark_profit": round(sum(r["firms"][f]["benchmark_profit"] for r in h), 1),
+                "cumulative_benchmark_capped_profit": round(sum(r["firms"][f]["benchmark_capped_profit"] for r in h), 1),
                 "final_fleet": h[-1]["firms"][f]["total_fleet"],
                 "final_riders": h[-1]["firms"][f]["riders"],
                 "stockouts": sum(r["firms"][f]["total_stockouts"] for r in h),

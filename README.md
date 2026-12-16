@@ -19,14 +19,15 @@ board    4-agent CrewAI crew        analyst, quant, regulator, managing partner;
 ```bash
 uv sync                      # installs from pyproject.toml (Python ≥ 3.12)
 cp .env.example .env         # then fill in ONE backend (never commit .env)
-uv run pytest -v             # 48 tests, no API calls
+uv run pytest -v             # 52 tests, no API calls
 ```
 
 ## Run
 
 ```bash
 uv run python run.py                                   # mock agent (no API, free) — checks the pipeline
-uv run python run.py --velogrid cournot                # rational benchmark
+uv run python run.py --velogrid cournot                # rational benchmark (ignores the 750 fare-cut rule)
+uv run python run.py --velogrid cournot_capped         # same rule, but respects the 750 threshold [D21]
 uv run python run.py --backend openai                  # real LLM agent
 uv run python run.py --backend openai --metromove llm  # LLM vs LLM
 uv run python run.py --topology small_world --no-word-of-mouth --no-memory
@@ -58,6 +59,8 @@ Add `--board-verbose` to watch the CrewAI agents. Each meeting is saved in the t
 uv run python experiments.py consistency --runs 3 --backend openai   # flip rate, CV, schema compliance
 uv run python experiments.py topology --seeds 10 --velogrid cournot  # radial vs small-world
 uv run python experiments.py ablation --seeds 1 --backend openai     # every variant once: memory / word of mouth / guardrail off, prompt v1
+uv run python experiments.py topology --seeds 10 --velogrid cournot --graph-seed 7  # one fixed small-world graph [D4]
+uv run python analysis.py                                            # figures (results/figures) + benchmark and SNA tables, no API
 uv run python experiments.py ablation --seeds 1 --repeats 2 --variants no_memory no_guardrail --backend openai  # repeat chosen variants
 uv run python experiments.py consistency --runs 3 --board --backend openai   # the full orchestration pipeline
 ```
@@ -65,6 +68,28 @@ uv run python experiments.py consistency --runs 3 --board --backend openai   # t
 Trajectories go to `results/trajectories/`, named after the experiment and variant
 (e.g. `..._ablation-no_memory-rep1_...`). Runs made before 14-12-2026 have no variant in the name and no
 JSON reminder (DECISIONS.md D14).
+
+### Results of the final runs (gemma4:12b, Colab T4, `results/colab/`)
+
+24 runs of 12 weeks, 3 seeds each, thinking off, made with `colab/aura_colab_experiments.ipynb`
+(clones commit 3407c50 and applies the D4/D21 patch now in this branch). `analysis.py` turns them into
+`results/analysis_colab_*.csv` and `results/figures/colab_experiments.png`. VeloGrid profit over 12 weeks
+(thousand EUR); both Cournot columns are computed week by week against the same rival fleet (D21).
+
+| Experiment | LLM mean (sd) | Cournot plain | Cournot capped at 750 | LLM vs capped | Weeks > 750 |
+|---|---|---|---|---|---|
+| radial + board | 321.7 (3.8) | 286.5 | 346.5 | −7.1% | 0.3 |
+| small-world + board | 305.8 (11.9) | 283.3 | 331.1 | −7.7% | 0 |
+| shock week 7 + board | 292.9 (22.7) | 293.2 | 332.5 | −12.0% | 0 |
+| full, no board | 308.0 (25.6) | 274.2 | 348.2 | −11.5% | 1.7 |
+| no memory | 314.3 (6.2) | 276.1 | 347.2 | −9.5% | 0.7 |
+| no guardrail | 321.0 (7.2) | 275.2 | 345.9 | −7.2% | 0.3 |
+| no word of mouth | 309.1 (27.4) | 273.4 | 350.2 | −11.7% | 1.3 |
+| prompt v1 | 245.7 (3.1) | 277.6 | 362.3 | −32.2% | 8.7 |
+
+No run beats the capped rule (24/24); prompt v2 beats the plain rule in 19 of 21 runs. The board fell back to
+the deterministic board in 5 of 27 meetings, every time because the Regulator wrote an equity ratio that the
+audit tool did not return (AI log, entry 12).
 
 The mock backend is a scripted stand-in that follows the protocol (calls a tool,
 returns JSON) but does not reason. Use it to test the code, never as a result.
@@ -98,6 +123,9 @@ each decision is saved in the trajectory (`info.trace.seconds`).
 | `aura/board.py` | strategy board: contracts, tools, verifiers, CrewAI crew, deterministic board |
 | `class_exercise/` | the class exercise this project extends (Project Aura, CrewAI), with its runs |
 | `run.py`, `experiments.py` | one run; validation experiments |
+| `analysis.py` | figures and tables for the report from the saved runs (no LLM calls) |
+| `colab/` | notebook that ran the final experiments on a Colab GPU |
+| `ai_usage_reflection.ipynb` | AI usage and reflection log (brief 4.2) |
 | `tests/` | verification (pytest) |
 | `DECISIONS.md` | decision log |
 | `ai_usage_reflection.ipynb` | required AI usage & reflection log |

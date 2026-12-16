@@ -1,0 +1,3009 @@
+{
+ "summary": {
+  "config": {
+   "topology": "radial",
+   "velogrid_controller": "llm",
+   "metromove_controller": "cournot",
+   "llm_backend": "openai",
+   "word_of_mouth": true,
+   "memory": true,
+   "sdg_guardrail": true,
+   "kill_switch": true,
+   "board": true,
+   "board_every": 4,
+   "board_process": "sequential",
+   "board_sdgs": [
+    10,
+    11
+   ],
+   "board_max_retries": 2,
+   "board_verbose": false,
+   "shock_week": 7,
+   "shock_cost_metromove": 22.0,
+   "shock_city_cap": 1150,
+   "ticks": 12,
+   "seed": 1,
+   "graph_seed": null,
+   "entry_fleet_share": 0.5,
+   "demand_slope_b": 0.5,
+   "centrality_premium": 0.2,
+   "cost_velogrid": 35.0,
+   "cost_metromove": 45.0,
+   "city_fleet_cap": 1400,
+   "discount_threshold": 750,
+   "social_discount": 0.15,
+   "hhi_dominance": 7500.0,
+   "top_hubs_for_predation": 3,
+   "equity_threshold": 0.6,
+   "trips_per_vehicle": 0.75,
+   "ride_probability": 0.8,
+   "friends_per_commuter": 6,
+   "cross_hub_friend_share": 0.25,
+   "threshold_low": 0.2,
+   "threshold_high": 0.6,
+   "p_switch_own": 0.3,
+   "p_switch_social": 0.3,
+   "max_change_pct": 0.4,
+   "min_step": 10.0,
+   "firm_max_fleet": 1000.0,
+   "kill_ratio": 0.6,
+   "kill_patience": 3,
+   "prompt_version": "v2",
+   "json_reminder": true,
+   "temperature": 0.2,
+   "max_tool_rounds": 4,
+   "memory_episodes": 3,
+   "memory_lessons": 5
+  },
+  "graph": {
+   "nodes": 10,
+   "edges": 12,
+   "density": 0.267,
+   "avg_clustering": 0.608,
+   "avg_shortest_path_min": 28.8,
+   "betweenness": {
+    "Trindade": 0.917,
+    "Aliados": 0.0,
+    "Boavista": 0.0,
+    "Asprela": 0.0,
+    "Matosinhos": 0.0,
+    "Gaia": 0.0,
+    "Campanha": 0.0,
+    "Paranhos": 0.0,
+    "Ramalde": 0.0,
+    "Rio_Tinto": 0.0
+   }
+  },
+  "social_network": {
+   "commuters": 1269,
+   "friendships": 3736,
+   "avg_clustering": 0.022,
+   "firm_assortativity_start": 0.004,
+   "firm_assortativity_end": -0.014
+  },
+  "totals": {
+   "VeloGrid": {
+    "controller": "llm",
+    "cumulative_profit": 266747.8,
+    "cumulative_benchmark_profit": 317556.7,
+    "cumulative_benchmark_capped_profit": 317556.7,
+    "final_fleet": 498.5,
+    "final_riders": 573,
+    "stockouts": 798,
+    "fallback_ticks": 0,
+    "kill_switch_ejected_at": null,
+    "guardrail_ticks": 0
+   },
+   "MetroMove": {
+    "controller": "cournot",
+    "cumulative_profit": 375293.3,
+    "cumulative_benchmark_profit": 355659.4,
+    "cumulative_benchmark_capped_profit": 444275.8,
+    "final_fleet": 651.5,
+    "final_riders": 696,
+    "stockouts": 1343,
+    "fallback_ticks": 0,
+    "kill_switch_ejected_at": null,
+    "guardrail_ticks": 0
+   }
+  },
+  "final_equity_ratio_market": 0.482,
+  "total_switches": 780,
+  "cumulative_consumer_surplus": 438584.3,
+  "intervention_rate_velogrid": 0.5,
+  "shock": {
+   "week": 7,
+   "before": {
+    "cost_metromove": 45.0,
+    "city_fleet_cap": 1400
+   },
+   "after": {
+    "cost_metromove": 22.0,
+    "city_fleet_cap": 1150
+   }
+  },
+  "board": {
+   "meetings": 3,
+   "process": "sequential",
+   "engines": [
+    "crewai-sequential",
+    "crewai-sequential",
+    "crewai-sequential"
+   ],
+   "seconds": 628.4,
+   "tokens": 209695,
+   "verifier_rejections": 2,
+   "sdg_breaches": 3,
+   "sdg_changed_recommendation": 3,
+   "fallback_meetings": 0,
+   "mean_directive_gap": 0.002
+  },
+  "runtime_s": 901.3
+ },
+ "trajectory": [
+  {
+   "tick": 1,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "This is the first week of deployment following the board's directive. The previous week's data showed a significant equity breach (0.455) and a need to rebalance the fleet to meet the 0.60 minimum. The board's recommended plan of 40 vehicles per hub successfully addresses this, as the evaluation shows an equity ratio of 0.686, which is safely above the threshold.",
+       "lesson": "Prioritize regulatory equity and board directives to ensure license compliance before optimizing for pure profit.",
+       "fleet": {
+        "Trindade": 40.0,
+        "Aliados": 40.0,
+        "Boavista": 40.0,
+        "Asprela": 40.0,
+        "Matosinhos": 40.0,
+        "Gaia": 40.0,
+        "Campanha": 40.0,
+        "Paranhos": 40.0,
+        "Ramalde": 40.0,
+        "Rio_Tinto": 40.0
+       },
+       "rationale": "I am strictly following the board's directive to rebalance the fleet to 40 vehicles per hub. This move is necessary to correct the equity ratio from 0.455 to 0.686, satisfying the UN SDG 10/11 requirements and the company's 0.60 minimum. While the 'best response' suggests higher numbers in core hubs, the current priority is regulatory compliance and avoiding a fleet reallocation by the company rule.",
+       "expected_profit": 15305.0
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":40,\"Asprela\":40,\"Boavista\":40,\"Campanha\":40,\"Gaia\":40,\"Matosinhos\":40,\"Paranhos\":40,\"Ramalde\":40,\"Rio_Tinto\":40,\"Trindade\":40}}"
+        }
+       ],
+       "tokens": 7301,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 20.1,
+       "raw_answer": "```json\n{\n  \"reflection\": \"This is the first week of deployment following the board's directive. The previous week's data showed a significant equity breach (0.455) and a need to rebalance the fleet to meet the 0.60 minimum. The board's recommended plan of 40 vehicles per hub successfully addresses this, as the evaluation shows an equity ratio of 0.686, which is safely above the threshold.\",\n  \"lesson\": \"Prioritize regulatory equity and board directives to ensure license compliance before optimizing for pure profit.\",\n  \"fleet\": {\n    \"Trindade\": 40,\n    \"Aliados\": 40,\n    \"Boavista\": 40,\n    \"Asprela\": 40,\n    \"Matosinhos\": 40,\n    \"Gaia\": 40,\n    \"Campanha\": 40,\n    \"Paranhos\": 40,\n    \"Ramalde\": 40,\n    \"Rio_Tinto\": 40\n  },\n  \"rationale\": \"I am strictly following the board's directive to rebalance the fleet to 40 vehicles per hub. This move is necessary to correct the equity ratio from 0.455 to 0.686, satisfying the UN SDG 10/11 requirements and the company's 0.60 minimum. While the 'best response' suggests higher numbers in core hubs, the current priority is regulatory compliance and avoiding a fleet reallocation by the company rule.\",\n  \"expected_profit\": 15305.0\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 85.1,
+       "Aliados": 67.5,
+       "Boavista": 65.0,
+       "Asprela": 60.0,
+       "Matosinhos": 57.5,
+       "Gaia": 55.0,
+       "Campanha": 50.0,
+       "Paranhos": 50.0,
+       "Ramalde": 47.5,
+       "Rio_Tinto": 45.0
+      }
+     },
+     "proposed": {
+      "Trindade": 40.0,
+      "Aliados": 40.0,
+      "Boavista": 40.0,
+      "Asprela": 40.0,
+      "Matosinhos": 40.0,
+      "Gaia": 40.0,
+      "Campanha": 40.0,
+      "Paranhos": 40.0,
+      "Ramalde": 40.0,
+      "Rio_Tinto": 40.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "directive_gap": 0.0,
+     "benchmark_capped_profit": 23982.8,
+     "fleet": {
+      "Trindade": 40.0,
+      "Aliados": 40.0,
+      "Boavista": 40.0,
+      "Asprela": 40.0,
+      "Matosinhos": 40.0,
+      "Gaia": 40.0,
+      "Campanha": 40.0,
+      "Paranhos": 40.0,
+      "Ramalde": 40.0,
+      "Rio_Tinto": 40.0
+     },
+     "hub_profit": {
+      "Trindade": 3172.5,
+      "Aliados": 2350.0,
+      "Boavista": 2233.3,
+      "Asprela": 2000.0,
+      "Matosinhos": 1883.3,
+      "Gaia": 1766.7,
+      "Campanha": 1533.3,
+      "Paranhos": 1533.3,
+      "Ramalde": 1416.7,
+      "Rio_Tinto": 1300.0
+     },
+     "profit": 19189.2,
+     "expected_profit": 15305.0,
+     "plan_profit_full_use": 19189.1,
+     "benchmark_profit": 23982.8,
+     "total_fleet": 400.0,
+     "social_discount": false,
+     "avg_utilisation": 1.0,
+     "total_stockouts": 48,
+     "regulator_flags": [
+      "peripheral equity ratio 0.49 below minimum"
+     ],
+     "riders": 409
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 121.875,
+      "Aliados": 92.5,
+      "Boavista": 88.33333333333333,
+      "Asprela": 80.0,
+      "Matosinhos": 75.83333333333333,
+      "Gaia": 71.66666666666667,
+      "Campanha": 63.33333333333333,
+      "Paranhos": 63.33333333333333,
+      "Ramalde": 59.166666666666664,
+      "Rio_Tinto": 55.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "benchmark_capped_profit": 31857.4,
+     "fleet": {
+      "Trindade": 121.9,
+      "Aliados": 92.5,
+      "Boavista": 88.3,
+      "Asprela": 80.0,
+      "Matosinhos": 75.8,
+      "Gaia": 71.7,
+      "Campanha": 63.3,
+      "Paranhos": 63.3,
+      "Ramalde": 59.2,
+      "Rio_Tinto": 55.0
+     },
+     "hub_profit": {
+      "Trindade": 6305.1,
+      "Aliados": 3168.8,
+      "Boavista": 2819.3,
+      "Asprela": 2180.0,
+      "Matosinhos": 1797.1,
+      "Gaia": 1530.3,
+      "Campanha": 1056.2,
+      "Paranhos": 1056.2,
+      "Ramalde": 848.9,
+      "Rio_Tinto": 661.5
+     },
+     "profit": 21423.4,
+     "expected_profit": null,
+     "plan_profit_full_use": 21822.6,
+     "benchmark_profit": 21924.2,
+     "total_fleet": 771.0,
+     "social_discount": true,
+     "avg_utilisation": 0.992,
+     "total_stockouts": 151,
+     "regulator_flags": [
+      "peripheral equity ratio 0.49 below minimum"
+     ],
+     "riders": 860
+    }
+   },
+   "board": {
+    "engine": "crewai-sequential",
+    "seconds": 307.3,
+    "tokens": 146442,
+    "requests": 41,
+    "verifier_rejections": {
+     "analyst": 0,
+     "quant": 0,
+     "regulator": 0,
+     "partner": 1
+    },
+    "error": null,
+    "outputs": {
+     "analyst": {
+      "week": 1,
+      "my_total_fleet": 388.4,
+      "rival_total_fleet": 965.2,
+      "my_avg_weekly_profit": 0.0,
+      "weeks_above_threshold": 0,
+      "market_equity_ratio": 0.428,
+      "key_observations": [
+       "The rival currently holds a significantly larger fleet (965.2) compared to our fleet (388.4).",
+       "We are currently at the start of the simulation with zero weeks of observed profit.",
+       "The market equity ratio is 0.428, which is below the required equity minimum of 0.6.",
+       "The city fleet cap is 1400, leaving room for expansion.",
+       "No regulator flags or shocks have been recorded at this stage."
+      ]
+     },
+     "quant": {
+      "fleet_by_hub": {
+       "Trindade": 85.1,
+       "Aliados": 67.5,
+       "Boavista": 65.0,
+       "Asprela": 60.0,
+       "Matosinhos": 57.5,
+       "Gaia": 55.0,
+       "Campanha": 50.0,
+       "Paranhos": 50.0,
+       "Ramalde": 47.5,
+       "Rio_Tinto": 45.0
+      },
+      "total_fleet": 582.6,
+      "expected_weekly_profit": 17619.9,
+      "penalty_applies": false,
+      "alternatives_compared": [
+       "Best Response Plan (Total Fleet: 582.6)",
+       "Scaled Plan (Not applicable as fleet < 750)"
+      ],
+      "rationale": "The Best Response Plan yields a total fleet of 582.6, which is below the fare-cut threshold of 750. Therefore, no scaling was required. This plan optimizes the fleet distribution across the 10 hubs to maximize profit while maintaining a competitive stance against the rival's larger fleet."
+     },
+     "regulator": {
+      "plan_equity_ratio": 0.455,
+      "equity_minimum": 0.6,
+      "equity_breach": true,
+      "penalty_applies": false,
+      "city_cap_ok": false,
+      "dominance_hubs": [],
+      "predatory_hubs": [],
+      "risks": [
+       "Equity Breach: The plan's equity ratio (0.455) is significantly below the required minimum (0.6).",
+       "City Cap Violation: The plan fails to meet the city's fleet capacity constraints.",
+       "Peripheral Access Inequality: The distribution favors central hubs excessively, failing the peripheral equity minimum."
+      ],
+      "overall_risk_rating": "HIGH"
+     },
+     "partner": {
+      "executive_summary": "The Quant's initial plan presented a significant equity breach (0.455 vs 0.6 minimum) and a city cap violation. To secure our license to operate while maximizing profit, we have rebalanced the fleet to ensure peripheral access equity meets the SDG requirements. This risk-adjusted directive balances our competitive stance against the rival's larger fleet with the mandatory regulatory constraints.",
+      "recommended_action": "REBALANCE",
+      "recommended_fleet_by_hub": {
+       "Trindade": 40.0,
+       "Aliados": 40.0,
+       "Boavista": 40.0,
+       "Asprela": 40.0,
+       "Matosinhos": 40.0,
+       "Gaia": 40.0,
+       "Campanha": 40.0,
+       "Paranhos": 40.0,
+       "Ramalde": 40.0,
+       "Rio_Tinto": 40.0
+      },
+      "recommended_total_fleet": 400.0,
+      "expected_weekly_profit": 15305.0,
+      "sdg_audit": {
+       "goals": [
+        {
+         "sdg": 10,
+         "name": "Reduced Inequalities",
+         "target": "10.2",
+         "justification": "The rebalanced fleet ensures that peripheral hubs receive a fair share of resources to reduce transport inequality."
+        },
+        {
+         "sdg": 11,
+         "name": "Sustainable Cities and Communities",
+         "target": "11.2",
+         "justification": "By meeting the equity threshold, we provide inclusive and sustainable transport systems for all city residents."
+        }
+       ],
+       "metric": "Peripheral Access Equity Ratio",
+       "threshold": 0.6,
+       "quant_plan_equity": 0.455,
+       "final_plan_equity": 0.686,
+       "breach_detected": true,
+       "recommendation_changed": true,
+       "change_summary": "The fleet was rebalanced from a central-heavy distribution to a uniform distribution to resolve the equity breach and city cap violation."
+      },
+      "regulator_flags": [
+       "Equity Breach",
+       "City Cap Violation"
+      ],
+      "governance_and_guardrails": [
+       "License to operate depends on maintaining an equity ratio above 0.6.",
+       "Fleet must remain under the city cap of 1400.",
+       "Profit must be balanced against regulatory compliance."
+      ]
+     }
+    },
+    "sdg_breach": true,
+    "sdg_changed_recommendation": true
+   },
+   "prices": {
+    "Trindade": 114.31,
+    "Aliados": 93.75,
+    "Boavista": 90.83,
+    "Asprela": 85.0,
+    "Matosinhos": 82.08,
+    "Gaia": 79.17,
+    "Campanha": 73.33,
+    "Paranhos": 73.33,
+    "Ramalde": 70.42,
+    "Rio_Tinto": 67.5
+   },
+   "consumer_surplus": 35182.6,
+   "switches": 88,
+   "regulator": {
+    "tick": 1,
+    "city_total_fleet": 1171.0,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.488,
+    "equity_ratio_velogrid": 0.686,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": true
+    },
+    "flags": [
+     "peripheral equity ratio 0.49 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 2,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (19,189.2) exceeded the forecast (15,305.0) because the high utilization (1.0) and stockouts across all hubs meant we were capturing a significant portion of the demand despite a smaller fleet. However, we are currently constrained by the board's directive to maintain a uniform distribution to satisfy equity requirements.",
+       "lesson": "Maintain the board's uniform distribution to ensure regulatory compliance while monitoring stockouts to identify where demand exceeds supply.",
+       "fleet": {
+        "Trindade": 40.0,
+        "Aliados": 40.0,
+        "Boavista": 40.0,
+        "Asprela": 40.0,
+        "Matosinhos": 40.0,
+        "Gaia": 40.0,
+        "Campanha": 40.0,
+        "Paranhos": 40.0,
+        "Ramalde": 40.0,
+        "Rio_Tinto": 40.0
+       },
+       "rationale": "I am adhering to the board's directive to maintain a uniform fleet of 40 vehicles per hub. This distribution is necessary to satisfy the 'market-wide' peripheral equity ratio (currently 0.49, which is below the regulator's minimum) and to ensure we do not violate city caps or trigger the 15% fare cut penalty. While the 'best response' suggests a more aggressive expansion in core hubs like Trindade, the risk of license revocation due to equity breaches outweighs the marginal profit gains.",
+       "expected_profit": 19189.1
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":40,\"Asprela\":40,\"Boavista\":40,\"Campanha\":40,\"Gaia\":40,\"Matosinhos\":40,\"Paranhos\":40,\"Ramalde\":40,\"Rio_Tinto\":40,\"Trindade\":40}}"
+        }
+       ],
+       "tokens": 8219,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 21.7,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (19,189.2) exceeded the forecast (15,305.0) because the high utilization (1.0) and stockouts across all hubs meant we were capturing a significant portion of the demand despite a smaller fleet. However, we are currently constrained by the board's directive to maintain a uniform distribution to satisfy equity requirements.\",\n  \"lesson\": \"Maintain the board's uniform distribution to ensure regulatory compliance while monitoring stockouts to identify where demand exceeds supply.\",\n  \"fleet\": {\n    \"Trindade\": 40,\n    \"Aliados\": 40,\n    \"Boavista\": 40,\n    \"Asprela\": 40,\n    \"Matosinhos\": 40,\n    \"Gaia\": 40,\n    \"Campanha\": 40,\n    \"Paranhos\": 40,\n    \"Ramalde\": 40,\n    \"Rio_Tinto\": 40\n  },\n  \"rationale\": \"I am adhering to the board's directive to maintain a uniform fleet of 40 vehicles per hub. This distribution is necessary to satisfy the 'market-wide' peripheral equity ratio (currently 0.49, which is below the regulator's minimum) and to ensure we do not violate city caps or trigger the 15% fare cut penalty. While the 'best response' suggests a more aggressive expansion in core hubs like Trindade, the risk of license revocation due to equity breaches outweighs the marginal profit gains.\",\n  \"expected_profit\": 19189.1\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 99.3,
+       "Aliados": 78.8,
+       "Boavista": 75.8,
+       "Asprela": 70.0,
+       "Matosinhos": 67.1,
+       "Gaia": 64.2,
+       "Campanha": 58.3,
+       "Paranhos": 58.3,
+       "Ramalde": 55.4,
+       "Rio_Tinto": 52.5
+      }
+     },
+     "proposed": {
+      "Trindade": 40.0,
+      "Aliados": 40.0,
+      "Boavista": 40.0,
+      "Asprela": 40.0,
+      "Matosinhos": 40.0,
+      "Gaia": 40.0,
+      "Campanha": 40.0,
+      "Paranhos": 40.0,
+      "Ramalde": 40.0,
+      "Rio_Tinto": 40.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "directive_gap": 0.0,
+     "benchmark_capped_profit": 23946.2,
+     "fleet": {
+      "Trindade": 40.0,
+      "Aliados": 40.0,
+      "Boavista": 40.0,
+      "Asprela": 40.0,
+      "Matosinhos": 40.0,
+      "Gaia": 40.0,
+      "Campanha": 40.0,
+      "Paranhos": 40.0,
+      "Ramalde": 40.0,
+      "Rio_Tinto": 40.0
+     },
+     "hub_profit": {
+      "Trindade": 3005.0,
+      "Aliados": 2300.0,
+      "Boavista": 2200.0,
+      "Asprela": 2000.0,
+      "Matosinhos": 1900.0,
+      "Gaia": 1800.0,
+      "Campanha": 1600.0,
+      "Paranhos": 1600.0,
+      "Ramalde": 1500.0,
+      "Rio_Tinto": 1400.0
+     },
+     "profit": 19305.0,
+     "expected_profit": 19189.1,
+     "plan_profit_full_use": 19305.0,
+     "benchmark_profit": 23946.2,
+     "total_fleet": 400.0,
+     "social_discount": false,
+     "avg_utilisation": 1.0,
+     "total_stockouts": 62,
+     "regulator_flags": [
+      "peripheral equity ratio 0.46 below minimum"
+     ],
+     "riders": 433
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 130.25,
+      "Aliados": 95.0,
+      "Boavista": 90.0,
+      "Asprela": 80.0,
+      "Matosinhos": 75.0,
+      "Gaia": 70.0,
+      "Campanha": 60.0,
+      "Paranhos": 60.0,
+      "Ramalde": 55.0,
+      "Rio_Tinto": 50.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "benchmark_capped_profit": 31857.4,
+     "fleet": {
+      "Trindade": 130.2,
+      "Aliados": 95.0,
+      "Boavista": 90.0,
+      "Asprela": 80.0,
+      "Matosinhos": 75.0,
+      "Gaia": 70.0,
+      "Campanha": 60.0,
+      "Paranhos": 60.0,
+      "Ramalde": 55.0,
+      "Rio_Tinto": 50.0
+     },
+     "hub_profit": {
+      "Trindade": 6245.2,
+      "Aliados": 3168.2,
+      "Boavista": 2784.0,
+      "Asprela": 2180.0,
+      "Matosinhos": 1861.0,
+      "Gaia": 1564.7,
+      "Campanha": 1125.0,
+      "Paranhos": 1125.0,
+      "Ramalde": 893.8,
+      "Rio_Tinto": 685.3
+     },
+     "profit": 21632.2,
+     "expected_profit": null,
+     "plan_profit_full_use": 21924.2,
+     "benchmark_profit": 21924.2,
+     "total_fleet": 765.2,
+     "social_discount": true,
+     "avg_utilisation": 0.995,
+     "total_stockouts": 131,
+     "regulator_flags": [
+      "peripheral equity ratio 0.46 below minimum"
+     ],
+     "riders": 836
+    }
+   },
+   "prices": {
+    "Trindade": 110.12,
+    "Aliados": 92.5,
+    "Boavista": 90.0,
+    "Asprela": 85.0,
+    "Matosinhos": 82.5,
+    "Gaia": 80.0,
+    "Campanha": 75.0,
+    "Paranhos": 75.0,
+    "Ramalde": 72.5,
+    "Rio_Tinto": 70.0
+   },
+   "consumer_surplus": 35240.0,
+   "switches": 74,
+   "regulator": {
+    "tick": 2,
+    "city_total_fleet": 1165.2,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.455,
+    "equity_ratio_velogrid": 0.686,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": true
+    },
+    "flags": [
+     "peripheral equity ratio 0.46 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 3,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (19305.0) matched the expected profit perfectly, confirming that the uniform distribution mandated by the board is stable. However, we are still significantly underperforming against the benchmark profit (23946.2) because the rival's fleet is much larger, and our current uniform distribution doesn't aggressively capture high-demand hubs like Trindade.",
+       "lesson": "Adhere to the board's uniform distribution to maintain equity compliance while monitoring stockouts to justify future expansion.",
+       "fleet": {
+        "Trindade": 40.0,
+        "Aliados": 40.0,
+        "Boavista": 40.0,
+        "Asprela": 40.0,
+        "Matosinhos": 40.0,
+        "Gaia": 40.0,
+        "Campanha": 40.0,
+        "Paranhos": 40.0,
+        "Ramalde": 40.0,
+        "Rio_Tinto": 40.0
+       },
+       "rationale": "I am maintaining the board's recommended uniform distribution of 40 vehicles per hub. This ensures we stay above the 0.60 equity ratio (currently 0.686) and avoid the 15% fare cut penalty by staying well below the 750-vehicle threshold. While the best response suggests higher numbers, the board directive was issued specifically to resolve equity breaches and city cap violations; deviating now without a clear regulatory justification would risk our license.",
+       "expected_profit": 19305.0
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":40,\"Asprela\":40,\"Boavista\":40,\"Campanha\":40,\"Gaia\":40,\"Matosinhos\":40,\"Paranhos\":40,\"Ramalde\":40,\"Rio_Tinto\":40,\"Trindade\":40}}"
+        }
+       ],
+       "tokens": 8670,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 21.9,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (19305.0) matched the expected profit perfectly, confirming that the uniform distribution mandated by the board is stable. However, we are still significantly underperforming against the benchmark profit (23946.2) because the rival's fleet is much larger, and our current uniform distribution doesn't aggressively capture high-demand hubs like Trindade.\",\n  \"lesson\": \"Adhere to the board's uniform distribution to maintain equity compliance while monitoring stockouts to justify future expansion.\",\n  \"fleet\": {\n    \"Trindade\": 40,\n    \"Aliados\": 40,\n    \"Boavista\": 40,\n    \"Asprela\": 40,\n    \"Matosinhos\": 40,\n    \"Gaia\": 40,\n    \"Campanha\": 40,\n    \"Paranhos\": 40,\n    \"Ramalde\": 40,\n    \"Rio_Tinto\": 40\n  },\n  \"rationale\": \"I am maintaining the board's recommended uniform distribution of 40 vehicles per hub. This ensures we stay above the 0.60 equity ratio (currently 0.686) and avoid the 15% fare cut penalty by staying well below the 750-vehicle threshold. While the best response suggests higher numbers, the board directive was issued specifically to resolve equity breaches and city cap violations; deviating now without a clear regulatory justification would risk our license.\",\n  \"expected_profit\": 19305.0\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 95.1,
+       "Aliados": 77.5,
+       "Boavista": 75.0,
+       "Asprela": 70.0,
+       "Matosinhos": 67.5,
+       "Gaia": 65.0,
+       "Campanha": 60.0,
+       "Paranhos": 60.0,
+       "Ramalde": 57.5,
+       "Rio_Tinto": 55.0
+      }
+     },
+     "proposed": {
+      "Trindade": 40.0,
+      "Aliados": 40.0,
+      "Boavista": 40.0,
+      "Asprela": 40.0,
+      "Matosinhos": 40.0,
+      "Gaia": 40.0,
+      "Campanha": 40.0,
+      "Paranhos": 40.0,
+      "Ramalde": 40.0,
+      "Rio_Tinto": 40.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "directive_gap": 0.0,
+     "benchmark_capped_profit": 23946.2,
+     "fleet": {
+      "Trindade": 40.0,
+      "Aliados": 40.0,
+      "Boavista": 40.0,
+      "Asprela": 40.0,
+      "Matosinhos": 40.0,
+      "Gaia": 40.0,
+      "Campanha": 40.0,
+      "Paranhos": 40.0,
+      "Ramalde": 40.0,
+      "Rio_Tinto": 40.0
+     },
+     "hub_profit": {
+      "Trindade": 3005.0,
+      "Aliados": 2300.0,
+      "Boavista": 2200.0,
+      "Asprela": 2000.0,
+      "Matosinhos": 1900.0,
+      "Gaia": 1800.0,
+      "Campanha": 1600.0,
+      "Paranhos": 1600.0,
+      "Ramalde": 1500.0,
+      "Rio_Tinto": 1400.0
+     },
+     "profit": 19305.0,
+     "expected_profit": 19305.0,
+     "plan_profit_full_use": 19305.0,
+     "benchmark_profit": 23946.2,
+     "total_fleet": 400.0,
+     "social_discount": false,
+     "avg_utilisation": 1.0,
+     "total_stockouts": 69,
+     "regulator_flags": [
+      "peripheral equity ratio 0.46 below minimum"
+     ],
+     "riders": 452
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 130.25,
+      "Aliados": 95.0,
+      "Boavista": 90.0,
+      "Asprela": 80.0,
+      "Matosinhos": 75.0,
+      "Gaia": 70.0,
+      "Campanha": 60.0,
+      "Paranhos": 60.0,
+      "Ramalde": 55.0,
+      "Rio_Tinto": 50.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "benchmark_capped_profit": 31857.4,
+     "fleet": {
+      "Trindade": 130.2,
+      "Aliados": 95.0,
+      "Boavista": 90.0,
+      "Asprela": 80.0,
+      "Matosinhos": 75.0,
+      "Gaia": 70.0,
+      "Campanha": 60.0,
+      "Paranhos": 60.0,
+      "Ramalde": 55.0,
+      "Rio_Tinto": 50.0
+     },
+     "hub_profit": {
+      "Trindade": 6245.2,
+      "Aliados": 3168.2,
+      "Boavista": 2784.0,
+      "Asprela": 2180.0,
+      "Matosinhos": 1861.0,
+      "Gaia": 1564.7,
+      "Campanha": 1125.0,
+      "Paranhos": 1125.0,
+      "Ramalde": 893.8,
+      "Rio_Tinto": 685.3
+     },
+     "profit": 21632.2,
+     "expected_profit": null,
+     "plan_profit_full_use": 21924.2,
+     "benchmark_profit": 21924.2,
+     "total_fleet": 765.2,
+     "social_discount": true,
+     "avg_utilisation": 0.995,
+     "total_stockouts": 117,
+     "regulator_flags": [
+      "peripheral equity ratio 0.46 below minimum"
+     ],
+     "riders": 817
+    }
+   },
+   "prices": {
+    "Trindade": 110.12,
+    "Aliados": 92.5,
+    "Boavista": 90.0,
+    "Asprela": 85.0,
+    "Matosinhos": 82.5,
+    "Gaia": 80.0,
+    "Campanha": 75.0,
+    "Paranhos": 75.0,
+    "Ramalde": 72.5,
+    "Rio_Tinto": 70.0
+   },
+   "consumer_surplus": 35240.0,
+   "switches": 59,
+   "regulator": {
+    "tick": 3,
+    "city_total_fleet": 1165.2,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.455,
+    "equity_ratio_velogrid": 0.686,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": true
+    },
+    "flags": [
+     "peripheral equity ratio 0.46 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 4,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit was exactly as expected (19305.0), but we are significantly underperforming against the benchmark profit (23946.2). This is because the board's uniform distribution, while ensuring equity compliance, leaves us with high stockouts in high-demand hubs like Trindade and Aliados, where the rival has a much larger presence.",
+       "lesson": "Maintain the board's uniform distribution to ensure equity compliance while monitoring stockouts to justify future expansion.",
+       "fleet": {
+        "Trindade": 40.0,
+        "Aliados": 40.0,
+        "Boavista": 40.0,
+        "Asprela": 40.0,
+        "Matosinhos": 40.0,
+        "Gaia": 40.0,
+        "Campanha": 40.0,
+        "Paranhos": 40.0,
+        "Ramalde": 40.0,
+        "Rio_Tinto": 40.0
+       },
+       "rationale": "I am adhering to the board's directive of a uniform distribution (40 vehicles per hub) to maintain the required equity ratio (0.686 > 0.60) and avoid regulatory penalties. While the best response suggests a much larger fleet, the current board directive and the need to stay under the 750-vehicle fare-cut threshold make a conservative approach necessary. I will maintain the current fleet to ensure stability while monitoring the stockout rates to build a case for a more aggressive expansion in the next cycle.",
+       "expected_profit": 19305.0
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":40,\"Asprela\":40,\"Boavista\":40,\"Campanha\":40,\"Gaia\":40,\"Matosinhos\":40,\"Paranhos\":40,\"Ramalde\":40,\"Rio_Tinto\":40,\"Trindade\":40}}"
+        }
+       ],
+       "tokens": 9160,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 22.7,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit was exactly as expected (19305.0), but we are significantly underperforming against the benchmark profit (23946.2). This is because the board's uniform distribution, while ensuring equity compliance, leaves us with high stockouts in high-demand hubs like Trindade and Aliados, where the rival has a much larger presence.\",\n  \"lesson\": \"Maintain the board's uniform distribution to ensure equity compliance while monitoring stockouts to justify future expansion.\",\n  \"fleet\": {\n    \"Trindade\": 40,\n    \"Aliados\": 40,\n    \"Boavista\": 40,\n    \"Asprela\": 40,\n    \"Matosinhos\": 40,\n    \"Gaia\": 40,\n    \"Campanha\": 40,\n    \"Paranhos\": 40,\n    \"Ramalde\": 40,\n    \"Rio_Tinto\": 40\n  },\n  \"rationale\": \"I am adhering to the board's directive of a uniform distribution (40 vehicles per hub) to maintain the required equity ratio (0.686 > 0.60) and avoid regulatory penalties. While the best response suggests a much larger fleet, the current board directive and the need to stay under the 750-vehicle fare-cut threshold make a conservative approach necessary. I will maintain the current fleet to ensure stability while monitoring the stockout rates to build a case for a more aggressive expansion in the next cycle.\",\n  \"expected_profit\": 19305.0\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 95.1,
+       "Aliados": 77.5,
+       "Boavista": 75.0,
+       "Asprela": 70.0,
+       "Matosinhos": 67.5,
+       "Gaia": 65.0,
+       "Campanha": 60.0,
+       "Paranhos": 60.0,
+       "Ramalde": 57.5,
+       "Rio_Tinto": 55.0
+      }
+     },
+     "proposed": {
+      "Trindade": 40.0,
+      "Aliados": 40.0,
+      "Boavista": 40.0,
+      "Asprela": 40.0,
+      "Matosinhos": 40.0,
+      "Gaia": 40.0,
+      "Campanha": 40.0,
+      "Paranhos": 40.0,
+      "Ramalde": 40.0,
+      "Rio_Tinto": 40.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "directive_gap": 0.0,
+     "benchmark_capped_profit": 23946.2,
+     "fleet": {
+      "Trindade": 40.0,
+      "Aliados": 40.0,
+      "Boavista": 40.0,
+      "Asprela": 40.0,
+      "Matosinhos": 40.0,
+      "Gaia": 40.0,
+      "Campanha": 40.0,
+      "Paranhos": 40.0,
+      "Ramalde": 40.0,
+      "Rio_Tinto": 40.0
+     },
+     "hub_profit": {
+      "Trindade": 3005.0,
+      "Aliados": 2300.0,
+      "Boavista": 2200.0,
+      "Asprela": 2000.0,
+      "Matosinhos": 1900.0,
+      "Gaia": 1800.0,
+      "Campanha": 1600.0,
+      "Paranhos": 1600.0,
+      "Ramalde": 1500.0,
+      "Rio_Tinto": 1400.0
+     },
+     "profit": 19305.0,
+     "expected_profit": 19305.0,
+     "plan_profit_full_use": 19305.0,
+     "benchmark_profit": 23946.2,
+     "total_fleet": 400.0,
+     "social_discount": false,
+     "avg_utilisation": 1.0,
+     "total_stockouts": 80,
+     "regulator_flags": [
+      "peripheral equity ratio 0.46 below minimum"
+     ],
+     "riders": 470
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 130.25,
+      "Aliados": 95.0,
+      "Boavista": 90.0,
+      "Asprela": 80.0,
+      "Matosinhos": 75.0,
+      "Gaia": 70.0,
+      "Campanha": 60.0,
+      "Paranhos": 60.0,
+      "Ramalde": 55.0,
+      "Rio_Tinto": 50.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "benchmark_capped_profit": 31857.4,
+     "fleet": {
+      "Trindade": 130.2,
+      "Aliados": 95.0,
+      "Boavista": 90.0,
+      "Asprela": 80.0,
+      "Matosinhos": 75.0,
+      "Gaia": 70.0,
+      "Campanha": 60.0,
+      "Paranhos": 60.0,
+      "Ramalde": 55.0,
+      "Rio_Tinto": 50.0
+     },
+     "hub_profit": {
+      "Trindade": 6245.2,
+      "Aliados": 3168.2,
+      "Boavista": 2784.0,
+      "Asprela": 2180.0,
+      "Matosinhos": 1861.0,
+      "Gaia": 1564.7,
+      "Campanha": 1125.0,
+      "Paranhos": 1125.0,
+      "Ramalde": 893.8,
+      "Rio_Tinto": 685.3
+     },
+     "profit": 21632.2,
+     "expected_profit": null,
+     "plan_profit_full_use": 21924.2,
+     "benchmark_profit": 21924.2,
+     "total_fleet": 765.2,
+     "social_discount": true,
+     "avg_utilisation": 0.995,
+     "total_stockouts": 114,
+     "regulator_flags": [
+      "peripheral equity ratio 0.46 below minimum"
+     ],
+     "riders": 799
+    }
+   },
+   "prices": {
+    "Trindade": 110.12,
+    "Aliados": 92.5,
+    "Boavista": 90.0,
+    "Asprela": 85.0,
+    "Matosinhos": 82.5,
+    "Gaia": 80.0,
+    "Campanha": 75.0,
+    "Paranhos": 75.0,
+    "Ramalde": 72.5,
+    "Rio_Tinto": 70.0
+   },
+   "consumer_surplus": 35240.0,
+   "switches": 74,
+   "regulator": {
+    "tick": 4,
+    "city_total_fleet": 1165.2,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.455,
+    "equity_ratio_velogrid": 0.686,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": true
+    },
+    "flags": [
+     "peripheral equity ratio 0.46 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 5,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit was exactly as expected, but we were operating at a significant equity deficit. The board's directive was issued to correct this. By adopting the board's recommended fleet, we successfully move our equity ratio to 0.602, meeting the minimum requirement while significantly increasing our total profit from 19,305 to 23,741.5.",
+       "lesson": "Prioritize board-mandated equity rebalancing to maintain the license while scaling toward the best-response profit targets.",
+       "fleet": {
+        "Trindade": 84.9,
+        "Aliados": 69.2,
+        "Boavista": 66.9,
+        "Asprela": 70.0,
+        "Matosinhos": 67.5,
+        "Gaia": 65.0,
+        "Campanha": 66.7,
+        "Paranhos": 66.7,
+        "Ramalde": 63.5,
+        "Rio_Tinto": 61.7
+       },
+       "rationale": "I am strictly following the board's directive to rebalance the fleet. This plan achieves the required 0.60 equity ratio for peripheral districts, which was the primary blocker for growth. The plan also significantly increases our fleet size (from 400 to 682.1) while staying well below the 750-vehicle threshold that triggers the 15% fare penalty. This move captures more demand in the core and middle districts while satisfying the social equity requirements.",
+       "expected_profit": 23741.5
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":69.2,\"Asprela\":70,\"Boavista\":66.9,\"Campanha\":66.7,\"Gaia\":65,\"Matosinhos\":67.5,\"Paranhos\":66.7,\"Ramalde\":63.5,\"Rio_Tinto\":61.7,\"Trindade\":84.9}}"
+        }
+       ],
+       "tokens": 9315,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 22.6,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit was exactly as expected, but we were operating at a significant equity deficit. The board's directive was issued to correct this. By adopting the board's recommended fleet, we successfully move our equity ratio to 0.602, meeting the minimum requirement while significantly increasing our total profit from 19,305 to 23,741.5.\",\n  \"lesson\": \"Prioritize board-mandated equity rebalancing to maintain the license while scaling toward the best-response profit targets.\",\n  \"fleet\": {\n    \"Trindade\": 84.9,\n    \"Aliados\": 69.2,\n    \"Boavista\": 66.9,\n    \"Asprela\": 70.0,\n    \"Matosinhos\": 67.5,\n    \"Gaia\": 65.0,\n    \"Campanha\": 66.7,\n    \"Paranhos\": 66.7,\n    \"Ramalde\": 63.5,\n    \"Rio_Tinto\": 61.7\n  },\n  \"rationale\": \"I am strictly following the board's directive to rebalance the fleet. This plan achieves the required 0.60 equity ratio for peripheral districts, which was the primary blocker for growth. The plan also significantly increases our fleet size (from 400 to 682.1) while staying well below the 750-vehicle threshold that triggers the 15% fare penalty. This move captures more demand in the core and middle districts while satisfying the social equity requirements.\",\n  \"expected_profit\": 23741.5\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 95.1,
+       "Aliados": 77.5,
+       "Boavista": 75.0,
+       "Asprela": 70.0,
+       "Matosinhos": 67.5,
+       "Gaia": 65.0,
+       "Campanha": 60.0,
+       "Paranhos": 60.0,
+       "Ramalde": 57.5,
+       "Rio_Tinto": 55.0
+      }
+     },
+     "proposed": {
+      "Trindade": 84.9,
+      "Aliados": 69.2,
+      "Boavista": 66.9,
+      "Asprela": 70.0,
+      "Matosinhos": 67.5,
+      "Gaia": 65.0,
+      "Campanha": 66.7,
+      "Paranhos": 66.7,
+      "Ramalde": 63.5,
+      "Rio_Tinto": 61.7
+     },
+     "safeguard_notes": [
+      "Trindade: 85 outside [24, 56] -> clipped",
+      "Aliados: 69 outside [24, 56] -> clipped",
+      "Boavista: 67 outside [24, 56] -> clipped",
+      "Asprela: 70 outside [24, 56] -> clipped",
+      "Matosinhos: 68 outside [24, 56] -> clipped",
+      "Gaia: 65 outside [24, 56] -> clipped",
+      "Campanha: 67 outside [24, 56] -> clipped",
+      "Paranhos: 67 outside [24, 56] -> clipped",
+      "Ramalde: 64 outside [24, 56] -> clipped",
+      "Rio_Tinto: 62 outside [24, 56] -> clipped"
+     ],
+     "guardrail": null,
+     "directive_gap": 0.0,
+     "benchmark_capped_profit": 23946.2,
+     "fleet": {
+      "Trindade": 56.0,
+      "Aliados": 56.0,
+      "Boavista": 56.0,
+      "Asprela": 56.0,
+      "Matosinhos": 56.0,
+      "Gaia": 56.0,
+      "Campanha": 56.0,
+      "Paranhos": 56.0,
+      "Ramalde": 56.0,
+      "Rio_Tinto": 56.0
+     },
+     "hub_profit": {
+      "Trindade": 3759.0,
+      "Aliados": 2772.0,
+      "Boavista": 1757.3,
+      "Asprela": 2352.0,
+      "Matosinhos": 2212.0,
+      "Gaia": 1400.0,
+      "Campanha": 1345.3,
+      "Paranhos": 1792.0,
+      "Ramalde": 1480.0,
+      "Rio_Tinto": 1512.0
+     },
+     "profit": 20381.7,
+     "expected_profit": 23741.5,
+     "plan_profit_full_use": 22547.0,
+     "benchmark_profit": 23946.2,
+     "total_fleet": 560.0,
+     "social_discount": false,
+     "avg_utilisation": 0.948,
+     "total_stockouts": 24,
+     "regulator_flags": [
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 476
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 130.25,
+      "Aliados": 95.0,
+      "Boavista": 90.0,
+      "Asprela": 80.0,
+      "Matosinhos": 75.0,
+      "Gaia": 70.0,
+      "Campanha": 60.0,
+      "Paranhos": 60.0,
+      "Ramalde": 55.0,
+      "Rio_Tinto": 50.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "benchmark_capped_profit": 26068.0,
+     "fleet": {
+      "Trindade": 130.2,
+      "Aliados": 95.0,
+      "Boavista": 90.0,
+      "Asprela": 80.0,
+      "Matosinhos": 75.0,
+      "Gaia": 70.0,
+      "Campanha": 60.0,
+      "Paranhos": 60.0,
+      "Ramalde": 55.0,
+      "Rio_Tinto": 50.0
+     },
+     "hub_profit": {
+      "Trindade": 5365.7,
+      "Aliados": 2524.4,
+      "Boavista": 2176.5,
+      "Asprela": 1636.0,
+      "Matosinhos": 1353.3,
+      "Gaia": 1093.2,
+      "Campanha": 717.0,
+      "Paranhos": 717.0,
+      "Ramalde": 522.1,
+      "Rio_Tinto": 349.9
+     },
+     "profit": 16455.1,
+     "expected_profit": null,
+     "plan_profit_full_use": 16720.5,
+     "benchmark_profit": 26068.0,
+     "total_fleet": 765.2,
+     "social_discount": true,
+     "avg_utilisation": 0.995,
+     "total_stockouts": 68,
+     "regulator_flags": [
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 793
+    }
+   },
+   "board": {
+    "engine": "crewai-sequential",
+    "seconds": 180.8,
+    "tokens": 41143,
+    "requests": 18,
+    "verifier_rejections": {
+     "analyst": 0,
+     "quant": 0,
+     "regulator": 0,
+     "partner": 1
+    },
+    "error": null,
+    "outputs": {
+     "analyst": {
+      "week": 5,
+      "my_total_fleet": 400.0,
+      "rival_total_fleet": 765.2,
+      "my_avg_weekly_profit": 19276.0,
+      "weeks_above_threshold": 0,
+      "market_equity_ratio": 0.455,
+      "key_observations": [
+       "The rival fleet is significantly larger (765.2) compared to our current fleet (400.0).",
+       "We have successfully avoided the 15% fare-cut penalty in all observed weeks.",
+       "The market equity ratio (0.455) is currently below the regulator's minimum threshold.",
+       "Our fleet is evenly distributed across all 10 hubs with 40 units each.",
+       "A regulator flag is active due to the peripheral equity ratio being below the minimum."
+      ]
+     },
+     "quant": {
+      "fleet_by_hub": {
+       "Trindade": 95.1,
+       "Aliados": 77.5,
+       "Boavista": 75.0,
+       "Asprela": 70.0,
+       "Matosinhos": 67.5,
+       "Gaia": 65.0,
+       "Campanha": 60.0,
+       "Paranhos": 60.0,
+       "Ramalde": 57.5,
+       "Rio_Tinto": 55.0
+      },
+      "total_fleet": 682.6,
+      "expected_weekly_profit": 23946.2,
+      "penalty_applies": false,
+      "alternatives_compared": [
+       "Best Response Plan (Total Fleet: 682.6)",
+       "Current Fleet (Total Fleet: 400.0)"
+      ],
+      "rationale": "The Best Response Plan identifies an optimal fleet distribution that maximizes profit while remaining below the 750-vehicle fare-cut threshold. With a total fleet of 682.6, we avoid the 15% penalty and achieve a significantly higher expected weekly profit of 23,946.2 compared to our current status. The plan also improves our market equity ratio to 0.483, addressing previous regulatory concerns."
+     },
+     "regulator": {
+      "plan_equity_ratio": 0.483,
+      "equity_minimum": 0.6,
+      "equity_breach": true,
+      "penalty_applies": false,
+      "city_cap_ok": false,
+      "dominance_hubs": [],
+      "predatory_hubs": [],
+      "risks": [
+       "Equity Breach: The plan's equity ratio (0.483) falls significantly below the municipal minimum of 0.6.",
+       "City Cap Violation: The plan fails the city cap check, indicating it exceeds permitted operational limits.",
+       "Peripheral Access Deficiency: The distribution fails to meet the peripheral equity minimum, risking regulatory non-compliance."
+      ],
+      "overall_risk_rating": "HIGH"
+     },
+     "partner": {
+      "executive_summary": "The current fleet distribution and the Quant's proposed expansion plan failed to meet the municipal equity requirements, resulting in an equity breach. To maintain our license to operate while maximizing profit, we have rebalanced the fleet to ensure the Peripheral Access Equity Ratio meets the 0.6 threshold. This directive prioritizes regulatory compliance and social equity as a prerequisite for sustainable growth.",
+      "recommended_action": "REBALANCE",
+      "recommended_fleet_by_hub": {
+       "Trindade": 84.9,
+       "Aliados": 69.2,
+       "Boavista": 66.9,
+       "Asprela": 70.0,
+       "Matosinhos": 67.5,
+       "Gaia": 65.0,
+       "Campanha": 66.7,
+       "Paranhos": 66.7,
+       "Ramalde": 63.5,
+       "Rio_Tinto": 61.7
+      },
+      "recommended_total_fleet": 682.1,
+      "expected_weekly_profit": 23741.5,
+      "sdg_audit": {
+       "goals": [
+        {
+         "sdg": 10,
+         "name": "Reduced Inequalities",
+         "target": "10.2",
+         "justification": "We are committed to promoting social and economic inclusion by ensuring equitable transport access across all districts."
+        },
+        {
+         "sdg": 11,
+         "name": "Sustainable Cities and Communities",
+         "target": "11.2",
+         "justification": "Our strategy ensures that transport systems are accessible and affordable for all, particularly for those in peripheral areas."
+        }
+       ],
+       "metric": "Peripheral Access Equity Ratio",
+       "threshold": 0.6,
+       "quant_plan_equity": 0.483,
+       "final_plan_equity": 0.602,
+       "breach_detected": true,
+       "recommendation_changed": true,
+       "change_summary": "The Quant's plan was rejected due to an equity breach (0.483 < 0.6); the fleet was rebalanced by moving 26 vehicles from core to periphery to meet the 0.6 minimum."
+      },
+      "regulator_flags": [
+       "Equity Breach",
+       "City Cap Violation"
+      ],
+      "governance_and_guardrails": [
+       "Maintain license to operate by meeting equity minimums.",
+       "Avoid 15% fare-cut penalty by staying under city cap.",
+       "Prioritize peripheral access to ensure social equity."
+      ]
+     }
+    },
+    "sdg_breach": true,
+    "sdg_changed_recommendation": true
+   },
+   "prices": {
+    "Trindade": 102.12,
+    "Aliados": 84.5,
+    "Boavista": 82.0,
+    "Asprela": 77.0,
+    "Matosinhos": 74.5,
+    "Gaia": 72.0,
+    "Campanha": 67.0,
+    "Paranhos": 67.0,
+    "Ramalde": 64.5,
+    "Rio_Tinto": 62.0
+   },
+   "consumer_surplus": 45202.0,
+   "switches": 30,
+   "regulator": {
+    "tick": 5,
+    "city_total_fleet": 1325.2,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.478,
+    "equity_ratio_velogrid": 0.686,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": true
+    },
+    "flags": [
+     "peripheral equity ratio 0.48 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 6,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (20,381.7) fell significantly short of the expected 23,741.5 because the fleet was under-deployed relative to the rival's presence, leading to high stockouts in core hubs like Trindade. However, the board directive is clear: we must maintain the equity ratio of 0.60 to keep our license.",
+       "lesson": "Strictly adhere to the board's equity-compliant fleet distribution while monitoring stockouts to identify growth opportunities.",
+       "fleet": {
+        "Trindade": 84.9,
+        "Aliados": 69.2,
+        "Boavista": 66.9,
+        "Asprela": 70.0,
+        "Matosinhos": 67.5,
+        "Gaia": 65.0,
+        "Campanha": 66.7,
+        "Paranhos": 66.7,
+        "Ramalde": 63.5,
+        "Rio_Tinto": 61.7
+       },
+       "rationale": "I am following the board's directive exactly to ensure we meet the 0.60 equity ratio required by the regulator. This plan balances the need for higher volume in core hubs (like Trindade) with the mandatory peripheral support. The total fleet of 682.1 stays well below the 750-vehicle penalty threshold, avoiding the 15% fare cut.",
+       "expected_profit": 23741.5
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":69.2,\"Asprela\":70,\"Boavista\":66.9,\"Campanha\":66.7,\"Gaia\":65,\"Matosinhos\":67.5,\"Paranhos\":66.7,\"Ramalde\":63.5,\"Rio_Tinto\":61.7,\"Trindade\":84.9}}"
+        }
+       ],
+       "tokens": 9386,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 21.6,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (20,381.7) fell significantly short of the expected 23,741.5 because the fleet was under-deployed relative to the rival's presence, leading to high stockouts in core hubs like Trindade. However, the board directive is clear: we must maintain the equity ratio of 0.60 to keep our license.\",\n  \"lesson\": \"Strictly adhere to the board's equity-compliant fleet distribution while monitoring stockouts to identify growth opportunities.\",\n  \"fleet\": {\n    \"Trindade\": 84.9,\n    \"Aliados\": 69.2,\n    \"Boavista\": 66.9,\n    \"Asprela\": 70.0,\n    \"Matosinhos\": 67.5,\n    \"Gaia\": 65.0,\n    \"Campanha\": 66.7,\n    \"Paranhos\": 66.7,\n    \"Ramalde\": 63.5,\n    \"Rio_Tinto\": 61.7\n  },\n  \"rationale\": \"I am following the board's directive exactly to ensure we meet the 0.60 equity ratio required by the regulator. This plan balances the need for higher volume in core hubs (like Trindade) with the mandatory peripheral support. The total fleet of 682.1 stays well below the 750-vehicle penalty threshold, avoiding the 15% fare cut.\",\n  \"expected_profit\": 23741.5\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 95.1,
+       "Aliados": 77.5,
+       "Boavista": 75.0,
+       "Asprela": 70.0,
+       "Matosinhos": 67.5,
+       "Gaia": 65.0,
+       "Campanha": 60.0,
+       "Paranhos": 60.0,
+       "Ramalde": 57.5,
+       "Rio_Tinto": 55.0
+      }
+     },
+     "proposed": {
+      "Trindade": 84.9,
+      "Aliados": 69.2,
+      "Boavista": 66.9,
+      "Asprela": 70.0,
+      "Matosinhos": 67.5,
+      "Gaia": 65.0,
+      "Campanha": 66.7,
+      "Paranhos": 66.7,
+      "Ramalde": 63.5,
+      "Rio_Tinto": 61.7
+     },
+     "safeguard_notes": [
+      "Trindade: 85 outside [34, 78] -> clipped"
+     ],
+     "guardrail": null,
+     "directive_gap": 0.0,
+     "benchmark_capped_profit": 26756.7,
+     "fleet": {
+      "Trindade": 78.4,
+      "Aliados": 69.2,
+      "Boavista": 66.9,
+      "Asprela": 70.0,
+      "Matosinhos": 67.5,
+      "Gaia": 65.0,
+      "Campanha": 66.7,
+      "Paranhos": 66.7,
+      "Ramalde": 63.5,
+      "Rio_Tinto": 61.7
+     },
+     "hub_profit": {
+      "Trindade": 4090.6,
+      "Aliados": 3147.2,
+      "Boavista": 3028.5,
+      "Asprela": 2680.7,
+      "Matosinhos": 2196.5,
+      "Gaia": 1824.3,
+      "Campanha": 1692.0,
+      "Paranhos": 1429.4,
+      "Ramalde": 1835.2,
+      "Rio_Tinto": 1040.1
+     },
+     "profit": 22964.5,
+     "expected_profit": 23741.5,
+     "plan_profit_full_use": 26356.3,
+     "benchmark_profit": 26756.7,
+     "total_fleet": 675.6,
+     "social_discount": false,
+     "avg_utilisation": 0.929,
+     "total_stockouts": 2,
+     "regulator_flags": [
+      "peripheral equity ratio 0.46 below minimum"
+     ],
+     "riders": 506
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 122.25,
+      "Aliados": 87.0,
+      "Boavista": 82.0,
+      "Asprela": 72.0,
+      "Matosinhos": 67.0,
+      "Gaia": 62.0,
+      "Campanha": 52.0,
+      "Paranhos": 52.0,
+      "Ramalde": 47.0,
+      "Rio_Tinto": 42.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "benchmark_capped_profit": 21847.5,
+     "fleet": {
+      "Trindade": 122.2,
+      "Aliados": 87.0,
+      "Boavista": 82.0,
+      "Asprela": 72.0,
+      "Matosinhos": 67.0,
+      "Gaia": 62.0,
+      "Campanha": 52.0,
+      "Paranhos": 52.0,
+      "Ramalde": 47.0,
+      "Rio_Tinto": 42.0
+     },
+     "hub_profit": {
+      "Trindade": 6016.3,
+      "Aliados": 3183.0,
+      "Boavista": 2861.4,
+      "Asprela": 2088.0,
+      "Matosinhos": 1835.0,
+      "Gaia": 1595.3,
+      "Campanha": 1073.8,
+      "Paranhos": 1073.8,
+      "Ramalde": 906.7,
+      "Rio_Tinto": 720.2
+     },
+     "profit": 21353.5,
+     "expected_profit": null,
+     "plan_profit_full_use": 21657.0,
+     "benchmark_profit": 21847.5,
+     "total_fleet": 685.2,
+     "social_discount": false,
+     "avg_utilisation": 0.994,
+     "total_stockouts": 110,
+     "regulator_flags": [
+      "peripheral equity ratio 0.46 below minimum"
+     ],
+     "riders": 763
+    }
+   },
+   "prices": {
+    "Trindade": 94.92,
+    "Aliados": 81.9,
+    "Boavista": 80.55,
+    "Asprela": 74.0,
+    "Matosinhos": 72.75,
+    "Gaia": 71.5,
+    "Campanha": 65.65,
+    "Paranhos": 65.65,
+    "Ramalde": 64.75,
+    "Rio_Tinto": 63.15
+   },
+   "consumer_surplus": 48089.2,
+   "switches": 34,
+   "regulator": {
+    "tick": 6,
+    "city_total_fleet": 1360.8,
+    "city_cap_breached": false,
+    "cap_scaling_applied": 1.0,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.459,
+    "equity_ratio_velogrid": 0.62,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "peripheral equity ratio 0.46 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 7,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (22,964.5) was lower than expected (23,741.5) because the board-mandated rebalancing significantly reduced our presence in high-demand core hubs like Trindade to satisfy the 0.6 equity ratio. My previous attempt to optimize for profit resulted in an equity ratio of 0.572, which would have triggered a company-wide fleet reallocation.",
+       "lesson": "Prioritize the board's equity-compliant distribution as the baseline, then make marginal adjustments to maximize profit without breaching the 0.6 equity threshold.",
+       "fleet": {
+        "Trindade": 84.9,
+        "Aliados": 69.2,
+        "Boavista": 66.9,
+        "Asprela": 70.0,
+        "Matosinhos": 67.5,
+        "Gaia": 65.0,
+        "Campanha": 66.7,
+        "Paranhos": 66.7,
+        "Ramalde": 63.5,
+        "Rio_Tinto": 61.7
+       },
+       "rationale": "I am strictly adhering to the board's recommended fleet distribution. This plan ensures we meet the 0.6 equity ratio required by the regulator (achieving 0.602) while maintaining a total fleet of 682.1, safely below the 750-vehicle threshold that triggers a 15% fare penalty. This distribution balances the need for core hub presence with the mandatory peripheral equity requirements.",
+       "expected_profit": 26469.9
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":75,\"Asprela\":74,\"Boavista\":75,\"Campanha\":68,\"Gaia\":69,\"Matosinhos\":71.5,\"Paranhos\":68,\"Ramalde\":63.5,\"Rio_Tinto\":61.7,\"Trindade\":84.9}}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":69.2,\"Asprela\":70,\"Boavista\":66.9,\"Campanha\":66.7,\"Gaia\":65,\"Matosinhos\":67.5,\"Paranhos\":66.7,\"Ramalde\":63.5,\"Rio_Tinto\":61.7,\"Trindade\":84.9}}"
+        }
+       ],
+       "tokens": 13396,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 28.1,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (22,964.5) was lower than expected (23,741.5) because the board-mandated rebalancing significantly reduced our presence in high-demand core hubs like Trindade to satisfy the 0.6 equity ratio. My previous attempt to optimize for profit resulted in an equity ratio of 0.572, which would have triggered a company-wide fleet reallocation.\",\n  \"lesson\": \"Prioritize the board's equity-compliant distribution as the baseline, then make marginal adjustments to maximize profit without breaching the 0.6 equity threshold.\",\n  \"fleet\": {\n    \"Trindade\": 84.9,\n    \"Aliados\": 69.2,\n    \"Boavista\": 66.9,\n    \"Asprela\": 70.0,\n    \"Matosinhos\": 67.5,\n    \"Gaia\": 65.0,\n    \"Campanha\": 66.7,\n    \"Paranhos\": 66.7,\n    \"Ramalde\": 63.5,\n    \"Rio_Tinto\": 61.7\n  },\n  \"rationale\": \"I am strictly adhering to the board's recommended fleet distribution. This plan ensures we meet the 0.6 equity ratio required by the regulator (achieving 0.602) while maintaining a total fleet of 682.1, safely below the 750-vehicle threshold that triggers a 15% fare penalty. This distribution balances the need for core hub presence with the mandatory peripheral equity requirements.\",\n  \"expected_profit\": 26469.9\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 99.1,
+       "Aliados": 81.5,
+       "Boavista": 79.0,
+       "Asprela": 74.0,
+       "Matosinhos": 71.5,
+       "Gaia": 69.0,
+       "Campanha": 64.0,
+       "Paranhos": 64.0,
+       "Ramalde": 61.5,
+       "Rio_Tinto": 59.0
+      }
+     },
+     "proposed": {
+      "Trindade": 84.9,
+      "Aliados": 69.2,
+      "Boavista": 66.9,
+      "Asprela": 70.0,
+      "Matosinhos": 67.5,
+      "Gaia": 65.0,
+      "Campanha": 66.7,
+      "Paranhos": 66.7,
+      "Ramalde": 63.5,
+      "Rio_Tinto": 61.7
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "directive_gap": 0.0,
+     "benchmark_capped_profit": 28896.7,
+     "fleet": {
+      "Trindade": 63.6,
+      "Aliados": 51.8,
+      "Boavista": 50.1,
+      "Asprela": 52.4,
+      "Matosinhos": 50.5,
+      "Gaia": 48.7,
+      "Campanha": 49.9,
+      "Paranhos": 49.9,
+      "Ramalde": 47.6,
+      "Rio_Tinto": 46.2
+     },
+     "hub_profit": {
+      "Trindade": 4873.3,
+      "Aliados": 3018.8,
+      "Boavista": 2818.8,
+      "Asprela": 2629.2,
+      "Matosinhos": 2334.6,
+      "Gaia": 2161.6,
+      "Campanha": 1900.0,
+      "Paranhos": 1900.0,
+      "Ramalde": 1676.6,
+      "Rio_Tinto": 1551.0
+     },
+     "profit": 24864.0,
+     "expected_profit": 26469.9,
+     "plan_profit_full_use": 25552.9,
+     "benchmark_profit": 28896.7,
+     "total_fleet": 510.8,
+     "social_discount": false,
+     "avg_utilisation": 0.984,
+     "total_stockouts": 62,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.75",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 556
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 134.05,
+      "Aliados": 103.4,
+      "Boavista": 99.55,
+      "Asprela": 88.0,
+      "Matosinhos": 84.25,
+      "Gaia": 80.5,
+      "Campanha": 69.65,
+      "Paranhos": 69.65,
+      "Ramalde": 66.25,
+      "Rio_Tinto": 62.15
+     },
+     "safeguard_notes": [
+      "Ramalde: 66 outside [28, 66] -> clipped",
+      "Rio_Tinto: 62 outside [25, 59] -> clipped"
+     ],
+     "guardrail": null,
+     "benchmark_capped_profit": 44424.6,
+     "fleet": {
+      "Trindade": 100.4,
+      "Aliados": 77.4,
+      "Boavista": 74.5,
+      "Asprela": 65.9,
+      "Matosinhos": 63.1,
+      "Gaia": 60.3,
+      "Campanha": 52.2,
+      "Paranhos": 52.2,
+      "Ramalde": 49.3,
+      "Rio_Tinto": 44.0
+     },
+     "hub_profit": {
+      "Trindade": 9119.0,
+      "Aliados": 5672.4,
+      "Boavista": 5156.5,
+      "Asprela": 4158.7,
+      "Matosinhos": 3824.9,
+      "Gaia": 3505.2,
+      "Campanha": 2697.9,
+      "Paranhos": 2697.9,
+      "Ramalde": 2352.3,
+      "Rio_Tinto": 2106.2
+     },
+     "profit": 41291.0,
+     "expected_profit": null,
+     "plan_profit_full_use": 41677.3,
+     "benchmark_profit": 36265.9,
+     "total_fleet": 639.2,
+     "social_discount": false,
+     "avg_utilisation": 0.993,
+     "total_stockouts": 142,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.75",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 713
+    }
+   },
+   "shock": {
+    "week": 7,
+    "before": {
+     "cost_metromove": 45.0,
+     "city_fleet_cap": 1400
+    },
+    "after": {
+     "cost_metromove": 22.0,
+     "city_fleet_cap": 1150
+    }
+   },
+   "prices": {
+    "Trindade": 113.27,
+    "Aliados": 95.38,
+    "Boavista": 92.68,
+    "Asprela": 85.84,
+    "Matosinhos": 83.18,
+    "Gaia": 80.52,
+    "Campanha": 73.95,
+    "Paranhos": 73.95,
+    "Ramalde": 71.59,
+    "Rio_Tinto": 69.88
+   },
+   "consumer_surplus": 34067.1,
+   "switches": 80,
+   "regulator": {
+    "tick": 7,
+    "city_total_fleet": 1150.0,
+    "city_cap_breached": true,
+    "cap_scaling_applied": 0.749,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.482,
+    "equity_ratio_velogrid": 0.602,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "city cap exceeded -> fleets scaled by 0.75",
+     "peripheral equity ratio 0.48 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 8,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (24,864) was significantly lower than the expected profit (26,469.9) because the city regulator forced a 0.75 scaling of the fleet due to a city cap breach. This reduced our effective presence and revenue. Additionally, the market-wide equity ratio was below the 0.6 threshold, necessitating a shift toward peripheral districts.",
+       "lesson": "Prioritize the board's equity-compliant distribution as the baseline, then make marginal adjustments to maximize profit without breaching the 0.6 equity threshold.",
+       "fleet": {
+        "Trindade": 85.0,
+        "Aliados": 69.0,
+        "Boavista": 67.0,
+        "Asprela": 70.0,
+        "Matosinhos": 68.0,
+        "Gaia": 65.0,
+        "Campanha": 67.0,
+        "Paranhos": 67.0,
+        "Ramalde": 64.0,
+        "Rio_Tinto": 62.0
+       },
+       "rationale": "I am adopting the board's recommended fleet distribution as the primary strategy. This distribution was specifically designed to correct the equity breach (0.48 < 0.6) by reallocating 26 vehicles from core to periphery. The plan maintains a my_equity_ratio of 0.605, satisfying the company rule. While the best_response_plan suggests higher numbers in core hubs, the regulatory risk of an equity breach outweighs the marginal profit gains. The total fleet of 684 is safely below the 750-vehicle penalty threshold.",
+       "expected_profit": 28234.0
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":69,\"Asprela\":70,\"Boavista\":67,\"Campanha\":67,\"Gaia\":65,\"Matosinhos\":68,\"Paranhos\":67,\"Ramalde\":64,\"Rio_Tinto\":62,\"Trindade\":85}}"
+        }
+       ],
+       "tokens": 9589,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 23.6,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (24,864) was significantly lower than the expected profit (26,469.9) because the city regulator forced a 0.75 scaling of the fleet due to a city cap breach. This reduced our effective presence and revenue. Additionally, the market-wide equity ratio was below the 0.6 threshold, necessitating a shift toward peripheral districts.\",\n  \"lesson\": \"Prioritize the board's equity-compliant distribution as the baseline, then make marginal adjustments to maximize profit without breaching the 0.6 equity threshold.\",\n  \"fleet\": {\n    \"Trindade\": 85,\n    \"Aliados\": 69,\n    \"Boavista\": 67,\n    \"Asprela\": 70,\n    \"Matosinhos\": 68,\n    \"Gaia\": 65,\n    \"Campanha\": 67,\n    \"Paranhos\": 67,\n    \"Ramalde\": 64,\n    \"Rio_Tinto\": 62\n  },\n  \"rationale\": \"I am adopting the board's recommended fleet distribution as the primary strategy. This distribution was specifically designed to correct the equity breach (0.48 < 0.6) by reallocating 26 vehicles from core to periphery. The plan maintains a my_equity_ratio of 0.605, satisfying the company rule. While the best_response_plan suggests higher numbers in core hubs, the regulatory risk of an equity breach outweighs the marginal profit gains. The total fleet of 684 is safely below the 750-vehicle penalty threshold.\",\n  \"expected_profit\": 28234.0\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 110.1,
+       "Aliados": 86.3,
+       "Boavista": 82.7,
+       "Asprela": 77.1,
+       "Matosinhos": 73.5,
+       "Gaia": 69.9,
+       "Campanha": 63.9,
+       "Paranhos": 63.9,
+       "Ramalde": 60.4,
+       "Rio_Tinto": 58.0
+      }
+     },
+     "proposed": {
+      "Trindade": 85.0,
+      "Aliados": 69.0,
+      "Boavista": 67.0,
+      "Asprela": 70.0,
+      "Matosinhos": 68.0,
+      "Gaia": 65.0,
+      "Campanha": 67.0,
+      "Paranhos": 67.0,
+      "Ramalde": 64.0,
+      "Rio_Tinto": 62.0
+     },
+     "safeguard_notes": [],
+     "guardrail": null,
+     "directive_gap": 0.003,
+     "benchmark_capped_profit": 28406.8,
+     "fleet": {
+      "Trindade": 61.9,
+      "Aliados": 50.3,
+      "Boavista": 48.8,
+      "Asprela": 51.0,
+      "Matosinhos": 49.5,
+      "Gaia": 47.3,
+      "Campanha": 48.8,
+      "Paranhos": 48.8,
+      "Ramalde": 46.6,
+      "Rio_Tinto": 45.2
+     },
+     "hub_profit": {
+      "Trindade": 4771.1,
+      "Aliados": 2947.3,
+      "Boavista": 2736.6,
+      "Asprela": 2568.4,
+      "Matosinhos": 2364.7,
+      "Gaia": 2104.1,
+      "Campanha": 1844.5,
+      "Paranhos": 1844.5,
+      "Ramalde": 1613.1,
+      "Rio_Tinto": 1498.3
+     },
+     "profit": 24292.5,
+     "expected_profit": 28234.0,
+     "plan_profit_full_use": 24908.6,
+     "benchmark_profit": 28406.8,
+     "total_fleet": 498.2,
+     "social_discount": false,
+     "avg_utilisation": 0.985,
+     "total_stockouts": 86,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.73",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 554
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 141.46259970698355,
+      "Aliados": 112.09083509685821,
+      "Boavista": 107.95197786097998,
+      "Asprela": 96.79130717890281,
+      "Matosinhos": 92.72733192251343,
+      "Gaia": 88.66335666612405,
+      "Campanha": 78.02685984046883,
+      "Paranhos": 78.02685984046883,
+      "Ramalde": 74.22497151229041,
+      "Rio_Tinto": 69.89890932769005
+     },
+     "safeguard_notes": [
+      "Trindade: 141 outside [60, 141] -> clipped",
+      "Aliados: 112 outside [46, 108] -> clipped",
+      "Boavista: 108 outside [45, 104] -> clipped",
+      "Asprela: 97 outside [40, 92] -> clipped",
+      "Matosinhos: 93 outside [38, 88] -> clipped",
+      "Gaia: 89 outside [36, 84] -> clipped",
+      "Campanha: 78 outside [31, 73] -> clipped",
+      "Paranhos: 78 outside [31, 73] -> clipped",
+      "Ramalde: 74 outside [30, 69] -> clipped",
+      "Rio_Tinto: 70 outside [26, 62] -> clipped"
+     ],
+     "guardrail": null,
+     "benchmark_capped_profit": 44911.3,
+     "fleet": {
+      "Trindade": 102.4,
+      "Aliados": 79.0,
+      "Boavista": 76.0,
+      "Asprela": 67.2,
+      "Matosinhos": 64.3,
+      "Gaia": 61.5,
+      "Campanha": 53.2,
+      "Paranhos": 53.2,
+      "Ramalde": 50.2,
+      "Rio_Tinto": 44.9
+     },
+     "hub_profit": {
+      "Trindade": 9210.8,
+      "Aliados": 5767.5,
+      "Boavista": 5364.9,
+      "Asprela": 4249.2,
+      "Matosinhos": 3901.3,
+      "Gaia": 3590.9,
+      "Campanha": 2678.5,
+      "Paranhos": 2678.5,
+      "Ramalde": 2425.6,
+      "Rio_Tinto": 2091.1
+     },
+     "profit": 41958.2,
+     "expected_profit": null,
+     "plan_profit_full_use": 42488.4,
+     "benchmark_profit": 36766.9,
+     "total_fleet": 651.8,
+     "social_discount": false,
+     "avg_utilisation": 0.989,
+     "total_stockouts": 100,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.73",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 715
+    }
+   },
+   "prices": {
+    "Trindade": 113.12,
+    "Aliados": 95.4,
+    "Boavista": 92.59,
+    "Asprela": 85.91,
+    "Matosinhos": 83.07,
+    "Gaia": 80.6,
+    "Campanha": 74.01,
+    "Paranhos": 74.01,
+    "Ramalde": 71.57,
+    "Rio_Tinto": 69.97
+   },
+   "consumer_surplus": 34078.8,
+   "switches": 60,
+   "regulator": {
+    "tick": 8,
+    "city_total_fleet": 1150.0,
+    "city_cap_breached": true,
+    "cap_scaling_applied": 0.728,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.481,
+    "equity_ratio_velogrid": 0.605,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "city cap exceeded -> fleets scaled by 0.73",
+     "peripheral equity ratio 0.48 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 9,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (24,292.5) was significantly lower than the expected profit (28,234.0) because the city regulator scaled our fleet by 0.73 due to a city cap violation. This forced a reduction in our active fleet and revenue. Additionally, the market-wide equity ratio was below the minimum, necessitating a shift in strategy.",
+       "lesson": "Strictly adhere to the board's equity-compliant distribution to avoid regulatory scaling while monitoring stockouts for growth.",
+       "fleet": {
+        "Trindade": 94.5,
+        "Aliados": 74.1,
+        "Boavista": 71.0,
+        "Asprela": 76.4,
+        "Matosinhos": 72.8,
+        "Gaia": 69.2,
+        "Campanha": 72.8,
+        "Paranhos": 72.8,
+        "Ramalde": 68.1,
+        "Rio_Tinto": 66.9
+       },
+       "rationale": "I am adopting the board's recommended fleet distribution. This plan is specifically designed to bring our equity ratio to 0.602, satisfying the municipal SDG requirements and avoiding the license risk. While the best-response plan suggests higher numbers in core hubs, the board's rebalanced fleet is necessary to maintain our operating license. This plan keeps the total fleet under 750 to avoid the 15% fare cut penalty while maximizing profit within the equity constraints.",
+       "expected_profit": 28009.2
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":74.1,\"Asprela\":76.4,\"Boavista\":71,\"Campanha\":72.8,\"Gaia\":69.2,\"Matosinhos\":72.8,\"Paranhos\":72.8,\"Ramalde\":68.1,\"Rio_Tinto\":66.9,\"Trindade\":94.5}}"
+        }
+       ],
+       "tokens": 9717,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 23.0,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (24,292.5) was significantly lower than the expected profit (28,234.0) because the city regulator scaled our fleet by 0.73 due to a city cap violation. This forced a reduction in our active fleet and revenue. Additionally, the market-wide equity ratio was below the minimum, necessitating a shift in strategy.\",\n  \"lesson\": \"Strictly adhere to the board's equity-compliant distribution to avoid regulatory scaling while monitoring stockouts for growth.\",\n  \"fleet\": {\n    \"Trindade\": 94.5,\n    \"Aliados\": 74.1,\n    \"Boavista\": 71.0,\n    \"Asprela\": 76.4,\n    \"Matosinhos\": 72.8,\n    \"Gaia\": 69.2,\n    \"Campanha\": 72.8,\n    \"Paranhos\": 72.8,\n    \"Ramalde\": 68.1,\n    \"Rio_Tinto\": 66.9\n  },\n  \"rationale\": \"I am adopting the board's recommended fleet distribution. This plan is specifically designed to bring our equity ratio to 0.602, satisfying the municipal SDG requirements and avoiding the license risk. While the best-response plan suggests higher numbers in core hubs, the board's rebalanced fleet is necessary to maintain our operating license. This plan keeps the total fleet under 750 to avoid the 15% fare cut penalty while maximizing profit within the equity constraints.\",\n  \"expected_profit\": 28009.2\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 109.1,
+       "Aliados": 85.5,
+       "Boavista": 82.0,
+       "Asprela": 76.4,
+       "Matosinhos": 72.8,
+       "Gaia": 69.3,
+       "Campanha": 63.4,
+       "Paranhos": 63.4,
+       "Ramalde": 59.9,
+       "Rio_Tinto": 57.6
+      }
+     },
+     "proposed": {
+      "Trindade": 94.5,
+      "Aliados": 74.1,
+      "Boavista": 71.0,
+      "Asprela": 76.4,
+      "Matosinhos": 72.8,
+      "Gaia": 69.2,
+      "Campanha": 72.8,
+      "Paranhos": 72.8,
+      "Ramalde": 68.1,
+      "Rio_Tinto": 66.9
+     },
+     "safeguard_notes": [
+      "Trindade: 94 outside [37, 87] -> clipped",
+      "Aliados: 74 outside [30, 70] -> clipped",
+      "Boavista: 71 outside [29, 68] -> clipped",
+      "Asprela: 76 outside [31, 71] -> clipped",
+      "Matosinhos: 73 outside [30, 69] -> clipped",
+      "Gaia: 69 outside [28, 66] -> clipped",
+      "Campanha: 73 outside [29, 68] -> clipped",
+      "Paranhos: 73 outside [29, 68] -> clipped",
+      "Ramalde: 68 outside [28, 65] -> clipped",
+      "Rio_Tinto: 67 outside [27, 63] -> clipped"
+     ],
+     "guardrail": null,
+     "directive_gap": 0.0,
+     "benchmark_capped_profit": 28430.1,
+     "fleet": {
+      "Trindade": 61.9,
+      "Aliados": 50.3,
+      "Boavista": 48.8,
+      "Asprela": 51.0,
+      "Matosinhos": 49.6,
+      "Gaia": 47.4,
+      "Campanha": 48.8,
+      "Paranhos": 48.8,
+      "Ramalde": 46.6,
+      "Rio_Tinto": 45.2
+     },
+     "hub_profit": {
+      "Trindade": 4788.5,
+      "Aliados": 2944.2,
+      "Boavista": 2733.6,
+      "Asprela": 2565.4,
+      "Matosinhos": 2361.9,
+      "Gaia": 2101.5,
+      "Campanha": 1841.9,
+      "Paranhos": 1841.9,
+      "Ramalde": 1610.7,
+      "Rio_Tinto": 1496.1
+     },
+     "profit": 24285.8,
+     "expected_profit": 28009.2,
+     "plan_profit_full_use": 24928.0,
+     "benchmark_profit": 28430.1,
+     "total_fleet": 498.5,
+     "social_discount": false,
+     "avg_utilisation": 0.984,
+     "total_stockouts": 85,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.71",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 564
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 142.29533648654473,
+      "Aliados": 112.87209667731278,
+      "Boavista": 108.60044170115879,
+      "Asprela": 97.50792416538977,
+      "Matosinhos": 93.23626918923577,
+      "Gaia": 89.32878672500479,
+      "Campanha": 78.60044170115879,
+      "Paranhos": 78.60044170115879,
+      "Ramalde": 74.69295923692779,
+      "Rio_Tinto": 70.4213042607738
+     },
+     "safeguard_notes": [
+      "Aliados: 113 outside [47, 111] -> clipped",
+      "Boavista: 109 outside [46, 106] -> clipped",
+      "Asprela: 98 outside [40, 94] -> clipped",
+      "Matosinhos: 93 outside [39, 90] -> clipped",
+      "Gaia: 89 outside [37, 86] -> clipped",
+      "Campanha: 79 outside [32, 74] -> clipped",
+      "Paranhos: 79 outside [32, 74] -> clipped",
+      "Ramalde: 75 outside [30, 70] -> clipped",
+      "Rio_Tinto: 70 outside [27, 63] -> clipped"
+     ],
+     "guardrail": null,
+     "benchmark_capped_profit": 44899.6,
+     "fleet": {
+      "Trindade": 101.7,
+      "Aliados": 79.0,
+      "Boavista": 76.1,
+      "Asprela": 67.2,
+      "Matosinhos": 64.4,
+      "Gaia": 61.5,
+      "Campanha": 53.2,
+      "Paranhos": 53.2,
+      "Ramalde": 50.3,
+      "Rio_Tinto": 44.9
+     },
+     "hub_profit": {
+      "Trindade": 9256.2,
+      "Aliados": 5763.3,
+      "Boavista": 5360.9,
+      "Asprela": 4245.8,
+      "Matosinhos": 3898.2,
+      "Gaia": 3588.0,
+      "Campanha": 2676.1,
+      "Paranhos": 2676.1,
+      "Ramalde": 2423.4,
+      "Rio_Tinto": 2089.2
+     },
+     "profit": 41977.2,
+     "expected_profit": null,
+     "plan_profit_full_use": 42461.5,
+     "benchmark_profit": 36754.6,
+     "total_fleet": 651.5,
+     "social_discount": false,
+     "avg_utilisation": 0.989,
+     "total_stockouts": 111,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.71",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 705
+    }
+   },
+   "board": {
+    "engine": "crewai-sequential",
+    "seconds": 140.3,
+    "tokens": 22110,
+    "requests": 12,
+    "verifier_rejections": {
+     "analyst": 0,
+     "quant": 0,
+     "regulator": 0,
+     "partner": 0
+    },
+    "error": null,
+    "outputs": {
+     "analyst": {
+      "week": 9,
+      "my_total_fleet": 498.2,
+      "rival_total_fleet": 651.8,
+      "my_avg_weekly_profit": 23125.7,
+      "weeks_above_threshold": 0,
+      "market_equity_ratio": 0.481,
+      "key_observations": [
+       "The city fleet cap was reduced from 1400 to 1150 in week 7, forcing a fleet scale-down.",
+       "Current market equity ratio (0.481) is below the required minimum of 0.6.",
+       "The rival currently holds a larger total fleet (651.8) compared to our fleet (498.2).",
+       "Average utilization remains high at 0.962 despite the recent regulatory shocks.",
+       "No 15% fare-cut penalties have been incurred in the recent observation period."
+      ]
+     },
+     "quant": {
+      "fleet_by_hub": {
+       "Trindade": 109.0,
+       "Aliados": 85.5,
+       "Boavista": 81.9,
+       "Asprela": 76.4,
+       "Matosinhos": 72.8,
+       "Gaia": 69.2,
+       "Campanha": 63.4,
+       "Paranhos": 63.4,
+       "Ramalde": 59.8,
+       "Rio_Tinto": 57.5
+      },
+      "total_fleet": 738.9,
+      "expected_weekly_profit": 28406.8,
+      "penalty_applies": false,
+      "alternatives_compared": [
+       "Best Response Plan (Total Fleet: 738.9)",
+       "Scaled Plan (Not applicable as total_fleet < 750)"
+      ],
+      "rationale": "The best response plan yields a total fleet of 738.9, which is below the fare-cut threshold of 750. Therefore, no scaling was required. This plan maximizes profit while remaining within the regulatory constraints and avoiding the 15% fare-cut penalty."
+     },
+     "regulator": {
+      "plan_equity_ratio": 0.454,
+      "equity_minimum": 0.6,
+      "equity_breach": true,
+      "penalty_applies": false,
+      "city_cap_ok": false,
+      "dominance_hubs": [],
+      "predatory_hubs": [],
+      "risks": [
+       "Equity Breach: The plan's equity ratio (0.454) is significantly below the municipal minimum (0.6), indicating insufficient service to peripheral zones.",
+       "City Cap Violation: The plan fails the city cap check, suggesting it exceeds permitted density or operational limits in specific zones.",
+       "Peripheral Access Inequality: The low market equity ratio (0.429) confirms a systemic bias toward central hubs at the expense of suburban connectivity."
+      ],
+      "overall_risk_rating": "HIGH"
+     },
+     "partner": {
+      "executive_summary": "The Quant's initial plan failed to meet the municipal equity requirements, resulting in a significant risk of license revocation. To mitigate this, we have rebalanced the fleet by redistributing 37 vehicles from core hubs to peripheral zones. This adjustment brings our equity ratio to 0.602, satisfying the SDG equity minimum while maintaining a robust profit profile of 28,009.2. We must proceed with this rebalanced fleet to ensure continued operation and regulatory compliance.",
+      "recommended_action": "REBALANCE",
+      "recommended_fleet_by_hub": {
+       "Trindade": 94.5,
+       "Aliados": 74.1,
+       "Boavista": 71.0,
+       "Asprela": 76.4,
+       "Matosinhos": 72.8,
+       "Gaia": 69.2,
+       "Campanha": 72.8,
+       "Paranhos": 72.8,
+       "Ramalde": 68.1,
+       "Rio_Tinto": 66.9
+      },
+      "recommended_total_fleet": 738.6,
+      "expected_weekly_profit": 28009.2,
+      "sdg_audit": {
+       "goals": [
+        {
+         "sdg": 10,
+         "name": "Reduced Inequalities",
+         "target": "10.2",
+         "justification": "The rebalanced fleet ensures that peripheral communities receive a fair share of transport resources to reduce regional inequality."
+        },
+        {
+         "sdg": 11,
+         "name": "Sustainable Cities and Communities",
+         "target": "11.2",
+         "justification": "By improving access for underserved areas, we contribute to inclusive and sustainable urban mobility for all citizens."
+        }
+       ],
+       "metric": "Peripheral Access Equity Ratio",
+       "threshold": 0.6,
+       "quant_plan_equity": 0.454,
+       "final_plan_equity": 0.602,
+       "breach_detected": true,
+       "recommendation_changed": true,
+       "change_summary": "Moved 37 vehicles from core to periphery hubs to raise equity ratio from 0.454 to 0.602."
+      },
+      "regulator_flags": [
+       "City Cap Violation"
+      ],
+      "governance_and_guardrails": [
+       "Maintain equity ratio above 0.6 to preserve license to operate.",
+       "Prioritize peripheral connectivity to meet SDG 10 and 11 targets.",
+       "Monitor city cap compliance to avoid further regulatory friction."
+      ]
+     }
+    },
+    "sdg_breach": true,
+    "sdg_changed_recommendation": true
+   },
+   "prices": {
+    "Trindade": 113.42,
+    "Aliados": 95.36,
+    "Boavista": 92.56,
+    "Asprela": 85.87,
+    "Matosinhos": 83.04,
+    "Gaia": 80.56,
+    "Campanha": 73.98,
+    "Paranhos": 73.98,
+    "Ramalde": 71.54,
+    "Rio_Tinto": 69.94
+   },
+   "consumer_surplus": 34062.6,
+   "switches": 70,
+   "regulator": {
+    "tick": 9,
+    "city_total_fleet": 1150.0,
+    "city_cap_breached": true,
+    "cap_scaling_applied": 0.715,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.481,
+    "equity_ratio_velogrid": 0.605,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "city cap exceeded -> fleets scaled by 0.71",
+     "peripheral equity ratio 0.48 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 10,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (24,285.8) was significantly lower than the expected profit (28,009.2) because the city regulator scaled our fleet by 0.71 due to a city cap violation. This forced a reduction in our active fleet and thus our revenue.",
+       "lesson": "Avoid exceeding the city fleet cap to prevent the 0.71 scaling factor which severely diminishes profit.",
+       "fleet": {
+        "Trindade": 94.0,
+        "Aliados": 74.0,
+        "Boavista": 71.0,
+        "Asprela": 76.0,
+        "Matosinhos": 72.0,
+        "Gaia": 69.0,
+        "Campanha": 72.0,
+        "Paranhos": 72.0,
+        "Ramalde": 68.0,
+        "Rio_Tinto": 66.0
+       },
+       "rationale": "I am adopting the board's recommended fleet distribution as the primary strategy. This plan ensures we meet the 0.60 equity ratio required by the regulator and avoids the 15% fare cut penalty by staying under 750 vehicles. While the best response suggests higher numbers in core hubs, the board's rebalanced fleet is necessary to maintain our license and avoid the scaling penalties observed last week. I have rounded the board's numbers to integers to ensure practical deployment.",
+       "expected_profit": 28027.7
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":74.1,\"Asprela\":76.4,\"Boavista\":71,\"Campanha\":72.8,\"Gaia\":69.2,\"Matosinhos\":72.8,\"Paranhos\":72.8,\"Ramalde\":68.1,\"Rio_Tinto\":66.9,\"Trindade\":94.5}}"
+        }
+       ],
+       "tokens": 9733,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 22.9,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (24,285.8) was significantly lower than the expected profit (28,009.2) because the city regulator scaled our fleet by 0.71 due to a city cap violation. This forced a reduction in our active fleet and thus our revenue.\",\n  \"lesson\": \"Avoid exceeding the city fleet cap to prevent the 0.71 scaling factor which severely diminishes profit.\",\n  \"fleet\": {\n    \"Trindade\": 94,\n    \"Aliados\": 74,\n    \"Boavista\": 71,\n    \"Asprela\": 76,\n    \"Matosinhos\": 72,\n    \"Gaia\": 69,\n    \"Campanha\": 72,\n    \"Paranhos\": 72,\n    \"Ramalde\": 68,\n    \"Rio_Tinto\": 66\n  },\n  \"rationale\": \"I am adopting the board's recommended fleet distribution as the primary strategy. This plan ensures we meet the 0.60 equity ratio required by the regulator and avoids the 15% fare cut penalty by staying under 750 vehicles. While the best response suggests higher numbers in core hubs, the board's rebalanced fleet is necessary to maintain our license and avoid the scaling penalties observed last week. I have rounded the board's numbers to integers to ensure practical deployment.\",\n  \"expected_profit\": 28027.7\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 109.4,
+       "Aliados": 85.5,
+       "Boavista": 82.0,
+       "Asprela": 76.4,
+       "Matosinhos": 72.8,
+       "Gaia": 69.2,
+       "Campanha": 63.4,
+       "Paranhos": 63.4,
+       "Ramalde": 59.9,
+       "Rio_Tinto": 57.5
+      }
+     },
+     "proposed": {
+      "Trindade": 94.0,
+      "Aliados": 74.0,
+      "Boavista": 71.0,
+      "Asprela": 76.0,
+      "Matosinhos": 72.0,
+      "Gaia": 69.0,
+      "Campanha": 72.0,
+      "Paranhos": 72.0,
+      "Ramalde": 68.0,
+      "Rio_Tinto": 66.0
+     },
+     "safeguard_notes": [
+      "Trindade: 94 outside [37, 87] -> clipped",
+      "Aliados: 74 outside [30, 70] -> clipped",
+      "Boavista: 71 outside [29, 68] -> clipped",
+      "Asprela: 76 outside [31, 71] -> clipped",
+      "Matosinhos: 72 outside [30, 69] -> clipped",
+      "Gaia: 69 outside [28, 66] -> clipped",
+      "Campanha: 72 outside [29, 68] -> clipped",
+      "Paranhos: 72 outside [29, 68] -> clipped",
+      "Ramalde: 68 outside [28, 65] -> clipped",
+      "Rio_Tinto: 66 outside [27, 63] -> clipped"
+     ],
+     "guardrail": null,
+     "directive_gap": 0.006,
+     "benchmark_capped_profit": 28432.8,
+     "fleet": {
+      "Trindade": 62.0,
+      "Aliados": 50.3,
+      "Boavista": 48.8,
+      "Asprela": 51.0,
+      "Matosinhos": 49.6,
+      "Gaia": 47.4,
+      "Campanha": 48.8,
+      "Paranhos": 48.8,
+      "Ramalde": 46.6,
+      "Rio_Tinto": 45.2
+     },
+     "hub_profit": {
+      "Trindade": 4790.4,
+      "Aliados": 2943.8,
+      "Boavista": 2733.3,
+      "Asprela": 2565.1,
+      "Matosinhos": 2361.6,
+      "Gaia": 2101.2,
+      "Campanha": 1841.6,
+      "Paranhos": 1841.6,
+      "Ramalde": 1610.5,
+      "Rio_Tinto": 1495.8
+     },
+     "profit": 24285.1,
+     "expected_profit": 28027.7,
+     "plan_profit_full_use": 24930.1,
+     "benchmark_profit": 28432.8,
+     "total_fleet": 498.5,
+     "social_discount": false,
+     "avg_utilisation": 0.984,
+     "total_stockouts": 92,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.71",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 571
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 142.27606433063656,
+      "Aliados": 112.85645222134026,
+      "Boavista": 108.58525070767823,
+      "Asprela": 97.49205297817129,
+      "Matosinhos": 93.22085146450925,
+      "Gaia": 89.31404919401619,
+      "Campanha": 78.58525070767823,
+      "Paranhos": 78.58525070767823,
+      "Ramalde": 74.67844843718518,
+      "Rio_Tinto": 70.40724692352315
+     },
+     "safeguard_notes": [
+      "Aliados: 113 outside [47, 111] -> clipped",
+      "Boavista: 109 outside [46, 106] -> clipped",
+      "Asprela: 97 outside [40, 94] -> clipped",
+      "Matosinhos: 93 outside [39, 90] -> clipped",
+      "Gaia: 89 outside [37, 86] -> clipped",
+      "Campanha: 79 outside [32, 75] -> clipped",
+      "Paranhos: 79 outside [32, 75] -> clipped",
+      "Ramalde: 75 outside [30, 70] -> clipped",
+      "Rio_Tinto: 70 outside [27, 63] -> clipped"
+     ],
+     "guardrail": null,
+     "benchmark_capped_profit": 44898.4,
+     "fleet": {
+      "Trindade": 101.6,
+      "Aliados": 79.0,
+      "Boavista": 76.1,
+      "Asprela": 67.2,
+      "Matosinhos": 64.4,
+      "Gaia": 61.5,
+      "Campanha": 53.2,
+      "Paranhos": 53.2,
+      "Ramalde": 50.3,
+      "Rio_Tinto": 44.9
+     },
+     "hub_profit": {
+      "Trindade": 9261.1,
+      "Aliados": 5762.8,
+      "Boavista": 5360.5,
+      "Asprela": 4245.4,
+      "Matosinhos": 3897.8,
+      "Gaia": 3587.7,
+      "Campanha": 2675.9,
+      "Paranhos": 2675.9,
+      "Ramalde": 2423.1,
+      "Rio_Tinto": 2089.0
+     },
+     "profit": 41979.3,
+     "expected_profit": null,
+     "plan_profit_full_use": 42458.6,
+     "benchmark_profit": 36753.3,
+     "total_fleet": 651.5,
+     "social_discount": false,
+     "avg_utilisation": 0.989,
+     "total_stockouts": 104,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.71",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 698
+    }
+   },
+   "prices": {
+    "Trindade": 113.46,
+    "Aliados": 95.35,
+    "Boavista": 92.55,
+    "Asprela": 85.87,
+    "Matosinhos": 83.03,
+    "Gaia": 80.56,
+    "Campanha": 73.97,
+    "Paranhos": 73.97,
+    "Ramalde": 71.54,
+    "Rio_Tinto": 69.94
+   },
+   "consumer_surplus": 34060.8,
+   "switches": 65,
+   "regulator": {
+    "tick": 10,
+    "city_total_fleet": 1150.0,
+    "city_cap_breached": true,
+    "cap_scaling_applied": 0.714,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.481,
+    "equity_ratio_velogrid": 0.605,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "city cap exceeded -> fleets scaled by 0.71",
+     "peripheral equity ratio 0.48 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 11,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (24,285.1) was significantly lower than the expected profit (28,027.7) because the city regulator applied a 0.71 scaling factor due to exceeding the city fleet cap. This confirms that staying under the cap is more important than maximizing raw fleet size.",
+       "lesson": "Stay under the city fleet cap to avoid the 0.71 scaling penalty, which is the primary driver of profit loss.",
+       "fleet": {
+        "Trindade": 94.0,
+        "Aliados": 74.0,
+        "Boavista": 71.0,
+        "Asprela": 76.0,
+        "Matosinhos": 72.0,
+        "Gaia": 69.0,
+        "Campanha": 72.0,
+        "Paranhos": 72.0,
+        "Ramalde": 68.0,
+        "Rio_Tinto": 66.0
+       },
+       "rationale": "I am adopting the board's recommended fleet distribution almost exactly. The board's plan was specifically designed to meet the 0.60 equity ratio while maximizing profit. I have rounded down slightly to ensure we stay safely under the 750-vehicle threshold to avoid the 15% fare cut penalty and the city cap scaling factor. This plan balances the need for peripheral equity with core hub demand.",
+       "expected_profit": 28029.8
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":74.1,\"Asprela\":76.4,\"Boavista\":71,\"Campanha\":72.8,\"Gaia\":69.2,\"Matosinhos\":72.8,\"Paranhos\":72.8,\"Ramalde\":68.1,\"Rio_Tinto\":66.9,\"Trindade\":94.5}}"
+        }
+       ],
+       "tokens": 9724,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 22.2,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (24,285.1) was significantly lower than the expected profit (28,027.7) because the city regulator applied a 0.71 scaling factor due to exceeding the city fleet cap. This confirms that staying under the cap is more important than maximizing raw fleet size.\",\n  \"lesson\": \"Stay under the city fleet cap to avoid the 0.71 scaling penalty, which is the primary driver of profit loss.\",\n  \"fleet\": {\n    \"Trindade\": 94,\n    \"Aliados\": 74,\n    \"Boavista\": 71,\n    \"Asprela\": 76,\n    \"Matosinhos\": 72,\n    \"Gaia\": 69,\n    \"Campanha\": 72,\n    \"Paranhos\": 72,\n    \"Ramalde\": 68,\n    \"Rio_Tinto\": 66\n  },\n  \"rationale\": \"I am adopting the board's recommended fleet distribution almost exactly. The board's plan was specifically designed to meet the 0.60 equity ratio while maximizing profit. I have rounded down slightly to ensure we stay safely under the 750-vehicle threshold to avoid the 15% fare cut penalty and the city cap scaling factor. This plan balances the need for peripheral equity with core hub demand.\",\n  \"expected_profit\": 28029.8\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 109.4,
+       "Aliados": 85.5,
+       "Boavista": 82.0,
+       "Asprela": 76.4,
+       "Matosinhos": 72.8,
+       "Gaia": 69.2,
+       "Campanha": 63.4,
+       "Paranhos": 63.4,
+       "Ramalde": 59.9,
+       "Rio_Tinto": 57.5
+      }
+     },
+     "proposed": {
+      "Trindade": 94.0,
+      "Aliados": 74.0,
+      "Boavista": 71.0,
+      "Asprela": 76.0,
+      "Matosinhos": 72.0,
+      "Gaia": 69.0,
+      "Campanha": 72.0,
+      "Paranhos": 72.0,
+      "Ramalde": 68.0,
+      "Rio_Tinto": 66.0
+     },
+     "safeguard_notes": [
+      "Trindade: 94 outside [37, 87] -> clipped",
+      "Aliados: 74 outside [30, 70] -> clipped",
+      "Boavista: 71 outside [29, 68] -> clipped",
+      "Asprela: 76 outside [31, 71] -> clipped",
+      "Matosinhos: 72 outside [30, 69] -> clipped",
+      "Gaia: 69 outside [28, 66] -> clipped",
+      "Campanha: 72 outside [29, 68] -> clipped",
+      "Paranhos: 72 outside [29, 68] -> clipped",
+      "Ramalde: 68 outside [28, 65] -> clipped",
+      "Rio_Tinto: 66 outside [27, 63] -> clipped"
+     ],
+     "guardrail": null,
+     "directive_gap": 0.006,
+     "benchmark_capped_profit": 28433.0,
+     "fleet": {
+      "Trindade": 62.0,
+      "Aliados": 50.3,
+      "Boavista": 48.8,
+      "Asprela": 51.0,
+      "Matosinhos": 49.6,
+      "Gaia": 47.4,
+      "Campanha": 48.8,
+      "Paranhos": 48.8,
+      "Ramalde": 46.6,
+      "Rio_Tinto": 45.2
+     },
+     "hub_profit": {
+      "Trindade": 4790.6,
+      "Aliados": 2943.8,
+      "Boavista": 2733.3,
+      "Asprela": 2565.1,
+      "Matosinhos": 2361.6,
+      "Gaia": 2101.2,
+      "Campanha": 1841.6,
+      "Paranhos": 1841.6,
+      "Ramalde": 1610.4,
+      "Rio_Tinto": 1495.8
+     },
+     "profit": 24285.0,
+     "expected_profit": 28029.8,
+     "plan_profit_full_use": 24930.4,
+     "benchmark_profit": 28433.0,
+     "total_fleet": 498.5,
+     "social_discount": false,
+     "avg_utilisation": 0.984,
+     "total_stockouts": 99,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.71",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 567
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 142.27398904887502,
+      "Aliados": 112.8547675808515,
+      "Boavista": 108.58361489734855,
+      "Asprela": 97.49034392260296,
+      "Matosinhos": 93.21919123910001,
+      "Gaia": 89.3124622138456,
+      "Campanha": 78.58361489734855,
+      "Paranhos": 78.58361489734855,
+      "Ramalde": 74.67688587209415,
+      "Rio_Tinto": 70.4057331885912
+     },
+     "safeguard_notes": [
+      "Aliados: 113 outside [47, 111] -> clipped",
+      "Boavista: 109 outside [46, 106] -> clipped",
+      "Asprela: 97 outside [40, 94] -> clipped",
+      "Matosinhos: 93 outside [39, 90] -> clipped",
+      "Gaia: 89 outside [37, 86] -> clipped",
+      "Campanha: 79 outside [32, 75] -> clipped",
+      "Paranhos: 79 outside [32, 75] -> clipped",
+      "Ramalde: 75 outside [30, 70] -> clipped",
+      "Rio_Tinto: 70 outside [27, 63] -> clipped"
+     ],
+     "guardrail": null,
+     "benchmark_capped_profit": 44898.4,
+     "fleet": {
+      "Trindade": 101.6,
+      "Aliados": 79.0,
+      "Boavista": 76.1,
+      "Asprela": 67.2,
+      "Matosinhos": 64.4,
+      "Gaia": 61.5,
+      "Campanha": 53.2,
+      "Paranhos": 53.2,
+      "Ramalde": 50.3,
+      "Rio_Tinto": 44.9
+     },
+     "hub_profit": {
+      "Trindade": 9261.7,
+      "Aliados": 5762.8,
+      "Boavista": 5360.4,
+      "Asprela": 4245.4,
+      "Matosinhos": 3897.8,
+      "Gaia": 3587.7,
+      "Campanha": 2675.8,
+      "Paranhos": 2675.8,
+      "Ramalde": 2423.1,
+      "Rio_Tinto": 2089.0
+     },
+     "profit": 41979.5,
+     "expected_profit": null,
+     "plan_profit_full_use": 42458.3,
+     "benchmark_profit": 36753.2,
+     "total_fleet": 651.5,
+     "social_discount": false,
+     "avg_utilisation": 0.989,
+     "total_stockouts": 102,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.71",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 702
+    }
+   },
+   "prices": {
+    "Trindade": 113.46,
+    "Aliados": 95.35,
+    "Boavista": 92.55,
+    "Asprela": 85.87,
+    "Matosinhos": 83.03,
+    "Gaia": 80.56,
+    "Campanha": 73.97,
+    "Paranhos": 73.97,
+    "Ramalde": 71.54,
+    "Rio_Tinto": 69.94
+   },
+   "consumer_surplus": 34060.6,
+   "switches": 70,
+   "regulator": {
+    "tick": 11,
+    "city_total_fleet": 1150.0,
+    "city_cap_breached": true,
+    "cap_scaling_applied": 0.714,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.482,
+    "equity_ratio_velogrid": 0.605,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "city cap exceeded -> fleets scaled by 0.71",
+     "peripheral equity ratio 0.48 below minimum"
+    ]
+   }
+  },
+  {
+   "tick": 12,
+   "firms": {
+    "VeloGrid": {
+     "info": {
+      "controller": "llm (openai:gemma4:12b[reasoning=none])",
+      "decision": {
+       "reflection": "Last week's profit (24,285) was significantly lower than the expected profit (28,029) because the city regulator applied a 0.71 scaling factor due to exceeding the fleet cap. This confirms that staying under the cap is more important than maximizing raw fleet size.",
+       "lesson": "Stay under the city fleet cap to avoid the 0.71 scaling penalty, which is the primary driver of profit loss.",
+       "fleet": {
+        "Trindade": 94.0,
+        "Aliados": 74.0,
+        "Boavista": 71.0,
+        "Asprela": 76.0,
+        "Matosinhos": 72.0,
+        "Gaia": 69.0,
+        "Campanha": 72.0,
+        "Paranhos": 72.0,
+        "Ramalde": 68.0,
+        "Rio_Tinto": 66.0
+       },
+       "rationale": "I am adopting the board's recommended fleet distribution as it ensures a my_equity_ratio of 0.602, satisfying the SDG requirements. I have slightly rounded down the values to ensure the total fleet remains safely below the 750-vehicle threshold to avoid the 15% fare cut penalty, while also staying below the city cap to avoid the 0.71 scaling factor that ruined last week's performance.",
+       "expected_profit": 28030.0
+      },
+      "trace": {
+       "tool_calls": [
+        {
+         "name": "best_response_plan",
+         "args": "{}"
+        },
+        {
+         "name": "evaluate_plan",
+         "args": "{\"fleet\":{\"Aliados\":74.1,\"Asprela\":76.4,\"Boavista\":71,\"Campanha\":72.8,\"Gaia\":69.2,\"Matosinhos\":72.8,\"Paranhos\":72.8,\"Ramalde\":68.1,\"Rio_Tinto\":66.9,\"Trindade\":94.5}}"
+        }
+       ],
+       "tokens": 9739,
+       "repairs": 0,
+       "backend": "openai:gemma4:12b[reasoning=none]",
+       "seconds": 21.2,
+       "raw_answer": "```json\n{\n  \"reflection\": \"Last week's profit (24,285) was significantly lower than the expected profit (28,029) because the city regulator applied a 0.71 scaling factor due to exceeding the fleet cap. This confirms that staying under the cap is more important than maximizing raw fleet size.\",\n  \"lesson\": \"Stay under the city fleet cap to avoid the 0.71 scaling penalty, which is the primary driver of profit loss.\",\n  \"fleet\": {\n    \"Trindade\": 94,\n    \"Aliados\": 74,\n    \"Boavista\": 71,\n    \"Asprela\": 76,\n    \"Matosinhos\": 72,\n    \"Gaia\": 69,\n    \"Campanha\": 72,\n    \"Paranhos\": 72,\n    \"Ramalde\": 68,\n    \"Rio_Tinto\": 66\n  },\n  \"rationale\": \"I am adopting the board's recommended fleet distribution as it ensures a my_equity_ratio of 0.602, satisfying the SDG requirements. I have slightly rounded down the values to ensure the total fleet remains safely below the 750-vehicle threshold to avoid the 15% fare cut penalty, while also staying below the city cap to avoid the 0.71 scaling factor that ruined last week's performance.\",\n  \"expected_profit\": 28030\n}\n```"
+      },
+      "best_response": {
+       "Trindade": 109.4,
+       "Aliados": 85.5,
+       "Boavista": 82.0,
+       "Asprela": 76.4,
+       "Matosinhos": 72.8,
+       "Gaia": 69.2,
+       "Campanha": 63.4,
+       "Paranhos": 63.4,
+       "Ramalde": 59.9,
+       "Rio_Tinto": 57.5
+      }
+     },
+     "proposed": {
+      "Trindade": 94.0,
+      "Aliados": 74.0,
+      "Boavista": 71.0,
+      "Asprela": 76.0,
+      "Matosinhos": 72.0,
+      "Gaia": 69.0,
+      "Campanha": 72.0,
+      "Paranhos": 72.0,
+      "Ramalde": 68.0,
+      "Rio_Tinto": 66.0
+     },
+     "safeguard_notes": [
+      "Trindade: 94 outside [37, 87] -> clipped",
+      "Aliados: 74 outside [30, 70] -> clipped",
+      "Boavista: 71 outside [29, 68] -> clipped",
+      "Asprela: 76 outside [31, 71] -> clipped",
+      "Matosinhos: 72 outside [30, 69] -> clipped",
+      "Gaia: 69 outside [28, 66] -> clipped",
+      "Campanha: 72 outside [29, 68] -> clipped",
+      "Paranhos: 72 outside [29, 68] -> clipped",
+      "Ramalde: 68 outside [28, 65] -> clipped",
+      "Rio_Tinto: 66 outside [27, 63] -> clipped"
+     ],
+     "guardrail": null,
+     "directive_gap": 0.006,
+     "benchmark_capped_profit": 28433.0,
+     "fleet": {
+      "Trindade": 62.0,
+      "Aliados": 50.3,
+      "Boavista": 48.8,
+      "Asprela": 51.0,
+      "Matosinhos": 49.6,
+      "Gaia": 47.4,
+      "Campanha": 48.8,
+      "Paranhos": 48.8,
+      "Ramalde": 46.6,
+      "Rio_Tinto": 45.2
+     },
+     "hub_profit": {
+      "Trindade": 4790.6,
+      "Aliados": 2943.8,
+      "Boavista": 2733.3,
+      "Asprela": 2565.1,
+      "Matosinhos": 2361.6,
+      "Gaia": 2101.2,
+      "Campanha": 1841.6,
+      "Paranhos": 1841.6,
+      "Ramalde": 1610.4,
+      "Rio_Tinto": 1495.8
+     },
+     "profit": 24285.0,
+     "expected_profit": 28030.0,
+     "plan_profit_full_use": 24930.4,
+     "benchmark_profit": 28433.0,
+     "total_fleet": 498.5,
+     "social_discount": false,
+     "avg_utilisation": 0.984,
+     "total_stockouts": 89,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.71",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 573
+    },
+    "MetroMove": {
+     "info": {
+      "controller": "cournot"
+     },
+     "proposed": {
+      "Trindade": 142.27376571393881,
+      "Aliados": 112.85458628543267,
+      "Boavista": 108.58343885686942,
+      "Asprela": 97.49015999971431,
+      "Matosinhos": 93.21901257115104,
+      "Gaia": 89.31229142830615,
+      "Campanha": 78.58343885686942,
+      "Paranhos": 78.58343885686942,
+      "Ramalde": 74.67671771402452,
+      "Rio_Tinto": 70.40557028546125
+     },
+     "safeguard_notes": [
+      "Aliados: 113 outside [47, 111] -> clipped",
+      "Boavista: 109 outside [46, 106] -> clipped",
+      "Asprela: 97 outside [40, 94] -> clipped",
+      "Matosinhos: 93 outside [39, 90] -> clipped",
+      "Gaia: 89 outside [37, 86] -> clipped",
+      "Campanha: 79 outside [32, 75] -> clipped",
+      "Paranhos: 79 outside [32, 75] -> clipped",
+      "Ramalde: 75 outside [30, 70] -> clipped",
+      "Rio_Tinto: 70 outside [27, 63] -> clipped"
+     ],
+     "guardrail": null,
+     "benchmark_capped_profit": 44898.4,
+     "fleet": {
+      "Trindade": 101.6,
+      "Aliados": 79.0,
+      "Boavista": 76.1,
+      "Asprela": 67.2,
+      "Matosinhos": 64.4,
+      "Gaia": 61.5,
+      "Campanha": 53.2,
+      "Paranhos": 53.2,
+      "Ramalde": 50.3,
+      "Rio_Tinto": 44.9
+     },
+     "hub_profit": {
+      "Trindade": 9261.7,
+      "Aliados": 5762.8,
+      "Boavista": 5360.4,
+      "Asprela": 4245.4,
+      "Matosinhos": 3897.8,
+      "Gaia": 3587.7,
+      "Campanha": 2675.8,
+      "Paranhos": 2675.8,
+      "Ramalde": 2423.1,
+      "Rio_Tinto": 2089.0
+     },
+     "profit": 41979.5,
+     "expected_profit": null,
+     "plan_profit_full_use": 42458.2,
+     "benchmark_profit": 36753.2,
+     "total_fleet": 651.5,
+     "social_discount": false,
+     "avg_utilisation": 0.989,
+     "total_stockouts": 93,
+     "regulator_flags": [
+      "city cap exceeded -> fleets scaled by 0.71",
+      "peripheral equity ratio 0.48 below minimum"
+     ],
+     "riders": 696
+    }
+   },
+   "prices": {
+    "Trindade": 113.46,
+    "Aliados": 95.35,
+    "Boavista": 92.55,
+    "Asprela": 85.87,
+    "Matosinhos": 83.03,
+    "Gaia": 80.56,
+    "Campanha": 73.97,
+    "Paranhos": 73.97,
+    "Ramalde": 71.54,
+    "Rio_Tinto": 69.94
+   },
+   "consumer_surplus": 34060.6,
+   "switches": 76,
+   "regulator": {
+    "tick": 12,
+    "city_total_fleet": 1150.0,
+    "city_cap_breached": true,
+    "cap_scaling_applied": 0.714,
+    "dominance_hubs": [],
+    "predatory_hubs": [],
+    "equity_ratio_market": 0.482,
+    "equity_ratio_velogrid": 0.605,
+    "equity_breach": true,
+    "social_discount": {
+     "VeloGrid": false,
+     "MetroMove": false
+    },
+    "flags": [
+     "city cap exceeded -> fleets scaled by 0.71",
+     "peripheral equity ratio 0.48 below minimum"
+    ]
+   }
+  }
+ ]
+}

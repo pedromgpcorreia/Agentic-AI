@@ -61,6 +61,7 @@ class Config:
     # ---------------- time and randomness ----------------
     ticks: int = 12                     # one tick = one week; brief requires T >= 10 [D3]
     seed: int = 42
+    graph_seed: int | None = None       # small-world graph seed; None = use `seed` (one graph per run) [D4]
     entry_fleet_share: float = 0.5      # VeloGrid enters with 50% of its Nash fleet; MetroMove starts at monopoly [D3]
 
     # ---------------- market (class baseline, Project Aura) [D6] ----------------

@@ -60,3 +60,33 @@ def test_social_discount_cliff():
     cfg = Config()
     assert market.discount_rate(750, cfg) == 0.0
     assert market.discount_rate(751, cfg) == cfg.social_discount
+
+
+# ---------------------------------------------------------------- [D21]
+def test_capped_best_response_respects_threshold_and_earns_more():
+    from aura.config import Config
+    from aura.model import AuraModel
+    from aura import market
+    cfg = Config(velogrid_controller="cournot")
+    m = AuraModel(cfg)
+    # a rival fleet at which the plain best response goes above the 750 threshold
+    rival = {h: 0.75 * m.nash[h][1] for h in m.hubs}
+    br = market.best_response_plan(rival, m.demand_a, cfg.cost_velogrid, cfg)
+    assert sum(br.values()) > cfg.discount_threshold
+    cap = market.capped_best_response_plan(rival, m.demand_a, cfg.cost_velogrid, cfg)
+    assert sum(cap.values()) <= cfg.discount_threshold
+    ev = lambda p: market.evaluate_plan(p, rival, m.demand_a, cfg.cost_velogrid, cfg)
+    assert not ev(cap)["social_discount_applies"]
+    assert ev(cap)["total_profit"] > ev(br)["total_profit"]
+
+
+def test_capped_equals_plain_below_threshold():
+    from aura.config import Config
+    from aura.model import AuraModel
+    from aura import market
+    cfg = Config(velogrid_controller="cournot")
+    m = AuraModel(cfg)
+    rival = {h: 2.0 * m.nash[h][1] for h in m.hubs}          # big rival -> small best response
+    br = market.best_response_plan(rival, m.demand_a, cfg.cost_velogrid, cfg)
+    assert sum(br.values()) <= cfg.discount_threshold
+    assert market.capped_best_response_plan(rival, m.demand_a, cfg.cost_velogrid, cfg) == br

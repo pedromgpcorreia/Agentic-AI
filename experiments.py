@@ -58,7 +58,9 @@ def row(summary: dict, **labels) -> dict:
             "equity_market": summary["final_equity_ratio_market"],
             "switches": summary["total_switches"],
             "assortativity_end": summary["social_network"]["firm_assortativity_end"],
-            "fallbacks": v["fallback_ticks"], "kill_switch": v["kill_switch_ejected_at"]}
+            "fallbacks": v["fallback_ticks"], "kill_switch": v["kill_switch_ejected_at"],
+            "benchmark_VeloGrid": v["cumulative_benchmark_profit"],
+            "benchmark_capped_VeloGrid": v["cumulative_benchmark_capped_profit"]}
 
 
 def cv(xs: list[float]) -> float:
@@ -130,8 +132,10 @@ def topology(base: Config, seeds: int) -> None:
     rows = [row(run_one(base.with_(topology=t, seed=s), f"topology-{t}")[1], topology=t, seed=s)
             for t in ("radial", "small_world") for s in range(seeds)]
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "topology_sweep.csv", index=False)
+    out = OUT / f"topology_sweep_{base.velogrid_controller}_{base.llm_backend}{run_tag(base)}_{STAMP}.csv"
+    df.to_csv(out, index=False)                    # one file per call: the Cournot sweep is not overwritten
     print(df.groupby("topology").agg(["mean", "std"]).drop(columns="seed").round(1).T.to_string())
+    print(f"saved {out}")
 
 
 def ablation(base: Config, seeds: int, only: list[str] | None = None, repeats: int = 1) -> None:
@@ -142,7 +146,9 @@ def ablation(base: Config, seeds: int, only: list[str] | None = None, repeats: i
                 # no_kill_switch left out: the switch never fired in real runs, so that
                 # variant would only repeat "full" (the switch is verified in tests/)
                 "prompt_v1": {"prompt_version": "v1"},
-                "cournot_benchmark": {"velogrid_controller": "cournot"}}
+                "cournot_benchmark": {"velogrid_controller": "cournot"},
+                # [D21] the same rule when it also respects the 750 fare-cut threshold
+                "cournot_capped_benchmark": {"velogrid_controller": "cournot_capped"}}
     if only:
         unknown = set(only) - set(variants)
         if unknown:
@@ -164,18 +170,20 @@ if __name__ == "__main__":
     p.add_argument("--seeds", type=int, default=10)
     p.add_argument("--backend", choices=["mock", "openai"], default="mock")
     p.add_argument("--topology", choices=["radial", "small_world"], default="radial")
-    p.add_argument("--velogrid", choices=["llm", "cournot"], default="llm")
-    p.add_argument("--metromove", choices=["llm", "cournot"], default="cournot")
+    p.add_argument("--velogrid", choices=["llm", "cournot", "cournot_capped"], default="llm")
+    p.add_argument("--metromove", choices=["llm", "cournot", "cournot_capped"], default="cournot")
     p.add_argument("--ticks", type=int, default=12)
     p.add_argument("--prompt", choices=["v1", "v2"], default="v2")
     p.add_argument("--variants", nargs="+", help="ablation only: run just these variants, e.g. full no_memory")
     p.add_argument("--repeats", type=int, default=1, help="ablation only: runs per variant and seed")
+    p.add_argument("--graph-seed", type=int, default=None,
+                   help="fix the small-world graph for every run (default: one graph per run seed) [D4]")
     add_board_args(p)
     a = p.parse_args()
     OUT.mkdir(exist_ok=True)
     cfg = Config(llm_backend=a.backend, topology=a.topology, ticks=a.ticks,
                  velogrid_controller=a.velogrid, metromove_controller=a.metromove,
-                 prompt_version=a.prompt, **board_kwargs(a))
+                 prompt_version=a.prompt, graph_seed=a.graph_seed, **board_kwargs(a))
     {"consistency": lambda: consistency(cfg, a.runs),
      "topology": lambda: topology(cfg, a.seeds),
      "ablation": lambda: ablation(cfg, a.seeds, a.variants, a.repeats)}[a.experiment]()

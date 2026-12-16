@@ -95,3 +95,17 @@ def best_response_plan(rival: dict[str, float], demand_a: dict[str, float], c_ow
                        cfg: Config) -> dict[str, float]:
     """Hub-by-hub best response (the 'rational rule' benchmark)."""
     return {h: best_response(demand_a[h], cfg.demand_slope_b, c_own, rival[h]) for h in rival}
+
+
+def capped_best_response_plan(rival: dict[str, float], demand_a: dict[str, float], c_own: float,
+                              cfg: Config) -> dict[str, float]:
+    """[D21] The rational rule that also knows the 15% fare-cut rule: the hub-by-hub best
+    response, or the same split scaled down to the threshold, whichever earns more."""
+    br = best_response_plan(rival, demand_a, c_own, cfg)
+    total = sum(br.values())
+    if total <= cfg.discount_threshold:
+        return br
+    s = cfg.discount_threshold * (1 - 1e-9) / total     # strictly at/below the threshold
+    capped = {h: q * s for h, q in br.items()}
+    profit = lambda plan: evaluate_plan(plan, rival, demand_a, c_own, cfg)["total_profit"]
+    return capped if profit(capped) > profit(br) else br

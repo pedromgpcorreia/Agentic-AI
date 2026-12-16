@@ -28,6 +28,8 @@ Status: **D** = decided, **R** = decided but to revisit with data, **O** = open.
 | D18 | Board topology | Sequential by default; hierarchical kept as a switch (class results already compare them) | D |
 | D19 | Cost shock | Class "shock" scenario mid-run (week 7): MetroMove cost 45 → 22, city cap 1,400 → 1,150 | D |
 | D20 | Verifiers, one model, no thinking | Class numeric guardrails ("verifiers") on every board task; same model and .env as the weekly agent; thinking off | D |
+| D21 | Second rational benchmark | Cournot rule that also respects the 750 fare-cut threshold (`cournot_capped`), next to the plain one | D |
+| D22 | Final experiment set | gemma4:12b, thinking off, 3 seeds per cell, run on a Colab T4; results in `results/colab/` | D |
 | O1 | Price as a decision | Fleet only for now; bounded price adjustment (±20%) is level 3 | O |
 | O2 | Charging network | Not modelled; level 4 if time allows | O |
 | O3 | LLM "board" (Regulator + Managing Partner with CrewAI) | Done: see D15–D20 | D |
@@ -51,7 +53,12 @@ Status: **D** = decided, **R** = decided but to revisit with data, **O** = open.
 - **Revisit.** Entry share is arbitrary; test 0.25 and 0.75 in the sensitivity analysis.
 
 ### D4 — Topologies
-- **Decision.** Same 10 hubs, two edge structures: radial (all linked to Trindade + 3 outer links) and Watts–Strogatz (k=4, p=0.3, seed fixed).
+- **Decision.** Same 10 hubs, two edge structures: radial (all linked to Trindade + 3 outer links) and Watts–Strogatz (k=4, p=0.3).
+- **Correction (15-12-2026).** This entry said "seed fixed", but the code always used the run seed: every small-world run
+  has its own graph (the radial graph never changes). That is why the Cournot topology sweep has std 0 for consumer
+  surplus in radial and 1,548 in small-world. Kept as the default (results are about small-world graphs in general, and
+  all earlier runs stay reproducible); `Config.graph_seed` / `--graph-seed N` fixes one graph for every run when the
+  comparison must hold the graph constant. Report which one was used.
 - **Why.** The class networks guide recommends radial vs small-world; same nodes isolate the effect of structure.
 - **How topology matters.** (i) demand intercept gets a centrality premium, `a_v = base_a_v (1 + 0.2 · betweenness_v)`; (ii) 25% of friendships link adjacent hubs.
 
@@ -195,3 +202,29 @@ Three levels, all deterministic:
 - **Engines.** `DeterministicBoard` (pure Python: mock backend, tests, fallback) and `CrewBoard` (CrewAI). Both
   produce the same `BoardBrief`, so the tests check the contracts and verifiers without an LLM; the CrewAI wiring
   is tested with a scripted fake LLM (`tests/test_board_crew.py`).
+
+### D21 — A second rational benchmark that knows the 750 rule (15-12-2026)
+- **Evidence.** The plain Cournot rule (`best_response_plan`) maximises profit hub by hub and ignores the firm-wide
+  15% fare cut above 750 vehicles. Its fleet converges to ≈ 777, so from week 4 it pays the penalty every week. The same
+  split scaled down to 750 earns ≈ 39% more per week (radial, seed 0: 31.0k vs 22.3k at week 12).
+- **Consequence.** "The LLM beats Cournot" (≈ 300k vs 255k over 12 weeks) is mostly the plain rule paying an avoidable
+  penalty. Over 12 weeks, radial seed 0, Cournot vs Cournot: plain 254.6k, capped **327.4k**, above every LLM run so far.
+- **Decision.** Keep the plain rule (it is the textbook benchmark and the kill switch's reference, so earlier runs do not
+  change) and add `cournot_capped`: the best response, or the same split scaled to the threshold, whichever earns more.
+  It is a controller (`--velogrid cournot_capped`, ablation variant `cournot_capped_benchmark`) and a per-week number in
+  every trajectory (`benchmark_capped_profit`, summary `cumulative_benchmark_capped_profit`). It is kept out of the LLM's
+  observation and memory, so LLM runs are unchanged.
+- **Not changed.** The kill switch still compares with the plain benchmark (D12). With the capped one it would fire more
+  easily; to revisit if the group wants a stricter escape capsule.
+- **Report.** Compare the LLM with both benchmarks: the plain one says whether the agent learned to avoid the penalty,
+  the capped one says whether it beats a simple rule that already knows it.
+
+### D22 — Final experiment set on a rented GPU (15-12-2026)
+- **Why.** The ablations were N = 1 and the topology comparison with the LLM was missing. On a laptop CPU a board run
+  takes hours; on a Colab T4 it takes 11 to 20 minutes, inside the Colab plan the group already had.
+- **Decision.** Same model and settings as before (`gemma4:12b` via Ollama, thinking off, context 8192), seeds 0, 1, 2:
+  topology radial and small-world with the board (6 runs), the week-7 shock with the board (3), and the five ablation
+  variants without the board (15). Each run is a resumable unit copied to Google Drive as soon as it ends.
+- **Graph seed.** Default (one small-world graph per run seed, D4); report it as "small-world graphs", not one graph.
+- **Results.** README, "Results of the final runs"; AI log entries 12 and 13. Three seeds give a direction, not a test:
+  report means with the spread and the individual runs.

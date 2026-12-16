@@ -22,8 +22,8 @@ from aura.model import AuraModel
 def parse() -> Config:
     p = argparse.ArgumentParser(description="Project Aura capstone - one run")
     p.add_argument("--topology", choices=["radial", "small_world"], default="radial")
-    p.add_argument("--velogrid", choices=["llm", "cournot"], default="llm")
-    p.add_argument("--metromove", choices=["llm", "cournot"], default="cournot")
+    p.add_argument("--velogrid", choices=["llm", "cournot", "cournot_capped"], default="llm")
+    p.add_argument("--metromove", choices=["llm", "cournot", "cournot_capped"], default="cournot")
     p.add_argument("--backend", choices=["mock", "openai"], default="mock")
     p.add_argument("--ticks", type=int, default=12)
     p.add_argument("--seed", type=int, default=42)
