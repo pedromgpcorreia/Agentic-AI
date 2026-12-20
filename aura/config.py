@@ -43,6 +43,7 @@ class Config:
     word_of_mouth: bool = True          # second network layer: social contagion   [D1]
     memory: bool = True                 # LLM agent remembers past episodes/lessons [D8]
     sdg_guardrail: bool = True          # Managing-Partner equity guardrail         [D11]
+    guardrail_all_firms: bool = False   # what-if: the equity guardrail binds MetroMove too [D26]
     kill_switch: bool = True            # escape capsule: hand control back to Cournot [D12]
     board: bool = False                 # strategy board (class 4-agent crew) above the weekly agent [D15-D17]
 

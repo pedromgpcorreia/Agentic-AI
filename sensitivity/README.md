@@ -4,8 +4,8 @@ Scope: sensitivity of the **model** (market, regulation, network, commuters), no
 Both firms follow deterministic rules, so a 12-week run takes about 0.2 s and thousands of runs
 are affordable. VeloGrid uses the Cournot rule capped at 750 (the informed rule, the "green line"
 of slide 8); where the 750 rule matters we also run textbook Cournot. MetroMove uses textbook
-Cournot. Radial city unless stated. Topology sweeps ("intermediate cities") are done separately
-by the group and are not repeated here.
+Cournot. Radial city unless stated. The topology sweep ("intermediate cities" between radial and
+small-world) is in `cities.py`, results in `cities/` and `sensitivity_cities.png` (D25).
 
 Code: `sweep.py` (round 1), `sweep2.py` (round 2), `fig.py`, `fig2.py`. Run from the project root
 (`SALib` is the only extra package):
@@ -18,10 +18,9 @@ uv run python sensitivity/fig2.py sensitivity/round2 sensitivity
 ```
 
 Raw results are in `round1/` and `round2/`. The `policy` part of `sweep2.py` (the equity rule
-binding both firms) needs a switch that is **not** in the delivered model: a field
-`guardrail_all_firms: bool = False` in `Config` and, in `AuraModel.step`, the guardrail condition
-`if (firm == "VeloGrid" or cfg.guardrail_all_firms) and cfg.sdg_guardrail:`. It was run on a local
-copy with that two-line change; `round2/policy.csv` holds its results.
+binding both firms) uses the switch `guardrail_all_firms` of `Config`, off by default (D26). It was first
+run on a local copy with that two-line change; the switch is now in the model, and re-running
+`sweep2.py ... policy` gives `round2/policy.csv` exactly (210 runs, checked 20-12-2026).
 
 ## Design and why (literature)
 
@@ -112,7 +111,7 @@ disappears. Horizon 24 weeks: same rankings.
 - Rule-based firms only. LLM sensitivity (temperature, prompt format, model, memory length,
   tool rounds) needs LLM runs, at about 15 minutes each with the board.
 - Parameters are stylised, not calibrated to Porto data.
-- The policy counterfactual changes the model (scratch patch); it is a what-if, not a delivered feature.
+- The policy counterfactual is a what-if: the switch is in the model (D26) but off by default, and no LLM run uses it.
 
 ## Suggested LLM sensitivity (future work)
 

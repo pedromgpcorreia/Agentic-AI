@@ -30,6 +30,10 @@ Status: **D** = decided, **R** = decided but to revisit with data, **O** = open.
 | D20 | Verifiers, one model, no thinking | Class numeric guardrails ("verifiers") on every board task; same model and .env as the weekly agent; thinking off | D |
 | D21 | Second rational benchmark | Cournot rule that also respects the 750 fare-cut threshold (`cournot_capped`), next to the plain one | D |
 | D22 | Final experiment set | gemma4:12b, thinking off, 3 seeds per cell, run on a Colab T4; results in `results/colab/` | D |
+| D23 | Sensitivity analysis of the model | Rule-based firms, ≈ 8,000 runs: OAT, Morris, Sobol, 50-seed replications, grids, policy what-if, robustness; `sensitivity/` | D |
+| D24 | Tool-call accuracy | Audit of entry 8 applied to the 6 consistency runs; `results/analysis_tool_calls*.csv` | D |
+| D25 | Intermediate cities | Radial + 0 to 8 shortcuts (8 = small-world density), rule-based firms, 10 seeds; `sensitivity/cities.py`, `aura/` unchanged | D |
+| D26 | Equity rule on both firms (what-if) | `guardrail_all_firms` switch, off by default; reproduces the D23 policy counterfactual | D |
 | O1 | Price as a decision | Fleet only for now; bounded price adjustment (±20%) is level 3 | O |
 | O2 | Charging network | Not modelled; level 4 if time allows | O |
 | O3 | LLM "board" (Regulator + Managing Partner with CrewAI) | Done: see D15–D20 | D |
@@ -240,8 +244,8 @@ Three levels, all deterministic:
 - **Results.** `sensitivity/README.md`. In short: the 750 trap exists only because 750 is below the plain Cournot fleet
   (≈ 777); the equity rule costs VeloGrid ≈ 1.4% of profit per +0.05 of θ and, on VeloGrid alone, never brings the city
   to 0.60; centrality is the strongest single driver; the LLM's run-to-run noise (CV 4.1%) is ≈ 5× the environment's.
-- **Not in the model.** The "rule binds both firms" counterfactual used a two-line local switch, documented in
-  `sensitivity/README.md` and not added to `aura/`.
+- **Not in the model at first.** The "rule binds both firms" counterfactual used a two-line local switch; it was
+  added to the model afterwards, off by default (D26).
 
 ### D24 — Tool-call accuracy in the consistency runs (20-12-2026)
 - **Why.** Brief 2.2.3 asks the multi-run consistency test to quantify decision stability, tool-call accuracy and
@@ -251,3 +255,39 @@ Three levels, all deterministic:
   `results/analysis_tool_calls.csv` (summary) and `results/analysis_tool_calls_runs.csv` (one row per decision).
 - **Result.** With the board, 36 of 36 submitted plans had been evaluated with the tool and no week crossed 750;
   without it, 16 of 35 (46%) and 11% of weeks above 750.
+
+### D25 — Intermediate cities (20-12-2026)
+- **Why.** At the presentation the professors asked whether other kinds of city had been tested; slide 11 listed
+  intermediate topologies as a next step. D23 keeps the radial city and leaves the topology sweep to this entry.
+- **Decision.** `sensitivity/cities.py` (results in `sensitivity/cities/cities.csv`, figure
+  `sensitivity/sensitivity_cities.png`, test in `tests/test_sensitivity_cities.py`). Start from the radial city and add
+  k = 0..8 shortcuts between outer hubs, drawn at random per seed and nested (k+1 keeps the first k). With 8 shortcuts
+  the city has 20 links, the density of the small-world city, which is run as a reference. Nothing in `aura/` changes:
+  the cities are built in the script from the radial graph, with the same travel times, betweenness and demand premium
+  as `aura/network.py`, and handed to the model for one run. MetroMove follows the plain Cournot rule; VeloGrid the
+  capped rule (as in D23) and, for comparison with the topology sweep of `experiments.py`, the plain rule. 10 seeds per city.
+- **The plain rule hides the effect of the city.** With it, a city whose fleet grows one week more slowly also starts
+  paying the 15% fare cut one week later (8 weeks instead of 9 in the small-world city, about 8k EUR). That is why
+  VeloGrid's profit looked unchanged (+1%) in the small-world city in the Cournot topology sweep (slide 8); with the
+  capped rule it is −1.9% (AI log, entry 15). The figure uses the capped rule; both rules are in the CSV.
+- **Results (capped rule, mean of 10 seeds).** The busiest hub's betweenness falls smoothly from 0.92 (radial) to 0.41
+  with 8 shortcuts; the small-world city has the same 20 links but 0.21, so where the links are matters, not only how
+  many. Against the radial city, MetroMove loses 3.1% (4 shortcuts), 5.3% (8) and 6.9% (small-world); consumer surplus
+  1.2%, 2.3% and 2.7%; VeloGrid 0.8%, 1.1% and 1.9%; city-wide equity rises from 0.46 to 0.48 and 0.49. The change is
+  gradual, with no tipping point. It works through the demand premium of central hubs [D4], which D23 finds to be the
+  strongest single driver of profits.
+- **Not tested.** The intermediate cities with the LLM (cost).
+
+### D26 — Switch: the equity guardrail binds both firms (20-12-2026)
+- **Why.** D23's policy counterfactual (the equity rule on both firms) was run on a local copy of the code with a
+  two-line change, so nobody could re-run it from the repository.
+- **Decision.** The same two lines, now in the model: `guardrail_all_firms: bool = False` in `Config`, the guardrail
+  condition in `AuraModel.step` becomes `(firm == "VeloGrid" or cfg.guardrail_all_firms) and cfg.sdg_guardrail`, and
+  `run.py --guardrail-all-firms`. Off by default, so every earlier result is unchanged (checked: the Cournot topology
+  sweep gives the same profits); `--no-guardrail` still switches the guardrail off for both firms.
+- **Check.** `sensitivity/sweep2.py ... policy` re-run with the switch reproduces `sensitivity/round2/policy.csv`
+  exactly (210 runs). With both firms bound, city-wide equity reaches the floor (0.60 at θ = 0.60); with VeloGrid only,
+  0.46. Tests: `tests/test_guardrail_all_firms.py`. As in the rest of the model, fleets are rounded to one decimal, so a
+  0.60 floor can land at 0.59997.
+- **Scope.** A what-if for the SDG discussion; no LLM run uses it.
+

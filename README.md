@@ -19,7 +19,7 @@ board    4-agent CrewAI crew        analyst, quant, regulator, managing partner;
 ```bash
 uv sync                      # installs from pyproject.toml (Python ≥ 3.12)
 cp .env.example .env         # then fill in ONE backend (never commit .env)
-uv run pytest -v             # 52 tests, no API calls
+uv run pytest -v             # 57 tests, no API calls
 ```
 
 ## Run
@@ -31,6 +31,7 @@ uv run python run.py --velogrid cournot_capped         # same rule, but respects
 uv run python run.py --backend openai                  # real LLM agent
 uv run python run.py --backend openai --metromove llm  # LLM vs LLM
 uv run python run.py --topology small_world --no-word-of-mouth --no-memory
+uv run python run.py --velogrid cournot_capped --guardrail-all-firms   # what-if: equity rule on both firms [D26]
 ```
 Each run prints a summary and saves the full trajectory (every decision,
 rationale, reflection, tool call, safeguard note and regulator flag) to
@@ -114,28 +115,74 @@ About 8,000 runs with rule-based firms (VeloGrid: Cournot capped at 750; MetroMo
 difference comes from the model, not from the LLM [D23]: one-at-a-time sweeps with 10 seeds, Morris screening,
 Sobol indices, a replication check over 50 seeds, two-way grids, a policy counterfactual and robustness checks
 (small-world, 24 weeks, rival cost, demand slope). Methods, results and references in `sensitivity/README.md`.
+The intermediate cities between radial and small-world (radial + 0 to 8 shortcuts, 10 seeds) are in
+`sensitivity/cities.py` [D25].
 
 ```bash
 uv run --with SALib python sensitivity/sweep.py  sensitivity/round1 all
 uv run --with SALib python sensitivity/sweep2.py sensitivity/round2 reps inter robust sobol
+uv run python sensitivity/cities.py
 ```
 
 The mock backend is a scripted stand-in that follows the protocol (calls a tool,
 returns JSON) but does not reason. Use it to test the code, never as a result.
 
-## First thing to do with a real LLM
+## Running with a real LLM
 
-Run one tick and read the trajectory, to check that the model calls the tools
-and returns valid JSON:
+Check one week first, to see that the model calls the tools and returns valid JSON:
 
 ```bash
 uv run python run.py --backend openai --ticks 1
 ```
 If `fallback_ticks` is 1, open the JSON and read `info.error`.
 
-Local models with "thinking" are slow (gemma4:12b on a MacBook Air: ~12 min per
-week). Add `LLM_REASONING_EFFORT=none` to `.env` to switch thinking off; the time of
-each decision is saved in the trajectory (`info.trace.seconds`).
+Switch the model's hidden "thinking" off with `LLM_REASONING_EFFORT=none` in `.env` (D20). All the
+results in this repository were made that way. With thinking on, gemma4:12b took about 12 minutes per
+week on a MacBook Air; with it off, 72 to 95 seconds. A board meeting takes a few minutes more, so a
+12-week run with the board takes about 11 to 20 minutes on the Colab T4. The time of each decision is
+saved in the trajectory (`info.trace.seconds`).
+
+## How to rebuild the figures and tables
+
+No LLM calls are needed: everything is read from the saved runs or computed with rule-based firms.
+
+```bash
+uv run python analysis.py                    # results/figures/*.png and results/analysis_*.csv
+uv run python sensitivity/cities.py          # intermediate cities [D25]
+uv run python sensitivity/fig.py  sensitivity/round1 sensitivity   # D23 figures, from the saved runs
+uv run python sensitivity/fig2.py sensitivity/round2 sensitivity
+```
+The commands that re-run the D23 sweeps are in the section above (`SALib` needed).
+
+## Known limitations
+
+1. **Stylised city.** Ten hubs with synthetic demand and population; the model is checked against theory
+   (Cournot equilibrium, the class model) and between runs, not calibrated to real data.
+2. **Few LLM runs.** 3 seeds per experiment (Class 11 minimum); one local model (gemma4:12b), thinking off.
+   Identical LLM runs differ by a CV of 4.1%, about five times the environment's noise; a 1% standard error
+   would need about 17 runs per cell (D23). The Cournot rule capped at 750 beats every LLM run (24 of 24).
+3. **Only VeloGrid is an LLM.** MetroMove follows the Cournot rule; LLM against LLM was not tested. The
+   sensitivity analysis (D23, D25) uses rule-based firms only.
+4. **Quantities only.** Firms choose fleets (Cournot), not prices, and commuters do not choose by price (O1).
+5. **The weekly agent does not always check its own plan.** Over all runs up to 13-12, 41% of its plans were
+   never evaluated with the tool and 31% of the totals in its text are wrong (AI log, entry 8). In the six
+   consistency runs, 46% of the submitted plans had been evaluated without the board and 100% with it (D24).
+6. **The board's Regulator copies numbers badly.** It wrote an equity ratio the tool never returned in 5 of
+   27 meetings; the verifier caught all 5 and the deterministic board was used (entry 12).
+7. **With the board, the weekly agent mostly copies the directive** (directive gap 0.002): more reliable,
+   less autonomous.
+8. **After the shock, the board's plan tool ignores the city cap.** `tool_evaluate_plan` does not apply the
+   proportional cut of the 1,150 cap, so the profit it announces does not happen (the Regulator flags
+   `city_cap_ok: false`, but no tool measures the loss).
+9. **The shock has two parts at once** (MetroMove's cost falls from 45 to 22 and the city cap from 1,400 to
+   1,150). D23 shows the cap alone raises MetroMove's profit by 26%, so part of its gain in the shock comes
+   from the cap, but the two parts were not separated in the LLM runs.
+10. **The equity guardrail applies to VeloGrid only.** City-wide equity stays at or below 0.50 even with a
+    floor of 0.80 for VeloGrid. Binding both firms (`--guardrail-all-firms`, off by default) reaches 0.60, at a
+    cost to both firms and to riders (D23, D26). All LLM runs use the default: VeloGrid only.
+11. **The plain Cournot rule pays the 15% fare cut** from its fourth week; comparisons built on it can
+    reflect the week it starts paying, not the experiment (D21, D25, AI log entries 10 and 15).
+12. The tool description of `evaluate_plan` in the base prompt still says "social discount", even in prompt v2.
 
 ## Layout
 
@@ -153,9 +200,8 @@ each decision is saved in the trajectory (`info.trace.seconds`).
 | `class_exercise/` | the class exercise this project extends (Project Aura, CrewAI), with its runs |
 | `run.py`, `experiments.py` | one run; validation experiments |
 | `analysis.py` | figures and tables for the report from the saved runs (no LLM calls) |
-| `sensitivity/` | sensitivity analysis with rule-based firms: scripts, results, figures, README [D23] |
+| `sensitivity/` | sensitivity analysis with rule-based firms: scripts, results, figures, README [D23]; intermediate cities (`cities.py`) [D25] |
 | `colab/` | notebook that ran the final experiments on a Colab GPU |
 | `ai_usage_reflection.ipynb` | AI usage and reflection log (brief 4.2) |
 | `tests/` | verification (pytest) |
 | `DECISIONS.md` | decision log |
-| `ai_usage_reflection.ipynb` | required AI usage & reflection log |

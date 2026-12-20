@@ -228,7 +228,7 @@ class AuraModel(mesa.Model):
             proposed, info = self.controllers[firm].decide(obs)
             plan, notes = governance.clip_decision(proposed, self.fleet[firm], cfg)
             guard = None
-            if firm == "VeloGrid" and cfg.sdg_guardrail:
+            if (firm == "VeloGrid" or cfg.guardrail_all_firms) and cfg.sdg_guardrail:   # [D11, D26]
                 plan, guard = governance.equity_guardrail(plan, cfg)
             proposals[firm] = plan
             record["firms"][firm] = {"info": info, "proposed": proposed,
