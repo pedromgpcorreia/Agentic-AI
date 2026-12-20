@@ -1,0 +1,10 @@
+,with board,without board
+decisions,36.0,35.0
+fallback weeks,0.0,1.0
+called at least one tool,1.0,1.0
+mean tool calls per decision,2.278,3.457
+submitted a plan it had evaluated,1.0,0.457
+stated this week's total,0.194,0.314
+stated total was wrong,0.143,0.091
+JSON needed a repair,0.028,0.4
+final fleet above 750,0.0,0.111

@@ -14,6 +14,8 @@ Figures and tables for the report, from the saved trajectories (no LLM calls).
    the week-7 shock with the board, and the ablations without the board. Each run is
    compared with the plain and the capped Cournot rule computed week by week against the
    same rival fleet (`cumulative_benchmark_profit`, `cumulative_benchmark_capped_profit`).
+5. Tool-call accuracy in the multi-run consistency runs (brief 2.2.3), with the checks of the
+   AI log's audit (entry 8): tools used, plan submitted = plan evaluated, stated totals, repairs.
 """
 import glob
 import json
@@ -235,6 +237,59 @@ def colab() -> pd.DataFrame:
     return summary
 
 
+# ------------------------------------------------- 5. tool-call accuracy (brief 2.2.3)
+# a claim about THIS week's plan in the rationale, e.g. "a total fleet of 740" (same rule as AI log, entry 8)
+CLAIM = re.compile(r"total fleet(?: size)?(?: of| is| to|:)?\s*(?:approximately |about |~)?(\d{3,4}(?:\.\d+)?)", re.I)
+CONSISTENCY = {"without board": "results/trajectories/20261215-093208_00*_consistency-run*.json",
+               "with board": "results/trajectories/20261215-010844_00*_consistency-run*.json"}
+
+
+def tool_calls() -> pd.DataFrame:
+    """Tool-call accuracy in the multi-run consistency runs (3 identical runs per setting).
+    Same checks as the audit of entry 8: did the agent use the tools, did it submit a plan it
+    had evaluated, is the total it writes right, did the JSON need a repair."""
+    def same(p, q):
+        return set(p) == set(q) and all(abs(p[h] - q[h]) < 0.51 for h in p)
+
+    rows = []
+    for setting, pattern in CONSISTENCY.items():
+        for run_no, run in enumerate(load(pattern), 1):
+            for week in run["trajectory"]:
+                v = week["firms"]["VeloGrid"]
+                info = v.get("info", {})
+                d, tr = info.get("decision"), info.get("trace", {})
+                r = {"setting": setting, "run": run_no, "week": week["tick"],
+                     "fallback": d is None, "over_750": v["total_fleet"] > 750}
+                if d:
+                    calls = tr.get("tool_calls", [])
+                    evaluated = [json.loads(c["args"]).get("fleet", {}) for c in calls if c["name"] == "evaluate_plan"]
+                    claims = [float(x) for x in CLAIM.findall(d["rationale"])]
+                    total = sum(d["fleet"].values())
+                    r.update(tool_calls=len(calls), plans_evaluated=len(evaluated),
+                             submitted_was_evaluated=any(same(d["fleet"], e) for e in evaluated),
+                             claimed_total=claims[0] if claims else None,
+                             claim_wrong=bool(claims) and abs(claims[0] - total) > 1,
+                             repaired=tr.get("repairs", 0) > 0)
+                rows.append(r)
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / "analysis_tool_calls_runs.csv", index=False)
+    llm = df[~df.fallback]
+    out = pd.DataFrame({s: {
+        "decisions": len(g),
+        "fallback weeks": int(df[df.setting == s].fallback.sum()),
+        "called at least one tool": (g.tool_calls > 0).mean(),
+        "mean tool calls per decision": g.tool_calls.mean(),
+        "submitted a plan it had evaluated": g.submitted_was_evaluated.astype(bool).mean(),
+        "stated this week's total": g.claimed_total.notna().mean(),
+        "stated total was wrong": (g.claim_wrong.astype(bool).sum() / g.claimed_total.notna().sum()
+                                   if g.claimed_total.notna().any() else float("nan")),
+        "JSON needed a repair": g.repaired.astype(bool).mean(),
+        "final fleet above 750": df[df.setting == s].over_750.mean(),
+    } for s, g in llm.groupby("setting")}).round(3)
+    out.to_csv(OUT / "analysis_tool_calls.csv")
+    return out
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 200)
@@ -242,4 +297,5 @@ if __name__ == "__main__":
     print("\n== transit graphs ==\n", transit_graphs().to_string(index=False))
     print("\n== social network (means over seeds) ==\n", sna().T.to_string())
     print("\n== Colab runs (gemma4:12b, 3 seeds) ==\n", colab().to_string())
+    print("\n== tool-call accuracy, consistency runs (3 identical runs each) ==\n", tool_calls().to_string())
     print(f"\nfigures in {FIG}")

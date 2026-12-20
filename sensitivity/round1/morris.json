@@ -1,0 +1,206 @@
+{
+ "profit_V": {
+  "equity_threshold": {
+   "mu_star": 28695.552500000013,
+   "sigma": 7260.540404138324
+  },
+  "discount_threshold": {
+   "mu_star": 9449.647500000017,
+   "sigma": 8438.370123889852
+  },
+  "social_discount": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  },
+  "city_fleet_cap": {
+   "mu_star": 13157.510000000018,
+   "sigma": 9217.34356750047
+  },
+  "centrality_premium": {
+   "mu_star": 35754.33999999998,
+   "sigma": 9038.167370141136
+  },
+  "entry_fleet_share": {
+   "mu_star": 29408.449999999983,
+   "sigma": 11607.155600556347
+  },
+  "p_switch_social": {
+   "mu_star": 1165.8850000000064,
+   "sigma": 1682.2649528005434
+  },
+  "p_switch_own": {
+   "mu_star": 2307.8674999999903,
+   "sigma": 2447.284285740062
+  }
+ },
+ "profit_M": {
+  "equity_threshold": {
+   "mu_star": 19380.857499999995,
+   "sigma": 5115.990892117587
+  },
+  "discount_threshold": {
+   "mu_star": 11109.619999999997,
+   "sigma": 12704.985913074474
+  },
+  "social_discount": {
+   "mu_star": 13103.887500000004,
+   "sigma": 12892.269304069458
+  },
+  "city_fleet_cap": {
+   "mu_star": 31088.8325,
+   "sigma": 33752.05185263898
+  },
+  "centrality_premium": {
+   "mu_star": 71866.0925,
+   "sigma": 16712.874007335548
+  },
+  "entry_fleet_share": {
+   "mu_star": 10093.104999999992,
+   "sigma": 12392.802066284492
+  },
+  "p_switch_social": {
+   "mu_star": 455.8899999999885,
+   "sigma": 699.1370920265715
+  },
+  "p_switch_own": {
+   "mu_star": 2121.934999999994,
+   "sigma": 1498.327785979028
+  }
+ },
+ "equity_market": {
+  "equity_threshold": {
+   "mu_star": 0.062625,
+   "sigma": 0.008039172188334082
+  },
+  "discount_threshold": {
+   "mu_star": 0.005175000000000022,
+   "sigma": 0.002773345879694956
+  },
+  "social_discount": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  },
+  "city_fleet_cap": {
+   "mu_star": 0.0031499999999999987,
+   "sigma": 0.003261013726790455
+  },
+  "centrality_premium": {
+   "mu_star": 0.05587500000000003,
+   "sigma": 0.003919838208261582
+  },
+  "entry_fleet_share": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  },
+  "p_switch_social": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  },
+  "p_switch_own": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  }
+ },
+ "switches": {
+  "equity_threshold": {
+   "mu_star": 40.475,
+   "sigma": 48.2357901082632
+  },
+  "discount_threshold": {
+   "mu_star": 48.37500000000001,
+   "sigma": 73.0510410963674
+  },
+  "social_discount": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  },
+  "city_fleet_cap": {
+   "mu_star": 370.75,
+   "sigma": 561.1058958127152
+  },
+  "centrality_premium": {
+   "mu_star": 69.25,
+   "sigma": 66.60322419886448
+  },
+  "entry_fleet_share": {
+   "mu_star": 176.975,
+   "sigma": 78.46173640028222
+  },
+  "p_switch_social": {
+   "mu_star": 178.10000000000002,
+   "sigma": 136.4533465675125
+  },
+  "p_switch_own": {
+   "mu_star": 777.9,
+   "sigma": 451.5347687259765
+  }
+ },
+ "share_V": {
+  "equity_threshold": {
+   "mu_star": 0.007071664402224144,
+   "sigma": 0.009674429280770298
+  },
+  "discount_threshold": {
+   "mu_star": 0.02539765825717911,
+   "sigma": 0.01381041078885413
+  },
+  "social_discount": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  },
+  "city_fleet_cap": {
+   "mu_star": 0.01960411488192604,
+   "sigma": 0.028051189658032993
+  },
+  "centrality_premium": {
+   "mu_star": 0.016380414948835395,
+   "sigma": 0.014147253461512407
+  },
+  "entry_fleet_share": {
+   "mu_star": 0.028329762966610383,
+   "sigma": 0.03964249511028869
+  },
+  "p_switch_social": {
+   "mu_star": 0.039433756824428026,
+   "sigma": 0.0736530396711668
+  },
+  "p_switch_own": {
+   "mu_star": 0.10398770557507897,
+   "sigma": 0.12936313258629634
+  }
+ },
+ "consumer_surplus": {
+  "equity_threshold": {
+   "mu_star": 10729.66499999997,
+   "sigma": 2848.695432682149
+  },
+  "discount_threshold": {
+   "mu_star": 14063.145000000008,
+   "sigma": 14425.19786759667
+  },
+  "social_discount": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  },
+  "city_fleet_cap": {
+   "mu_star": 90312.72000000002,
+   "sigma": 95608.32862289346
+  },
+  "centrality_premium": {
+   "mu_star": 66867.92999999996,
+   "sigma": 25334.313024508672
+  },
+  "entry_fleet_share": {
+   "mu_star": 12373.319999999976,
+   "sigma": 11841.842495853653
+  },
+  "p_switch_social": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  },
+  "p_switch_own": {
+   "mu_star": 0.0,
+   "sigma": 0.0
+  }
+ }
+}

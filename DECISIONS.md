@@ -50,7 +50,7 @@ Status: **D** = decided, **R** = decided but to revisit with data, **O** = open.
 ### D3 — Time and initial state
 - **Decision.** 12 ticks (brief: T ≥ 10), one tick = one week. Story = market entry: MetroMove starts at its monopoly fleet, VeloGrid at 50% of its Nash fleet.
 - **Consequence.** Under Cournot vs Cournot the fleets converge to Nash in ~8 ticks, so the benchmark is dynamic, not static.
-- **Revisit.** Entry share is arbitrary; test 0.25 and 0.75 in the sensitivity analysis.
+- **Revisit.** Entry share is arbitrary; test 0.25 and 0.75 in the sensitivity analysis. → Done (D23): 0.25 costs 7% of profit, 0.75 gains 2%.
 
 ### D4 — Topologies
 - **Decision.** Same 10 hubs, two edge structures: radial (all linked to Trindade + 3 outer links) and Watts–Strogatz (k=4, p=0.3).
@@ -72,7 +72,7 @@ Status: **D** = decided, **R** = decided but to revisit with data, **O** = open.
 
 ### D7 — Commuters
 - **Decision.** Commuters per hub = Nash fleet × trips per vehicle / ride probability (0.75 / 0.8), so supply meets demand at Nash on average. Each rides with p = 0.8; a stockout pushes them to the rival's spare vehicles. Thresholds θ ~ U(0.2, 0.6); switch probabilities 0.3 (own stockout) and 0.3 (social).
-- **Revisit.** Switch probabilities and thresholds are assumed, not measured → one-at-a-time sweep with ≥ 10 seeds.
+- **Revisit.** Switch probabilities and thresholds are assumed, not measured → one-at-a-time sweep with ≥ 10 seeds. → Done (D23): they move profits by < 0.5%; own stockouts drive switching, word of mouth adds little.
 
 ### D8 — Agentic loop
 - **Decision.** Observe (code) → Recall (code, last 3 episodes + last 5 lessons) → Plan + Reflect (one LLM call, with tools `best_response_plan` and `evaluate_plan`) → Act (code, after safeguards) → Update (lesson + episode to memory).
@@ -228,3 +228,26 @@ Three levels, all deterministic:
 - **Graph seed.** Default (one small-world graph per run seed, D4); report it as "small-world graphs", not one graph.
 - **Results.** README, "Results of the final runs"; AI log entries 12 and 13. Three seeds give a direction, not a test:
   report means with the spread and the individual runs.
+
+### D23 — Sensitivity analysis of the model with rule-based firms (20-12-2026)
+- **Why.** Class 11 asks for sensitivity analysis (OAT with ≥ 10 seeds, or global LHS / Sobol); D3 and D7 left two
+  sweeps open; slide 11 of the presentation listed the equity minimum (0.50–0.80) and the fare-cut threshold (700–800).
+- **Decision.** Run it on the model, not on the LLM: VeloGrid follows the Cournot rule capped at 750, MetroMove plain
+  Cournot, so a 12-week run takes ≈ 0.2 s and ≈ 8,000 runs are affordable. LLM runs (≈ 15 min each with the board) would
+  allow a handful of points at most. Design from the literature: extended OAT first (ten Broeke et al. 2016), Morris
+  screening, then Sobol indices (Saltelli et al. 2010) because OAT alone misses interactions (Saltelli et al. 2019);
+  replications checked over 50 seeds (Lee et al. 2015). Topology ("intermediate cities") is swept separately.
+- **Results.** `sensitivity/README.md`. In short: the 750 trap exists only because 750 is below the plain Cournot fleet
+  (≈ 777); the equity rule costs VeloGrid ≈ 1.4% of profit per +0.05 of θ and, on VeloGrid alone, never brings the city
+  to 0.60; centrality is the strongest single driver; the LLM's run-to-run noise (CV 4.1%) is ≈ 5× the environment's.
+- **Not in the model.** The "rule binds both firms" counterfactual used a two-line local switch, documented in
+  `sensitivity/README.md` and not added to `aura/`.
+
+### D24 — Tool-call accuracy in the consistency runs (20-12-2026)
+- **Why.** Brief 2.2.3 asks the multi-run consistency test to quantify decision stability, tool-call accuracy and
+  Pydantic schema compliance. The consistency summaries had the first and the last only.
+- **Decision.** `analysis.py` → `tool_calls()` applies the checks of the AI log's audit (entry 8) to the six consistency
+  trajectories: tools used, submitted plan = an evaluated plan, stated totals, repairs. Output:
+  `results/analysis_tool_calls.csv` (summary) and `results/analysis_tool_calls_runs.csv` (one row per decision).
+- **Result.** With the board, 36 of 36 submitted plans had been evaluated with the tool and no week crossed 750;
+  without it, 16 of 35 (46%) and 11% of weeks above 750.

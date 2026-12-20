@@ -91,6 +91,35 @@ No run beats the capped rule (24/24); prompt v2 beats the plain rule in 19 of 21
 the deterministic board in 5 of 27 meetings, every time because the Regulator wrote an equity ratio that the
 audit tool did not return (AI log, entry 12).
 
+### Tool-call accuracy in the consistency runs (`results/analysis_tool_calls.csv`)
+
+Three identical runs per setting (radial, seed 42, prompt v2), checked with the audit of AI log entry 8 [D24]:
+
+| | without board | with board |
+|---|---|---|
+| decisions by the LLM (fallback weeks) | 35 (1) | 36 (0) |
+| called at least one tool | 100% | 100% |
+| tool calls per decision | 3.5 | 2.3 |
+| submitted a plan it had evaluated with the tool | 46% | 100% |
+| stated this week's total in the rationale / and it was wrong | 31% / 9% | 19% / 14% |
+| JSON needed a repair | 40% | 3% |
+| weeks with the final fleet above 750 | 11% | 0% |
+
+Decision flip rate 0.467 → 0.008, CV of profit 4.1% → 0.08%, schema valid at the first try 58% → 97%
+(`results/consistency_openai_radial_*.json`).
+
+### Sensitivity analysis (`sensitivity/`)
+
+About 8,000 runs with rule-based firms (VeloGrid: Cournot capped at 750; MetroMove: Cournot), so that every
+difference comes from the model, not from the LLM [D23]: one-at-a-time sweeps with 10 seeds, Morris screening,
+Sobol indices, a replication check over 50 seeds, two-way grids, a policy counterfactual and robustness checks
+(small-world, 24 weeks, rival cost, demand slope). Methods, results and references in `sensitivity/README.md`.
+
+```bash
+uv run --with SALib python sensitivity/sweep.py  sensitivity/round1 all
+uv run --with SALib python sensitivity/sweep2.py sensitivity/round2 reps inter robust sobol
+```
+
 The mock backend is a scripted stand-in that follows the protocol (calls a tool,
 returns JSON) but does not reason. Use it to test the code, never as a result.
 
@@ -124,6 +153,7 @@ each decision is saved in the trajectory (`info.trace.seconds`).
 | `class_exercise/` | the class exercise this project extends (Project Aura, CrewAI), with its runs |
 | `run.py`, `experiments.py` | one run; validation experiments |
 | `analysis.py` | figures and tables for the report from the saved runs (no LLM calls) |
+| `sensitivity/` | sensitivity analysis with rule-based firms: scripts, results, figures, README [D23] |
 | `colab/` | notebook that ran the final experiments on a Colab GPU |
 | `ai_usage_reflection.ipynb` | AI usage and reflection log (brief 4.2) |
 | `tests/` | verification (pytest) |
