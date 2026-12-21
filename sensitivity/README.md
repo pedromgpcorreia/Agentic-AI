@@ -111,7 +111,8 @@ disappears. Horizon 24 weeks: same rankings.
 - Rule-based firms only. LLM sensitivity (temperature, prompt format, model, memory length,
   tool rounds) needs LLM runs, at about 15 minutes each with the board.
 - Parameters are stylised, not calibrated to Porto data.
-- The policy counterfactual is a what-if: the switch is in the model (D26) but off by default, and no LLM run uses it.
+- The policy counterfactual is a what-if: the switch is in the model (D26), off by default. Six LLM runs with it
+  on (D27) give the same pattern as the rule-based firms.
 
 ## Suggested LLM sensitivity (future work)
 

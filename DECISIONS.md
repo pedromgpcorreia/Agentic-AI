@@ -34,6 +34,7 @@ Status: **D** = decided, **R** = decided but to revisit with data, **O** = open.
 | D24 | Tool-call accuracy | Audit of entry 8 applied to the 6 consistency runs; `results/analysis_tool_calls*.csv` | D |
 | D25 | Intermediate cities | Radial + 0 to 8 shortcuts (8 = small-world density), rule-based firms, 10 seeds; `sensitivity/cities.py`, `aura/` unchanged | D |
 | D26 | Equity rule on both firms (what-if) | `guardrail_all_firms` switch, off by default; reproduces the D23 policy counterfactual | D |
+| D27 | Equity rule on both firms with the LLM | 6 Colab runs (gemma4:12b + board, D26 on, 2 topologies × 3 seeds); `results/colab_d26/`, `analysis.py` → `d26()` | D |
 | O1 | Price as a decision | Fleet only for now; bounded price adjustment (±20%) is level 3 | O |
 | O2 | Charging network | Not modelled; level 4 if time allows | O |
 | O3 | LLM "board" (Regulator + Managing Partner with CrewAI) | Done: see D15–D20 | D |
@@ -289,5 +290,33 @@ Three levels, all deterministic:
   exactly (210 runs). With both firms bound, city-wide equity reaches the floor (0.60 at θ = 0.60); with VeloGrid only,
   0.46. Tests: `tests/test_guardrail_all_firms.py`. As in the rest of the model, fleets are rounded to one decimal, so a
   0.60 floor can land at 0.59997.
-- **Scope.** A what-if for the SDG discussion; no LLM run uses it.
+- **Scope.** A what-if for the SDG discussion. Off by default; the only LLM runs that use it are those of D27.
 
+### D27 — Equity rule on both firms with the LLM (21-12-2026)
+- **Why.** D23 and D26 measured the policy counterfactual with rule-based firms only. The SDG audit's main finding
+  (a rule on VeloGrid alone leaves the city below 0.60) needed a test with the LLM agent and the board.
+- **Runs.** `colab/aura_colab_d26.ipynb` on a Colab T4: commit 7c3f527, gemma4:12b, thinking off, the board,
+  `--guardrail-all-firms`, radial and small-world × seeds 0, 1, 2 (6 runs of 12 weeks, 13–20 minutes each).
+  Compared with the same seeds of `results/colab/` (block A, rule on VeloGrid only). Files in `results/colab_d26/`;
+  `analysis.py` → `d26()` writes `results/analysis_d26_runs.csv` and `analysis_d26_summary.csv`.
+- **Result (means of 3 seeds, rule on both firms vs VeloGrid only).**
+
+  | | radial | small-world |
+  |---|---|---|
+  | City-wide equity, weekly mean | 0.464 → 0.604 | 0.493 → 0.603 |
+  | Weeks below 0.60 | 12 → 0 | 12 → 0 |
+  | VeloGrid profit | 321.7k → 283.9k (−11.8%) | 305.8k → 287.3k (−6.0%) |
+  | MetroMove profit | 238.8k → 223.0k (−6.6%) | 227.1k → 215.5k (−5.1%) |
+  | Consumer surplus | −4.4% | +0.2% |
+  | Switches | 460 → 651 (+42%) | 498 → 584 (+17%) |
+
+  The guardrail binds MetroMove in all 12 weeks and holds the city at the floor (0.60). MetroMove moves about 60
+  vehicles from the core to the periphery (radial: core 267 → 211, periphery 180 → 246). Periphery prices fall, and
+  VeloGrid's periphery profit falls by two thirds (87k → 29k); core prices rise and its core profit grows
+  (141k → 164k). VeloGrid cannot leave the periphery, because its own guardrail keeps it there, so it pays more than
+  MetroMove. The small-world city starts closer to 0.60, so less has to move and the cost is lower.
+- **Check against D23.** Rule-based firms, θ = 0.60, VeloGrid only → both firms: VeloGrid −9.9%, MetroMove −5.9%,
+  consumer surplus −2.7%, switches +34%. The LLM runs give the same signs and similar sizes (radial: −11.8%, −6.6%,
+  −4.4%, +42%).
+- **Limits.** 3 seeds per topology; radial seed 0 is low (VeloGrid's mean fleet 600, profit 266k), so the radial
+  VeloGrid loss has a wide range (−8% to −18% by seed). One model; MetroMove is still the Cournot rule.

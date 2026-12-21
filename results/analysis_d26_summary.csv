@@ -1,0 +1,5 @@
+topology,rule,profit_VeloGrid,profit_MetroMove,consumer_surplus,switches,equity_mean,weeks_equity_below_060,metromove_guardrail_weeks,velogrid_guardrail_weeks,velogrid_fallback_weeks,velogrid_profit_core,velogrid_profit_periphery,metromove_fleet_core,metromove_fleet_periphery
+radial,VeloGrid only,321739.4,238762.633,548178.933,460.0,0.464,12.0,0.0,3.333,0.333,141420.467,87138.5,267.133,180.1
+small_world,VeloGrid only,305820.567,227060.467,520770.867,498.0,0.493,12.0,0.0,0.667,0.0,123182.0,88740.733,252.733,194.767
+radial,both firms,283880.0,223042.533,524272.1,651.333,0.604,0.0,12.0,3.0,0.333,164380.733,28845.833,210.7,245.833
+small_world,both firms,287337.733,215471.7,521591.167,583.667,0.603,0.0,12.0,2.0,0.667,145770.967,46677.9,202.933,236.8

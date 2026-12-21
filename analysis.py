@@ -16,6 +16,9 @@ Figures and tables for the report, from the saved trajectories (no LLM calls).
    same rival fleet (`cumulative_benchmark_profit`, `cumulative_benchmark_capped_profit`).
 5. Tool-call accuracy in the multi-run consistency runs (brief 2.2.3), with the checks of the
    AI log's audit (entry 8): tools used, plan submitted = plan evaluated, stated totals, repairs.
+6. Equity rule on both firms with the LLM [D27]: results/colab_d26/ (switch D26 on, board, 3 seeds,
+   both topologies) against the same seeds of results/colab/ (rule on VeloGrid only), with
+   city-wide equity week by week and VeloGrid's profit in the core and the periphery.
 """
 import glob
 import json
@@ -290,6 +293,40 @@ def tool_calls() -> pd.DataFrame:
     return out
 
 
+def d26() -> pd.DataFrame:
+    """[D27] Equity rule on both firms (switch D26) vs VeloGrid only, gemma4:12b with the board."""
+    hubs = {h.name: h.district for h in Config().hubs}
+    rows = []
+    for rule, pattern in (("VeloGrid only", "results/colab/A_topology_*_board_seed*.json"),
+                          ("both firms", "results/colab_d26/[DE]_d26_*_board_seed*.json")):
+        for f in sorted(glob.glob(pattern)):
+            d = json.load(open(f, encoding="utf8"))
+            s, traj = d["summary"], d["trajectory"]
+            v, mm = s["totals"]["VeloGrid"], s["totals"]["MetroMove"]
+            eq = [r["regulator"]["equity_ratio_market"] for r in traj]
+            by_district = {k: sum(r["firms"]["VeloGrid"]["hub_profit"][h] for r in traj for h in hubs if hubs[h] == k)
+                           for k in ("core", "periphery")}
+            m_fleet = {k: st.mean(sum(r["firms"]["MetroMove"]["fleet"][h] for h in hubs if hubs[h] == k) for r in traj)
+                       for k in ("core", "periphery")}
+            rows.append({"rule": rule, "topology": s["config"]["topology"], "seed": s["config"]["seed"],
+                         "profit_VeloGrid": v["cumulative_profit"], "profit_MetroMove": mm["cumulative_profit"],
+                         "consumer_surplus": s["cumulative_consumer_surplus"], "switches": s["total_switches"],
+                         "equity_mean": round(st.mean(eq), 3), "weeks_equity_below_060": sum(e < 0.60 for e in eq),
+                         "metromove_guardrail_weeks": mm["guardrail_ticks"], "velogrid_guardrail_weeks": v["guardrail_ticks"],
+                         "velogrid_fallback_weeks": v["fallback_ticks"],
+                         "velogrid_profit_core": round(by_district["core"], 1),
+                         "velogrid_profit_periphery": round(by_district["periphery"], 1),
+                         "metromove_fleet_core": round(m_fleet["core"], 1),
+                         "metromove_fleet_periphery": round(m_fleet["periphery"], 1)})
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / "analysis_d26_runs.csv", index=False)
+    g = df.drop(columns="seed").groupby(["topology", "rule"], sort=False).mean().round(3)
+    g.to_csv(OUT / "analysis_d26_summary.csv")
+    return g
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 200)
@@ -298,4 +335,5 @@ if __name__ == "__main__":
     print("\n== social network (means over seeds) ==\n", sna().T.to_string())
     print("\n== Colab runs (gemma4:12b, 3 seeds) ==\n", colab().to_string())
     print("\n== tool-call accuracy, consistency runs (3 identical runs each) ==\n", tool_calls().to_string())
+    print("\n== equity rule on both firms, gemma4:12b + board, 3 seeds [D27] ==\n", d26().T.to_string())
     print(f"\nfigures in {FIG}")

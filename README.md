@@ -92,6 +92,22 @@ No run beats the capped rule (24/24); prompt v2 beats the plain rule in 19 of 21
 the deterministic board in 5 of 27 meetings, every time because the Regulator wrote an equity ratio that the
 audit tool did not return (AI log, entry 12).
 
+### Equity rule on both firms with the LLM (`results/colab_d26/`, D27)
+
+Six more Colab runs (gemma4:12b + board, `--guardrail-all-firms`, seeds 0–2, `colab/aura_colab_d26.ipynb`),
+against the same seeds with the rule on VeloGrid only. Means of 3 seeds; `analysis.py` → `results/analysis_d26_*.csv`.
+
+| | radial, VeloGrid only | radial, both firms | small-world, VeloGrid only | small-world, both firms |
+|---|---|---|---|---|
+| City-wide equity (weekly mean) | 0.464 | 0.604 | 0.493 | 0.603 |
+| Weeks below 0.60 | 12 | 0 | 12 | 0 |
+| VeloGrid profit (k) | 321.7 | 283.9 (−11.8%) | 305.8 | 287.3 (−6.0%) |
+| MetroMove profit (k) | 238.8 | 223.0 (−6.6%) | 227.1 | 215.5 (−5.1%) |
+| Consumer surplus | | −4.4% | | +0.2% |
+
+MetroMove moves vehicles from the core to the periphery, where VeloGrid's profit falls by two thirds; the
+rule-based counterfactual of D23 gives the same pattern (VeloGrid −9.9%, MetroMove −5.9%, consumers −2.7%).
+
 ### Tool-call accuracy in the consistency runs (`results/analysis_tool_calls.csv`)
 
 Three identical runs per setting (radial, seed 42, prompt v2), checked with the audit of AI log entry 8 [D24]:
@@ -179,7 +195,9 @@ The commands that re-run the D23 sweeps are in the section above (`SALib` needed
    from the cap, but the two parts were not separated in the LLM runs.
 10. **The equity guardrail applies to VeloGrid only.** City-wide equity stays at or below 0.50 even with a
     floor of 0.80 for VeloGrid. Binding both firms (`--guardrail-all-firms`, off by default) reaches 0.60, at a
-    cost to both firms and to riders (D23, D26). All LLM runs use the default: VeloGrid only.
+    cost to both firms and to riders (D23, D26). Six LLM runs with the switch on confirm it: city-wide equity
+    0.60 in every week, VeloGrid −12% and MetroMove −7% on the radial city (D27). All other LLM runs use the
+    default: VeloGrid only.
 11. **The plain Cournot rule pays the 15% fare cut** from its fourth week; comparisons built on it can
     reflect the week it starts paying, not the experiment (D21, D25, AI log entries 10 and 15).
 12. The tool description of `evaluate_plan` in the base prompt still says "social discount", even in prompt v2.
@@ -201,7 +219,7 @@ The commands that re-run the D23 sweeps are in the section above (`SALib` needed
 | `run.py`, `experiments.py` | one run; validation experiments |
 | `analysis.py` | figures and tables for the report from the saved runs (no LLM calls) |
 | `sensitivity/` | sensitivity analysis with rule-based firms: scripts, results, figures, README [D23]; intermediate cities (`cities.py`) [D25] |
-| `colab/` | notebook that ran the final experiments on a Colab GPU |
+| `colab/` | notebooks that ran the final experiments on a Colab GPU (D27: `aura_colab_d26.ipynb`) |
 | `ai_usage_reflection.ipynb` | AI usage and reflection log (brief 4.2) |
 | `tests/` | verification (pytest) |
 | `DECISIONS.md` | decision log |
