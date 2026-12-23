@@ -5,6 +5,9 @@ shared micro-mobility market: VeloGrid (entrant) vs MetroMove (incumbent),
 ten transit hubs, a commuter word-of-mouth network, a regulator and an
 SDG equity guardrail.
 
+**Report:** [`report/Project_Aura_Report.pdf`](report/Project_Aura_Report.pdf) (Springer LNCS template; the Word
+source is in the same folder). Course: Agentic AI, FEP 2026/27, Project 2.
+
 ```
 layer 1  transit graph (NetworkX)   10 hubs, radial or small-world
 layer 2  commuters (Mesa agents)    ride, meet stockouts, tell friends, switch firm
