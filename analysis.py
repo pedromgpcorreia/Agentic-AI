@@ -38,10 +38,10 @@ from aura.model import AuraModel
 OUT = Path("results")
 FIG = OUT / "figures"
 # fixed categorical order (one colour per entity, never re-cycled)
-C = {"LLM": "#2a6fdb", "LLM + board": "#7b3fbf", "Cournot (plain)": "#c4473a", "Cournot (capped at 750)": "#1f9e6e",
+C = {"LLM": "#2a6fdb", "LLM + board": "#7b3fbf", "Textbook Cournot": "#c4473a", "Capped Cournot (750)": "#1f9e6e",
      "radial": "#2a6fdb", "small_world": "#e08a1e", "core": "#c4473a", "middle": "#8c8c8c", "periphery": "#1f9e6e"}
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
-                     "grid.alpha": 0.25, "lines.linewidth": 2, "font.size": 10})
+                     "grid.alpha": 0.25, "lines.linewidth": 2, "font.size": 13})
 
 
 def load(pattern: str) -> list[dict]:
@@ -55,31 +55,33 @@ def weekly(runs: list[dict], key: str) -> list[float]:
 
 # ------------------------------------------------------------------ 1. benchmarks
 def benchmarks() -> pd.DataFrame:
-    llm = load("results/trajectories/20261213-021216_00?_radial_llm-vs-cournot_openai_promptv2_seed42.json")
+    llm = load("results/trajectories/20261215-093208_00*_consistency-run*.json")
     board = load("results/trajectories/*consistency-run?_radial_llm-vs-cournot_openai_promptv2_board_seed42.json")
     series = {}
     if llm:
         series["LLM"] = (weekly(llm, "profit"), weekly(llm, "total_fleet"), len(llm))
     if board:
         series["LLM + board"] = (weekly(board, "profit"), weekly(board, "total_fleet"), len(board))
-    for name, kind in (("Cournot (plain)", "cournot"), ("Cournot (capped at 750)", "cournot_capped")):
+    for name, kind in (("Textbook Cournot", "cournot"), ("Capped Cournot (750)", "cournot_capped")):
         m = AuraModel(Config(velogrid_controller=kind, seed=42))
         m.run()
         series[name] = ([r["firms"]["VeloGrid"]["profit"] for r in m.history],
                         [r["firms"]["VeloGrid"]["total_fleet"] for r in m.history], 1)
 
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 3.3))
     for name, (profit, fleet, n) in series.items():
         weeks = range(1, len(profit) + 1)
         lab = f"{name} (mean of {n})" if n > 1 else name
         a1.plot(weeks, [p / 1000 for p in profit], color=C[name], label=lab)
         a2.plot(weeks, fleet, color=C[name], label=lab)
     a2.axhline(Config().discount_threshold, color="#555", ls="--", lw=1)
-    a2.text(1, Config().discount_threshold + 4, "15% fare cut above 750", fontsize=8, color="#555")
-    a1.set(title="VeloGrid weekly profit (radial, seed 42)", xlabel="Week", ylabel="Profit (thousand EUR)")
+    a2.set_ylim(400, 815)
+    a2.text(1, 790, "15% fare cut above 750 (dashed)", fontsize=11, color="#555")
+    a1.set(title="VeloGrid weekly profit (radial, seed 42)", xlabel="Week", ylabel="Profit (k EUR)")
     a2.set(title="VeloGrid total fleet", xlabel="Week", ylabel="Vehicles")
-    a1.legend(fontsize=8, frameon=False)
-    fig.tight_layout()
+    h, l = a1.get_legend_handles_labels()
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
+    fig.legend(h, l, loc="lower center", ncol=4, fontsize=12, frameon=False)
     fig.savefig(FIG / "benchmarks_profit_fleet.png", dpi=160)
     plt.close(fig)
     df = pd.DataFrame([{"controller": k, "runs": n, "cumulative_profit": round(sum(p), 1),
@@ -91,28 +93,31 @@ def benchmarks() -> pd.DataFrame:
 
 # --------------------------------------------------------------- 2. transit graphs
 def transit_graphs() -> pd.DataFrame:
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.5))
     rows = []
     for ax, topo in zip(axes, ("radial", "small_world")):
         m = AuraModel(Config(topology=topo, velogrid_controller="cournot", seed=42))
         g = m.graph
-        pos = nx.circular_layout(g) if topo == "small_world" else nx.shell_layout(g, [[m.hubs[0]], m.hubs[1:]])
+        pos = nx.circular_layout(g) if topo == "small_world" else nx.shell_layout(g, [[m.hubs[0]], m.hubs[1:]], scale=2)
         btw = nx.get_node_attributes(g, "betweenness")
         nx.draw_networkx_edges(g, pos, ax=ax, edge_color="#bbb")
         nx.draw_networkx_nodes(g, pos, ax=ax, node_size=[200 + 2500 * btw[n] for n in g],
                                node_color=[C[g.nodes[n]["district"]] for n in g], edgecolors="white", linewidths=2)
-        nx.draw_networkx_labels(g, pos, ax=ax, font_size=7)
+        nx.draw_networkx_labels(g, {n: (x * 1.38, y * 1.3) for n, (x, y) in pos.items()}, ax=ax, font_size=12,
+                                labels={n: n.replace("_", " ").replace("Campanha", "Campanhã") for n in g})
+        ax.set(xlim=(-1.75, 1.75), ylim=(-1.45, 1.45))
         s = {"topology": topo, "edges": g.number_of_edges(), "density": round(nx.density(g), 3),
              "avg_clustering": round(nx.average_clustering(g), 3),
              "avg_path_min": round(nx.average_shortest_path_length(g, weight="travel_min"), 1),
              "max_betweenness": round(max(btw.values()), 3)}
         rows.append(s)
-        ax.set_title(f"{topo} (seed 42): density {s['density']}, clustering {s['avg_clustering']}")
+        ax.set_title(f"{topo.replace('_', '-')} (seed 42): density {s['density']}, clustering {s['avg_clustering']}", fontsize=13)
         ax.axis("off")
     for d in ("core", "middle", "periphery"):
         axes[1].scatter([], [], color=C[d], label=d)
-    axes[1].legend(frameon=False, fontsize=8, loc="lower right", title="district (size = betweenness)", title_fontsize=8)
-    fig.tight_layout()
+    h, l = axes[1].get_legend_handles_labels()
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.legend(h, l, loc="lower center", ncol=3, fontsize=12, frameon=False)
     fig.savefig(FIG / "transit_graphs.png", dpi=160)
     plt.close(fig)
     return pd.DataFrame(rows)
@@ -150,20 +155,21 @@ def sna(seeds: int = 10) -> pd.DataFrame:
     df.to_csv(OUT / "analysis_sna_runs.csv", index=False)
     wk.to_csv(OUT / "analysis_sna_weekly.csv", index=False)
 
-    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.2))
     for topo in ("radial", "small_world"):
         for wom, ls in ((True, "-"), (False, ":")):
             d = wk[(wk.topology == topo) & (wk.word_of_mouth == wom)].groupby("week").mean(numeric_only=True)
-            lab = f"{topo}, {'word of mouth' if wom else 'no word of mouth'}"
+            lab = f"{topo}, {'switching' if wom else 'no switching'}"
             axes[0].plot(d.index, d.switches, color=C[topo], ls=ls, label=lab)
             axes[1].plot(d.index, d.assortativity, color=C[topo], ls=ls, label=lab)
             axes[2].plot(d.index, d.velogrid_rider_share * 100, color=C[topo], ls=ls, label=lab)
     axes[0].set(title="Commuters switching firm", xlabel="Week", ylabel="Switches per week")
     axes[1].set(title="Firm homophily among friends", xlabel="Week", ylabel="Assortativity")
     axes[2].set(title="VeloGrid share of commuters", xlabel="Week", ylabel="% of commuters")
-    axes[0].legend(fontsize=7, frameon=False)
-    fig.suptitle(f"Commuter layer, Cournot vs Cournot, mean of {seeds} seeds", fontsize=10)
-    fig.tight_layout()
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, [x.replace("small_world", "small-world") for x in l], loc="lower center", ncol=4, fontsize=13, frameon=False)
+    [a.set_xticks(range(2, 13, 2)) for a in axes]
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
     fig.savefig(FIG / "sna_contagion.png", dpi=160)
     plt.close(fig)
     return df.groupby(["topology", "word_of_mouth"]).mean(numeric_only=True).drop(columns="seed").round(3)
@@ -173,7 +179,7 @@ def sna(seeds: int = 10) -> pd.DataFrame:
 GROUPS = {"A_topology_radial_board": "radial + board", "A_topology_small_world_board": "small-world + board",
           "B_shock7_radial_board": "shock wk 7 + board", "C_ablation_full": "full (no board)",
           "C_ablation_no_memory": "no memory", "C_ablation_no_guardrail": "no guardrail",
-          "C_ablation_no_word_of_mouth": "no word of mouth", "C_ablation_prompt_v1": "prompt v1"}
+          "C_ablation_no_word_of_mouth": "no switching", "C_ablation_prompt_v1": "prompt v1"}
 
 
 def colab() -> pd.DataFrame:
@@ -218,22 +224,22 @@ def colab() -> pd.DataFrame:
         d = df[df.experiment == e]
         a1.scatter([i] * len(d), d.llm_profit / 1000, color=C["LLM"], s=28, zorder=3, label="LLM run" if i == 0 else None)
         a1.hlines(d.llm_profit.mean() / 1000, i - 0.28, i + 0.28, color=C["LLM"], lw=2.5)
-        a1.hlines(d.cournot_capped.mean() / 1000, i - 0.32, i + 0.32, color=C["Cournot (capped at 750)"], lw=1.5, ls="--",
-                  label="Cournot capped at 750 (same rival)" if i == 0 else None)
-        a1.hlines(d.cournot_plain.mean() / 1000, i - 0.32, i + 0.32, color=C["Cournot (plain)"], lw=1.5, ls=":",
-                  label="Cournot plain (same rival)" if i == 0 else None)
-    a1.set_xticks(range(len(order)), order, rotation=25, ha="right", fontsize=8)
+        a1.hlines(d.cournot_capped.mean() / 1000, i - 0.32, i + 0.32, color=C["Capped Cournot (750)"], lw=1.5, ls="--",
+                  label="Capped Cournot (750, same rival)" if i == 0 else None)
+        a1.hlines(d.cournot_plain.mean() / 1000, i - 0.32, i + 0.32, color=C["Textbook Cournot"], lw=1.5, ls=":",
+                  label="Textbook Cournot (same rival)" if i == 0 else None)
+    a1.set_xticks(range(len(order)), order, rotation=25, ha="right", fontsize=11)
     a1.set(title="VeloGrid 12-week profit, gemma4:12b, 3 seeds each", ylabel="Profit (thousand EUR)")
-    a1.legend(fontsize=8, frameon=False, loc="lower left")
+    a1.legend(fontsize=11, frameon=False, loc="lower left")
     sk = pd.DataFrame(shock).groupby(["run", "week"]).mean().reset_index()
     for run, ls in (("no shock", ":"), ("shock", "-")):
         d = sk[sk.run == run]
         a2.plot(d.week, d.VeloGrid / 1000, color=C["LLM"], ls=ls, label=f"VeloGrid, {run}")
-        a2.plot(d.week, d.MetroMove / 1000, color=C["Cournot (plain)"], ls=ls, label=f"MetroMove, {run}")
+        a2.plot(d.week, d.MetroMove / 1000, color=C["Textbook Cournot"], ls=ls, label=f"MetroMove, {run}")
     a2.axvline(7, color="#555", lw=1, ls="--")
-    a2.text(7.2, a2.get_ylim()[0] + 0.4, "shock: MetroMove cost 45 to 22,\ncity cap 1400 to 1150", fontsize=7, color="#555", va="bottom")
-    a2.set(title="Week-7 shock, radial + board (mean of 3 seeds)", xlabel="Week", ylabel="Weekly profit (thousand EUR)")
-    a2.legend(fontsize=7, frameon=False)
+    a2.text(7.2, 34, "Shock in week 7:\nMetroMove cost 45 to 22,\ncity cap 1,400 to 1,150", fontsize=9, color="#555", va="center")
+    a2.set(title="Week-7 shock, board (mean of 3 seeds)", xlabel="Week", ylabel="Weekly profit (thousand EUR)")
+    a2.legend(fontsize=10, frameon=False)
     fig.tight_layout()
     fig.savefig(FIG / "colab_experiments.png", dpi=160)
     plt.close(fig)
